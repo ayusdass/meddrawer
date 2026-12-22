@@ -10,15 +10,17 @@ const ALIASES = new Map([
   ["frusemide", "furosemide"],
   ["glyburide", "glibenclamide"],
   ["lignocaine", "lidocaine"],
+  ["paracetamol/acetaminophen", "paracetamol"],
   ["rifampin", "rifampicin"],
   ["sulphamethoxazole", "sulfamethoxazole"],
 ]);
 
 // A strength is "(anything starting with a digit)" or a trailing number with a known unit.
-const STRENGTH = /\s*(?:\(\s*(\d[^)]*)\)|(?<![\d.,])(\d[\d.,]*\s*(?:(?:mcg|mg|g|iu)\b|%).*))$/;
+const STRENGTH = /\s*(?:\(\s*(\d[^)]*)\)|(?<![\d.,])(\d[\d.,]*\s*(?:(?:mcg|mg|gm|g|iu)\b|%).*))$/;
 
 export function parseSalt(raw: string): Salt | null {
-  const text = raw.trim().toLowerCase();
+  // The dataset writes an unknown strength as "(NA)".
+  const text = raw.trim().toLowerCase().replace(/\s*\(na\)$/, "");
   const found = text.match(STRENGTH);
   const name = text
     .slice(0, found?.index)
@@ -28,7 +30,7 @@ export function parseSalt(raw: string): Salt | null {
     .join(" ");
   if (!name) return null;
   const strength = found?.[1] ?? found?.[2];
-  return { name, strength: strength?.replace(/[\s,]/g, "") ?? null };
+  return { name, strength: strength?.replace(/[\s,]/g, "").replace(/gm\b/g, "g") ?? null };
 }
 
 const MICROGRAMS: Record<string, number> = { g: 1e6, mg: 1e3, mcg: 1 };

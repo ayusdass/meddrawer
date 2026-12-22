@@ -116,7 +116,7 @@ expect(sameStrength(null, "650mg")).toBe(true); // unreadable is not a conflict
 - Table `medicines(id int primary key, brand text, manufacturer text, salts jsonb, maybe_incomplete boolean, discontinued boolean)` with a trigram index on `lower(brand)`
 - Table `scan_quota(key text, day date, count int, primary key(key, day))`
 
-- [ ] **Step 1: Write the failing test** using a CSV fixture of four real rows: Augmentin 625 Duo, Dolo 650, Zerodol-SP and one discontinued row.
+- [x] **Step 1: Write the failing test** using a CSV fixture of four real rows: Augmentin 625 Duo, Dolo 650, Zerodol-SP and one discontinued row.
 
 ```ts
 expect(await importBrands(db, FIXTURE)).toBe(4);
@@ -127,11 +127,11 @@ expect(rows[0].maybe_incomplete).toBe(true);
 // Dolo 650 has one salt, so maybe_incomplete is false
 ```
 
-- [ ] **Step 2:** Run it. Expected: FAIL.
-- [ ] **Step 3:** Implement. `maybe_incomplete` is true exactly when both salt columns are filled. Insert in batches of 1,000 with upsert on `id`. Enable row level security on both tables with no public policies; only the server reads them.
-- [ ] **Step 4:** Run the test. Expected: PASS.
+- [x] **Step 2:** Run it. Expected: FAIL.
+- [x] **Step 3:** Implement. `maybe_incomplete` is true exactly when both salt columns are filled. Insert in batches of 1,000 with upsert on `id`. Enable row level security on both tables with no public policies; only the server reads them.
+- [x] **Step 4:** Run the test. Expected: PASS.
 - [ ] **Step 5:** Create the Supabase project, run the schema and the real import. Expected output: `253973`. Check that the database size is under 250 MB in the Supabase dashboard; if it is over, leave out discontinued rows.
-- [ ] **Step 6:** Commit `feat: import brand database`. Do not commit the CSV.
+- [x] **Step 6:** Commit `feat: import brand database`. Do not commit the CSV.
 
 ### Task 3: Matching
 

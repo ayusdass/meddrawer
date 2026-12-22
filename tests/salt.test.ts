@@ -10,6 +10,7 @@ describe("parseSalt", () => {
 
   it("maps spelling variants to one name, also inside longer names", () => {
     expect(parseSalt("Acetaminophen (650mg)")!.name).toBe("paracetamol");
+    expect(parseSalt("Paracetamol/Acetaminophen (650mg)")!.name).toBe("paracetamol");
     expect(parseSalt("Lignocaine Hydrochloride (2% w/v)")).toEqual({
       name: "lidocaine hydrochloride",
       strength: "2%w/v",
@@ -27,6 +28,12 @@ describe("parseSalt", () => {
 
   it("keeps the volume of a liquid strength", () => {
     expect(parseSalt("Paracetamol (250mg/5ml)")!.strength).toBe("250mg/5ml");
+  });
+
+  it("reads the dataset's gm and NA", () => {
+    expect(parseSalt("Ceftriaxone (1gm)")!.strength).toBe("1g");
+    expect(parseSalt("Ceftriaxone 1 GM")!.strength).toBe("1g");
+    expect(parseSalt("Sodium Chloride (NA)")).toEqual({ name: "sodium chloride", strength: null });
   });
 
   it("returns null when there is no name", () => {

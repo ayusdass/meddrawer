@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# brand dataset, downloaded for the import
+*indian_medicine_data.csv
