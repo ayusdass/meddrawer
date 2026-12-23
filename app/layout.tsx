@@ -17,7 +17,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Every page needs a fresh nonce from proxy.ts, so none can be built ahead of time.
   await connection();
   return (
-    <html lang="en" className={anek.variable}>
+    // Links inside the page glide. The attribute lets Next.js open other pages at the top, without gliding.
+    <html lang="en" className={anek.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

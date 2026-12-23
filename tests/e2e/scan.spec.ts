@@ -395,6 +395,19 @@ test("scrolls down to how it works, without a pop-up", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Three steps, and you check the middle one" })).toBeInViewport();
 });
 
+test("opens the home page at its top from the logo", async ({ page }) => {
+  // From the top of the box page it once glided down to the footer.
+  for (const [path, start] of [["/box", 0], ["/privacy", 0], ["/", 900]] as const) {
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Sign in", exact: true }).or(page.getByRole("button", { name: "Try a scan" })).first()).toBeVisible();
+    await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), start);
+    await page.getByRole("link", { name: "MedDrawer", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "What is this medicine for?" })).toBeVisible();
+    await page.waitForTimeout(1000); // a glide needs a moment to show
+    expect(await page.evaluate(() => scrollY), `from ${path}`).toBe(0);
+  }
+});
+
 test("stops all motion when the visitor asks for less", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
