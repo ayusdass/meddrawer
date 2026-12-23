@@ -1,0 +1,113 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import type { Db } from "../lib/db";
+import { findMatches, searchByName, type StripRead } from "../lib/match";
+import type { Salt } from "../lib/salt";
+import { importBrands } from "../scripts/import-brands";
+import { testDb } from "./helpers/db";
+
+const salt = (name: string, strength: string | null): Salt => ({ name, strength });
+const read = (brand: string | null, salts: Salt[]): StripRead => ({
+  readable: true,
+  brand,
+  salts,
+  expiry: null,
+});
+
+let db: Db;
+beforeAll(async () => {
+  db = await testDb();
+  await importBrands(db, "tests/fixtures/brands.csv");
+  const add = (id: number, brand: string, salts: Salt[]) =>
+    db.query("insert into medicines values ($1, $2, 'Test Ltd', $3::jsonb, $4, false)", [
+      id,
+      brand,
+      JSON.stringify(salts),
+      salts.length === 2,
+    ]);
+  await add(1000001, "Medzol 40 Tablet", [salt("pantoprazole", "40mg")]);
+  await add(1000002, "Medrol 40 Tablet", [salt("methylprednisolone", "40mg")]);
+  for (let i = 0; i < 5; i++) await add(1000010 + i, `Calpol ${i} Tablet`, [salt("paracetamol", "500mg")]);
+});
+
+describe("findMatches", () => {
+  it("finds a misread brand", async () => {
+    const [dolo] = await findMatches(db, read("Dol0 650", []));
+    expect(dolo).toEqual({
+      id: 58235,
+      brand: "Dolo 650 Tablet",
+      manufacturer: "Micro Labs Ltd",
+      salts: [salt("paracetamol", "650mg")],
+      maybeIncomplete: false,
+    });
+  });
+
+  it("removes a brand whose salt or strength disagrees with the strip", async () => {
+    expect(await findMatches(db, read("Dolo 650", [salt("ibuprofen", "400mg")]))).toEqual([]);
+    expect(await findMatches(db, read("Dolo 650", [salt("paracetamol", "500mg")]))).toEqual([]);
+  });
+
+  it("keeps a brand when the strip's strength is unreadable", async () => {
+    expect(await findMatches(db, read("Dolo 650", [salt("paracetamol", null)]))).toHaveLength(1);
+  });
+
+  it("offers only the right one of two brands a letter apart", async () => {
+    const both = await findMatches(db, read("Medzol 40", []));
+    expect(both.map((m) => m.brand)).toEqual(["Medzol 40 Tablet", "Medrol 40 Tablet"]);
+    const one = await findMatches(db, read("Medzol 40", [salt("methylprednisolone", "40mg")]));
+    expect(one.map((m) => m.brand)).toEqual(["Medrol 40 Tablet"]);
+  });
+
+  it("keeps a third salt printed on the strip", async () => {
+    const printed = [
+      salt("aceclofenac", "100mg"),
+      salt("paracetamol", "325mg"),
+      salt("serratiopeptidase", "15mg"),
+    ];
+    const [zerodol] = await findMatches(db, read("Zerodol-SP", printed));
+    expect(zerodol.salts).toEqual(printed);
+    expect(zerodol.maybeIncomplete).toBe(false);
+  });
+
+  it("removes a complete brand when the strip shows an extra salt", async () => {
+    const printed = [salt("paracetamol", "650mg"), salt("caffeine", "50mg")];
+    expect(await findMatches(db, read("Dolo 650", printed))).toEqual([]);
+  });
+
+  it("does not count a salt read twice as an extra one", async () => {
+    const printed = [salt("paracetamol", "650mg"), salt("paracetamol", null)];
+    expect(await findMatches(db, read("Dolo 650", printed))).toHaveLength(1);
+  });
+
+  it("removes a combination when the strip shows only one of its salts", async () => {
+    expect(await findMatches(db, read("Zerodol-SP", [salt("aceclofenac", "100mg")]))).toEqual([]);
+  });
+
+  it("warns when the strip's salts were unreadable", async () => {
+    expect((await findMatches(db, read("Zerodol-SP", [])))[0].maybeIncomplete).toBe(true);
+  });
+
+  it("returns nothing without a close brand", async () => {
+    expect(await findMatches(db, read("Qqqqq", []))).toEqual([]);
+    expect(await findMatches(db, read(null, [salt("paracetamol", "650mg")]))).toEqual([]);
+  });
+
+  it("returns at most three", async () => {
+    expect(await findMatches(db, read("Calpol", []))).toHaveLength(3);
+  });
+});
+
+describe("searchByName", () => {
+  it("finds a brand from a short typed name", async () => {
+    expect((await searchByName(db, "dolo"))[0].brand).toBe("Dolo 650 Tablet");
+  });
+
+  it("keeps the ingredient warning", async () => {
+    expect((await searchByName(db, "zerodol"))[0].maybeIncomplete).toBe(true);
+  });
+
+  it("returns at most three, and nothing for nonsense or blank text", async () => {
+    expect(await searchByName(db, "calpol")).toHaveLength(3);
+    expect(await searchByName(db, "qqqqq")).toEqual([]);
+    expect(await searchByName(db, "  ")).toEqual([]);
+  });
+});

@@ -153,7 +153,7 @@ expect(rows[0].maybe_incomplete).toBe(true);
 - If the strip shows more salts than the candidate, keep it only when `maybe_incomplete` is true, and return the strip's fuller salt list.
 - `maybeIncomplete` becomes false only when the strip's salts were read and used.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // misread brand still found
@@ -173,10 +173,10 @@ expect((await findMatches(db, read("Zerodol-SP", [])))[0].maybeIncomplete).toBe(
 expect(await findMatches(db, read("Qqqqq", []))).toEqual([]);
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement with parameterised SQL.
-- [ ] **Step 4:** Run. Expected: PASS.
-- [ ] **Step 5:** Commit `feat: match strip text to brands`.
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement with parameterised SQL.
+- [x] **Step 4:** Run. Expected: PASS.
+- [x] **Step 5:** Commit `feat: match strip text to brands`.
 
 ### Task 4: Reading the photo
 
