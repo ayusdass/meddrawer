@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSalt, sameStrength } from "../lib/salt";
+import { parseSalt, sameSalt, sameStrength } from "../lib/salt";
 
 describe("parseSalt", () => {
   it("reads name and strength in dataset and strip formats", () => {
@@ -56,5 +56,25 @@ describe("sameStrength", () => {
   it("treats an unreadable strength as no conflict", () => {
     expect(sameStrength(null, "650mg")).toBe(true);
     expect(sameStrength("650mg", null)).toBe(true);
+  });
+});
+
+describe("sameSalt", () => {
+  it("ignores a form word that only one side has", () => {
+    expect(sameSalt("metformin hydrochloride", "metformin")).toBe(true);
+    expect(sameSalt("amoxicillin", "amoxicillin trihydrate")).toBe(true);
+    expect(sameSalt("pantoprazole sodium sesquihydrate", "pantoprazole")).toBe(true);
+  });
+
+  it("keeps two different forms apart", () => {
+    expect(sameSalt("metoprolol succinate", "metoprolol tartrate")).toBe(false);
+    expect(sameSalt("diclofenac sodium", "diclofenac potassium")).toBe(false);
+  });
+
+  it("keeps different medicines apart", () => {
+    expect(sameSalt("cetirizine hydrochloride", "levocetirizine")).toBe(false);
+    expect(sameSalt("insulin glargine", "insulin")).toBe(false);
+    expect(sameSalt("vitamin d3", "vitamin")).toBe(false);
+    expect(sameSalt("betamethasone valerate", "betamethasone")).toBe(false);
   });
 });

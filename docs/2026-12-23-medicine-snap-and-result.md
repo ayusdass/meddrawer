@@ -148,7 +148,8 @@ expect(rows[0].maybe_incomplete).toBe(true);
   - `searchByName(db: Db, text: string): Promise<Match[]>` (at most 3)
 
 **Rules**
-- Candidates have brand trigram similarity of at least 0.35, best first.
+- Candidates have brand trigram similarity of at least 0.35, or contain the name that was read ("Crocin" finds "Crocin Advance Tablet"). Best first, and at most 5,000 are considered.
+- Salt names match when only one side states the form, such as hydrochloride. Two different forms, such as succinate and tartrate, do not match (`sameSalt` in `lib/salt.ts`).
 - If the strip's salts were read, drop a candidate when any of its salts is missing from the strip or has a different strength.
 - If the strip shows more salts than the candidate, keep it only when `maybe_incomplete` is true, and return the strip's fuller salt list.
 - `maybeIncomplete` becomes false only when the strip's salts were read and used.

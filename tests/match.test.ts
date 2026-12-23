@@ -26,6 +26,9 @@ beforeAll(async () => {
     ]);
   await add(1000001, "Medzol 40 Tablet", [salt("pantoprazole", "40mg")]);
   await add(1000002, "Medrol 40 Tablet", [salt("methylprednisolone", "40mg")]);
+  await add(1000003, "Crocin Advance 500mg Tablet", [salt("paracetamol", "500mg")]);
+  await add(1000004, "Supirocin Cream", [salt("mupirocin", "2%w/w")]);
+  await add(1000005, "Metolar XR 50 Capsule", [salt("metoprolol succinate", "50mg")]);
   for (let i = 0; i < 5; i++) await add(1000010 + i, `Calpol ${i} Tablet`, [salt("paracetamol", "500mg")]);
 });
 
@@ -80,6 +83,31 @@ describe("findMatches", () => {
 
   it("removes a combination when the strip shows only one of its salts", async () => {
     expect(await findMatches(db, read("Zerodol-SP", [salt("aceclofenac", "100mg")]))).toEqual([]);
+  });
+
+  it("matches a salt printed with its form, and shows our plain name", async () => {
+    const [dolo] = await findMatches(db, read("Dolo 650", [salt("paracetamol hydrochloride", "650mg")]));
+    expect(dolo.salts).toEqual([salt("paracetamol", "650mg")]);
+    expect(await findMatches(db, read("Dolo 650", [salt("paracetamol hydrochloride", "500mg")]))).toEqual([]);
+  });
+
+  it("does not treat a printed form as an extra salt", async () => {
+    const printed = [salt("aceclofenac sodium", "100mg"), salt("paracetamol", "325mg")];
+    const [zerodol] = await findMatches(db, read("Zerodol-SP", printed));
+    expect(zerodol.salts).toEqual([salt("aceclofenac", "100mg"), salt("paracetamol", "325mg")]);
+  });
+
+  it("removes a brand with a different form of the same salt", async () => {
+    expect(await findMatches(db, read("Metolar XR 50", [salt("metoprolol tartrate", "50mg")]))).toEqual([]);
+  });
+
+  it("puts a brand that starts with the short name read above a lookalike", async () => {
+    const [first] = await findMatches(db, read("Crocin", []));
+    expect(first.brand).toBe("Crocin Advance 500mg Tablet");
+  });
+
+  it("still checks the salts of a short-name match", async () => {
+    expect(await findMatches(db, read("Crocin", [salt("paracetamol", "650mg")]))).toEqual([]);
   });
 
   it("warns when the strip's salts were unreadable", async () => {

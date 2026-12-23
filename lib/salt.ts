@@ -33,6 +33,25 @@ export function parseSalt(raw: string): Salt | null {
   return { name, strength: strength?.replace(/[\s,]/g, "").replace(/gm\b/g, "g") ?? null };
 }
 
+// Words for the form a salt comes in. Steroid esters (valerate, propionate) are left out:
+// they change how strong the medicine is.
+const FORMS = new Set(
+  `hydrochloride dihydrochloride hcl hydrobromide sodium potassium calcium magnesium
+   maleate succinate tartrate fumarate citrate phosphate sulphate sulfate
+   besylate besilate mesylate mesilate
+   anhydrous hemihydrate monohydrate dihydrate trihydrate sesquihydrate`.split(/\s+/),
+);
+
+/** A form that only one side states is not a conflict. Two different forms are. */
+export function sameSalt(a: string, b: string): boolean {
+  if (a === b) return true;
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  return (
+    long.startsWith(`${short} `) &&
+    long.slice(short.length + 1).split(" ").every((word) => FORMS.has(word))
+  );
+}
+
 const MICROGRAMS: Record<string, number> = { g: 1e6, mg: 1e3, mcg: 1 };
 
 function inMicrograms(strength: string): string {
