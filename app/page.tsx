@@ -1,69 +1,103 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { HowItWorks } from "@/components/HowItWorks";
+import { Lens } from "@/components/Lens";
+import { Pill } from "@/components/Pill";
+import { Scanner } from "@/components/Scanner";
+import { BRAND } from "@/lib/brand";
+import { DOCTOR_FIRST, NOT_SURE } from "@/lib/messages";
+
+const halves = (left: string, right: string) =>
+  `linear-gradient(90deg,${left} 50%,${right} 50%)`;
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <a className="skip" href="#try">
+        Skip to the scanner
+      </a>
+      <nav className="nav glass" aria-label="Main">
+        <b>{BRAND}</b>
+        <a href="#how">How it works</a>
+        <a href="#safe">Safety</a>
+        <a className="btn" href="#try">
+          Try a scan
+        </a>
+      </nav>
+      <main>
+        <header className="hero">
+          <Pill depth={0.28} angle={38} fill={halves("var(--teal)", "#fff")} style={{ left: -34, top: "62%", width: 120, height: 54 }} />
+          <Pill depth={-0.22} angle={0} fill="var(--sun)" style={{ right: "4%", top: "3%", width: 74, height: 74 }} />
+          <Pill depth={0.5} angle={-24} fill={halves("#e83f6f", "var(--sun)")} style={{ left: "43%", bottom: "5%", width: 96, height: 44 }} />
+          <div className="wrap">
+            <div>
+              <h1>What is this medicine for?</h1>
+              <p>Photograph the strip. Read what it treats in plain words.</p>
+              <div className="acts">
+                <a className="btn" href="#try">
+                  Try a scan
+                </a>
+                <a className="btn line" href="#how">
+                  See how it works
+                </a>
+              </div>
+            </div>
+            <Lens />
+          </div>
+        </header>
+
+        <HowItWorks />
+
+        <section className="try" id="try">
+          <div className="wrap">
+            <div className="top">
+              <h2>Scan your strip</h2>
+              <p>Fill the photo with the side that shows the medicine&apos;s name.</p>
+            </div>
+            <Scanner />
+          </div>
+        </section>
+
+        <section className="safe" id="safe">
+          <div className="wrap">
+            <h2>It knows when to stop</h2>
+            <dl>
+              <div>
+                <dt>It never tells you how many to take</dt>
+                <dd>No pill counts and no times of day. {DOCTOR_FIRST}</dd>
+              </div>
+              <div>
+                <dt>It never guesses</dt>
+                <dd>If none of the matches is yours, it says &ldquo;{NOT_SURE}&rdquo;</dd>
+              </div>
+              <div>
+                <dt>No pharmacist has checked it</dt>
+                <dd>
+                  The facts come from official US medicine labels, written in simpler words. Always
+                  ask a doctor or pharmacist before you take a medicine.
+                </dd>
+              </div>
+              <div>
+                <dt>We do not keep your photo</dt>
+                <dd>
+                  Google&apos;s Gemini reads it and may use it to improve Google&apos;s products, so
+                  photograph only the strip.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section className="end">
+          <Pill depth={-0.12} angle={-32} fill={halves("var(--sun)", "#fff")} style={{ left: "5%", top: "20%", width: 130, height: 58 }} />
+          <Pill depth={0.14} angle={0} fill="#fff" style={{ right: "6%", top: "42%", width: 92, height: 92 }} />
+          <div className="wrap">
+            <h2>Open the drawer and find out</h2>
+            <a className="btn" href="#try">
+              Try a scan
+            </a>
+            <footer>This is not medical advice.</footer>
+          </div>
+        </section>
       </main>
-    </div>
+    </>
   );
 }

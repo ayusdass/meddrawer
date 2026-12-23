@@ -40,3 +40,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# brand dataset, downloaded for the import
+*indian_medicine_data.csv
+
+# Playwright
+/test-results/
+/playwright-report/
+
+# Real strip photos for the accuracy test. Only the answer sheet is kept.
+/strips/*
+!/strips/expected.csv
