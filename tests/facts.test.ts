@@ -58,6 +58,7 @@ describe("sourceName", () => {
     ["https://www.medicines.org.uk/emc/files/pil.1.pdf", "UK leaflet"],
     ["https://assets.hpra.ie/products/Human/1/a.pdf", "Irish leaflet"],
     ["https://www.ema.europa.eu/en/documents/referral/a.pdf", "European leaflet"],
+    ["https://cima.aemps.es/cima/dochtml/p/1/P_1.html", "Spanish leaflet"],
   ])("%s is a %s", (url, name) => {
     expect(sourceName(url)).toBe(name);
   });
@@ -72,12 +73,12 @@ describe("data/salts.json", () => {
     const rows = SaltFacts.array().parse(data);
     const count = (form: string) => rows.filter((row) => row.form === form).length;
     expect({ skin: count("skin"), eye: count("eye"), nose: count("nose"), inhaler: count("inhaler") }).toEqual({
-      skin: 36,
-      eye: 30,
+      skin: 38,
+      eye: 31,
       nose: 7,
       inhaler: 11,
     });
-    expect(count("mouth") + count("injection")).toBe(191);
+    expect(count("mouth") + count("injection")).toBe(434);
     expect(new Set(rows.map((row) => `${row.name} ${row.form}`)).size).toBe(rows.length);
   });
 
@@ -87,6 +88,9 @@ describe("data/salts.json", () => {
     ["Flohale 125 Inhaler", "fluticasone propionate", "inhaler"],
     ["Domstal 10mg Tablet", "domperidone", "mouth"],
     ["Meromac 1000mg Injection", "meropenem", "injection"],
+    ["Ornida 500mg Tablet", "ornidazole", "mouth"],
+    ["Fucidin Cream", "fusidic acid", "skin"],
+    ["Calpol Drops", "paracetamol", "mouth"],
   ])("explains %s", (brand, name, form) => {
     const found = explain({ brand, salts: [{ name, strength: null }] });
     expect(found).toMatchObject({ form, unknown: [] });

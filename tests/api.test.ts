@@ -172,7 +172,9 @@ describe("GET /api/medicine/[id]", () => {
     const gel = await read(900001);
     expect(gel).toMatchObject({ form: "skin", unknown: [] });
     expect(gel.facts[0].uses).not.toEqual((await read(900004)).facts[0].uses);
-    expect(await read(900002)).toMatchObject({ form: "injection", facts: [], unknown: ["diclofenac"] });
+    const injection = await read(900002);
+    expect(injection).toMatchObject({ form: "injection", unknown: [] });
+    expect(injection.facts[0].uses).not.toEqual(gel.facts[0].uses);
     expect((await read(900004)).facts).toHaveLength(1);
     // Our ceftriaxone facts are about the injection.
     expect(await read(900003)).toMatchObject({ form: "injection", unknown: [] });

@@ -16,12 +16,17 @@ const PLACES: [Form, RegExp][] = [
 ];
 const PILL = /\b(?:tablets?|capsules?|syrup|softgels?)\b/;
 
+// Children's drops. These salts are never made as eye, ear or nose drops.
+const DROPS = /\bdrops?\b/;
+const MOUTH_DROPS =
+  /paracetamol|dicyclomine|simethicone|ondansetron|ambroxol|cyproheptadine|domperidone|amoxicillin|hydroxyzine|cefpodoxime|cefalexin|cefixime|cefadroxil|cefaclor|nimesulide/;
+
 const SKIN =
   /\b(?:cream|ointment|gel|lotion|emulgel|soap|shampoo|dusting powder|face wash|body wash|scalp|topical)\b/;
-// Hair solutions, sprays and foams rarely say what they are for.
-const SKIN_SALT = /minoxidil/;
+// Hair solutions and antiseptics rarely say where they go.
+const SKIN_SALT = /minoxidil|povidone iodine/;
 // "Candid-V Gel" is vaginal. "V Bec Lotion" is not.
-const NOT_SKIN = /\b(?:eye|ear|nasal|vaginal|rectal|dental|oph?thalmic|mouth)\b|[\s-]v\d?\b/;
+const NOT_SKIN = /\b(?:\w*gargl\w*|mouth ?wash|pessar(?:y|ies)|douche|lozenges?|eye|ear|nasal|vaginal|rectal|dental|oph?thalmic|mouth)\b|[\s-]v\d?\b/;
 // In a gel or cream these mean acidity, mouth ulcers, piles or hormones.
 const NOT_SKIN_SALT =
   /simethicone|magaldrate|almagate|aluminium hydroxide|oxetacaine|choline salicylate|dobesilate|nifedipine|diltiazem|nitroglycerin|phenylephrine|chlorpheniramine|estradiol|estriol|progesterone/;
@@ -42,6 +47,7 @@ export function formOf({ brand, salts }: Pick<Match, "brand" | "salts">): Form {
   // "Eye Care Tablet" is swallowed, but it is safer to ask.
   if (place) return PILL.test(name) ? "other" : place;
   if (SWALLOWED.test(name) && !NOT_SWALLOWED.test(name)) return "mouth";
+  if (DROPS.test(name) && MOUTH_DROPS.test(names) && !NOT_SWALLOWED.test(name)) return "mouth";
   const forSkin =
     (SKIN.test(name) || SKIN_SALT.test(names)) &&
     !NOT_SKIN.test(name) &&
