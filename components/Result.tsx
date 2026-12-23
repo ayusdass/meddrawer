@@ -17,7 +17,10 @@ const FOOD: Record<SaltFacts["foodTiming"], string> = {
 const NOT_BY_MOUTH: Record<Exclude<Form, "mouth">, string> = {
   injection: "This is an injection. Ask your doctor or pharmacist about it",
   skin: "This goes on the skin. Do not swallow it, and keep it out of your eyes",
-  other: "We only explain medicines for the mouth or the skin. Ask your pharmacist about this one",
+  eye: "This is for the eye, or the ear if the pack says so. Do not swallow it",
+  nose: "This goes in the nose. Do not swallow it, and keep it out of your eyes",
+  inhaler: "You breathe this in. Ask your pharmacist to show you how",
+  other: "We cannot explain this kind of medicine yet. Ask your pharmacist about it",
 };
 
 function Expiry({ expiry }: { expiry: string }) {

@@ -52,11 +52,27 @@ describe("factsFor", () => {
 });
 
 describe("data/salts.json", () => {
-  it("has 100 salts for medicines we swallow or inject, and 36 for the skin", () => {
+  it("has one row for each salt and form", () => {
     const rows = SaltFacts.array().parse(data);
-    const skin = rows.filter((row) => row.form === "skin");
-    expect([rows.length - skin.length, skin.length]).toEqual([100, 36]);
-    expect(new Set(rows.map((row) => `${row.name} ${row.form}`)).size).toBe(136);
+    const count = (form: string) => rows.filter((row) => row.form === form).length;
+    expect({ skin: count("skin"), eye: count("eye"), nose: count("nose"), inhaler: count("inhaler") }).toEqual({
+      skin: 36,
+      eye: 30,
+      nose: 7,
+      inhaler: 11,
+    });
+    expect(count("mouth") + count("injection")).toBe(100);
+    expect(new Set(rows.map((row) => `${row.name} ${row.form}`)).size).toBe(rows.length);
+  });
+
+  it.each([
+    ["Vigamox Eye Drops", "moxifloxacin", "eye"],
+    ["Flomist Nasal Spray", "fluticasone propionate", "nose"],
+    ["Flohale 125 Inhaler", "fluticasone propionate", "inhaler"],
+  ])("explains %s", (brand, name, form) => {
+    const found = explain({ brand, salts: [{ name, strength: null }] });
+    expect(found).toMatchObject({ form, unknown: [], foodTiming: "ask" });
+    expect(found.facts).toHaveLength(1);
   });
 
   it("uses each row only for its own form", () => {

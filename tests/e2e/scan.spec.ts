@@ -177,7 +177,7 @@ test("gives no food advice for something not taken by mouth", async ({ page }) =
   await page.goto("/");
   await photo(page).setInputFiles(small);
   await page.getByRole("button", { name: /Paingo Eye Drops/ }).click();
-  await expect(result(page).getByText("We only explain medicines for the mouth or the skin")).toBeVisible();
+  await expect(result(page).getByText("We cannot explain this kind of medicine yet")).toBeVisible();
   await expect(result(page).getByText(/before or after food/)).toHaveCount(0);
 });
 

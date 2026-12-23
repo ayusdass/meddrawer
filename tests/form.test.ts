@@ -22,13 +22,19 @@ it.each([
   ["AF -C Dusting Powder", "skin"],
   ["Danzol CT Scalp Solution", "skin"],
   ["Aspagol Powder Husk Orange", "other"], // swallowed
-  ["Asthalin Respirator Solution", "other"],
+  ["Asthalin Respirator Solution", "inhaler"],
   ["Aster-X Mouth Wash", "other"],
-  ["Ciplox Eye/Ear Drops", "other"],
-  ["Ciplox Eye Ointment", "other"],
+  ["Ciplox Eye/Ear Drops", "eye"],
+  ["Ciplox Eye Ointment", "eye"],
+  ["Refresh Tears", "eye"],
+  ["Otogesic Ear Drops", "other"],
+  ["Otrivin Nasal Spray", "nose"],
+  ["Asthalin 100mcg Inhaler", "inhaler"],
+  ["Foracort 200 Rotacap", "inhaler"],
+  ["Eye Care Tablet", "other"], // not clear which
   ["Candid-V Gel", "other"], // vaginal
-  ["Azopt Opthalmic Suspension", "other"], // spelled this way in the list
-  ["Budebest Nebuliser Suspension", "other"],
+  ["Azopt Opthalmic Suspension", "eye"], // spelled this way in the list
+  ["Budebest Nebuliser Suspension", "inhaler"],
   ["Candid 100 Vaginal Tablet", "other"],
   ["Avaxim 80U Pediatric Vaccine", "injection"],
   ["Amlenox Oral Paste", "other"],
