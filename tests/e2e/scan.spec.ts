@@ -359,3 +359,14 @@ test("shows the logo, and links to its maker at the bottom", async ({ page }) =>
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
 });
+
+test("can be installed on a phone, and says which cookies it uses", async ({ page, request }) => {
+  await page.goto("/");
+  const href = await page.locator('link[rel="manifest"]').getAttribute("href");
+  const manifest = await (await request.get(href!)).json();
+  expect(manifest).toMatchObject({ name: "MedDrawer", display: "standalone", start_url: "/" });
+  expect(manifest.icons.map((icon: { sizes: string }) => icon.sizes)).toEqual(["192x192", "512x512", "512x512"]);
+  for (const { src } of manifest.icons) expect((await request.get(src)).headers()["content-type"]).toBe("image/png");
+  await page.goto("/privacy");
+  await expect(page.getByRole("heading", { name: "Cookies" })).toBeVisible();
+});

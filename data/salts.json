@@ -3866,5 +3866,1906 @@
     "prescriptionOnly": true,
     "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ae02436e-9528-490e-a844-0c0f6f2843f9",
     "reviewed": false
+  },
+  {
+    "name": "acyclovir",
+    "uses": [
+      "Shingles, chickenpox and genital herpes. It slows the virus but does not cure it"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Vomiting",
+      "Headache",
+      "Diarrhoea"
+    ],
+    "warnings": [
+      "Drink plenty of water with it.",
+      "Tell your doctor if you have kidney disease."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8fdabab2-bc93-48ab-9c13-d22ec90fdcfc",
+    "reviewed": false
+  },
+  {
+    "name": "aluminium hydroxide",
+    "uses": [
+      "Heartburn, sour stomach and acid indigestion"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Ask a doctor first if you have kidney disease.",
+      "It can stop other medicines from working. Ask a pharmacist about the gap to leave."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62c4d403-8f25-0a25-e063-6394a90a2cc9",
+    "reviewed": false
+  },
+  {
+    "name": "magnesium hydroxide",
+    "uses": [
+      "Heartburn, sour stomach and acid indigestion"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Ask a doctor first if you have kidney disease.",
+      "It can stop other medicines from working. Ask a pharmacist about the gap to leave."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=419a7333-9743-8e31-e063-6394a90a4974",
+    "reviewed": false
+  },
+  {
+    "name": "ampicillin",
+    "uses": [
+      "Bacterial infections, such as chest, urine and stomach infections"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Vomiting",
+      "Diarrhoea",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Finish the full course, even if you feel better.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later."
+    ],
+    "foodTiming": "before",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4134cd79-c895-4e6e-b1d5-8e01c38bf2d1",
+    "reviewed": false
+  },
+  {
+    "name": "aripiprazole",
+    "uses": [
+      "Schizophrenia and bipolar disorder",
+      "Depression, together with another medicine"
+    ],
+    "sideEffects": [
+      "Restlessness",
+      "Nausea",
+      "Dizziness",
+      "Trouble sleeping"
+    ],
+    "warnings": [
+      "Tell your doctor at once about new sadness or thoughts of self-harm.",
+      "It is risky for older people with dementia.",
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you.",
+      "Stand up slowly. It can make you dizzy or faint."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34127431-6ad7-402f-bc22-1429c55d921c",
+    "reviewed": false
+  },
+  {
+    "name": "baclofen",
+    "uses": [
+      "Tight, stiff muscles and spasms from nerve disease, such as multiple sclerosis"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Dizziness",
+      "Tiredness",
+      "Nausea"
+    ],
+    "warnings": [
+      "Do not stop it suddenly. Ask your doctor how to stop.",
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you.",
+      "Do not drink alcohol with it.",
+      "Tell your doctor if you have kidney disease."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2517f71f-f452-1f56-e063-6394a90a6ef1",
+    "reviewed": false
+  },
+  {
+    "name": "caffeine",
+    "uses": [
+      "Feeling tired or sleepy. It is often added to painkillers and cold medicines"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Have less coffee, tea and cola with it. Too much can make you nervous and your heart beat fast.",
+      "It is not for children under 12."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82c582ce-1360-4c4f-b9a7-a5a43cf5fd2c",
+    "reviewed": false
+  },
+  {
+    "name": "carbamazepine",
+    "uses": [
+      "Epilepsy (fits)",
+      "Nerve pain in the face (trigeminal neuralgia)"
+    ],
+    "sideEffects": [
+      "Dizziness",
+      "Sleepiness",
+      "Unsteady walking",
+      "Nausea",
+      "Vomiting"
+    ],
+    "warnings": [
+      "Stop and get help at once for a rash, blisters or mouth sores. It can cause a deadly skin reaction, more often in Asian people.",
+      "Tell your doctor about fever, sore throat or easy bruising. It can lower blood cells.",
+      "Do not stop it suddenly. That can bring on more fits.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ccee1ed-3d7c-452b-9519-c1ddb92893df",
+    "reviewed": false
+  },
+  {
+    "name": "carvedilol",
+    "uses": [
+      "Heart failure, high blood pressure, and after a heart attack"
+    ],
+    "sideEffects": [
+      "Dizziness",
+      "Tiredness",
+      "Diarrhoea",
+      "Weight gain"
+    ],
+    "warnings": [
+      "Do not stop it suddenly. That can cause chest pain or a heart attack.",
+      "Do not take it if you have asthma.",
+      "Do not take it with a very slow heartbeat or heart block.",
+      "Stand up slowly. It can make you dizzy or faint."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81bc612d-5674-45b9-a1f5-2cb4fa625747",
+    "reviewed": false
+  },
+  {
+    "name": "clindamycin",
+    "uses": [
+      "Serious bacterial infections"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea",
+      "Vomiting",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Finish the full course, even if you feel better.",
+      "Take it with a full glass of water so it does not hurt your throat.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=df9a2a41-b132-4f43-8940-b2d773b1369a",
+    "reviewed": false
+  },
+  {
+    "name": "clobazam",
+    "uses": [
+      "Fits in Lennox-Gastaut syndrome, a severe kind of epilepsy, with other medicines"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Fever",
+      "Constipation"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "Do not stop it suddenly. That can bring on more fits.",
+      "It can be habit-forming. Take only what your doctor told you, and never share it.",
+      "It can slow or stop breathing. Never mix it with alcohol, sleeping pills or other strong painkillers.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=721dde68-db83-4dad-8649-8046cb455372",
+    "reviewed": false
+  },
+  {
+    "name": "clomiphene",
+    "uses": [
+      "Helping women who do not release eggs to become pregnant"
+    ],
+    "sideEffects": [
+      "Hot flushes",
+      "Period pain or belly bloating",
+      "Nausea"
+    ],
+    "warnings": [
+      "Stop and call your doctor for blurred sight or strong belly pain.",
+      "Do not take it if you are already pregnant.",
+      "It raises the chance of having twins or more."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72719958-7454-4c54-9bb4-f3054d0c5d82",
+    "reviewed": false
+  },
+  {
+    "name": "clozapine",
+    "uses": [
+      "Severe schizophrenia, when other medicines have not worked"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Dizziness",
+      "Extra saliva",
+      "Fast heartbeat",
+      "Constipation",
+      "Weight gain"
+    ],
+    "warnings": [
+      "You need regular blood tests. Tell your doctor at once about fever or a sore throat.",
+      "Get help for chest pain, fits or bad constipation.",
+      "It is risky for older people with dementia.",
+      "Stand up slowly. It can make you dizzy or faint."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d36c298b-7292-46e0-898f-43d3e11c3cf4",
+    "reviewed": false
+  },
+  {
+    "name": "codeine",
+    "uses": [
+      "Mild to moderate pain, when other painkillers are not enough"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Dizziness",
+      "Nausea",
+      "Vomiting",
+      "Constipation"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "It can slow or stop breathing. Never mix it with alcohol, sleeping pills or other strong painkillers.",
+      "Never give it to a child under 12.",
+      "It can be habit-forming. Take only what your doctor told you, and never share it.",
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62a8b12a-e078-daa1-e063-6294a90a3a28",
+    "reviewed": false
+  },
+  {
+    "name": "desloratadine",
+    "uses": [
+      "Hay fever and other allergies, with sneezing or a runny nose",
+      "Itchy hives"
+    ],
+    "sideEffects": [
+      "Dry mouth",
+      "Sore throat",
+      "Tiredness",
+      "Sleepiness"
+    ],
+    "warnings": [
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing.",
+      "Tell your doctor if you have liver or kidney disease."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a90b899-7746-43dc-ac8a-e754428eb30c",
+    "reviewed": false
+  },
+  {
+    "name": "dutasteride",
+    "uses": [
+      "An enlarged prostate in men"
+    ],
+    "sideEffects": [
+      "Sexual problems"
+    ],
+    "warnings": [
+      "A pregnant woman must not touch a leaking capsule. It can harm a baby boy.",
+      "Do not give blood while you take it, or for 6 months after.",
+      "It changes the PSA blood test. Tell your doctor you take it."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ee1eef5-8ec7-46c1-b4fa-13184915448f",
+    "reviewed": false
+  },
+  {
+    "name": "enalapril",
+    "uses": [
+      "High blood pressure and heart failure"
+    ],
+    "sideEffects": [
+      "Dizziness",
+      "Tiredness",
+      "Headache",
+      "Cough"
+    ],
+    "warnings": [
+      "Get help at once for swelling of the face, lips or tongue.",
+      "Never take it if you are or could be pregnant. It can harm the baby.",
+      "Ask your doctor before using salt substitutes or potassium.",
+      "Stand up slowly. It can make you dizzy or faint."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1df1832-dce4-443f-87fc-e4177d069035",
+    "reviewed": false
+  },
+  {
+    "name": "lisinopril",
+    "uses": [
+      "High blood pressure, heart failure, and after a heart attack"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Dizziness",
+      "Cough",
+      "Low blood pressure"
+    ],
+    "warnings": [
+      "Get help at once for swelling of the face, lips or tongue.",
+      "Never take it if you are or could be pregnant. It can harm the baby.",
+      "Ask your doctor before using salt substitutes or potassium.",
+      "Stand up slowly. It can make you dizzy or faint."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aa518e1-d989-1fde-e054-00144ff88e88",
+    "reviewed": false
+  },
+  {
+    "name": "etodolac",
+    "uses": [
+      "Pain, and joint pain from arthritis"
+    ],
+    "sideEffects": [
+      "Stomach pain",
+      "Indigestion",
+      "Constipation",
+      "Diarrhoea",
+      "Gas"
+    ],
+    "warnings": [
+      "It can cause stomach bleeding and ulcers. Get help for black stools or vomiting blood.",
+      "It can raise the risk of a heart attack or stroke, more so with long use or heart disease.",
+      "Do not take it if aspirin or another painkiller has ever given you asthma or an allergy.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2008a8f7-9806-438a-affe-89da389c271e",
+    "reviewed": false
+  },
+  {
+    "name": "piroxicam",
+    "uses": [
+      "Joint pain and swelling from arthritis"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Constipation",
+      "Stomach pain",
+      "Headache",
+      "Dizziness"
+    ],
+    "warnings": [
+      "It can cause stomach bleeding and ulcers. Get help for black stools or vomiting blood.",
+      "It can raise the risk of a heart attack or stroke, more so with long use or heart disease.",
+      "Do not take it if aspirin or another painkiller has ever given you asthma or an allergy.",
+      "Tell your doctor if you are or may be pregnant.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41425352-2a59-43ef-bccc-f8cc69e72be4",
+    "reviewed": false
+  },
+  {
+    "name": "naproxen",
+    "uses": [
+      "Pain, such as headache, toothache, back pain, period pain and arthritis",
+      "Fever"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "It can cause stomach bleeding and ulcers. Get help for black stools or vomiting blood.",
+      "It can raise the risk of a heart attack or stroke, more so with long use or heart disease.",
+      "Do not take it if aspirin or another painkiller has ever given you asthma or an allergy.",
+      "Do not take it in the last 3 months of pregnancy unless your doctor says so."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1042b202-e8ee-1839-e063-6294a90ac90b",
+    "reviewed": false
+  },
+  {
+    "name": "ezetimibe",
+    "uses": [
+      "High cholesterol, often with a statin"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Joint pain",
+      "Tiredness"
+    ],
+    "warnings": [
+      "Get help for yellow skin or eyes, dark urine or strong tiredness. It can harm the liver.",
+      "Tell your doctor about muscle pain or weakness you cannot explain.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b6e77d9b-a553-63e0-e053-2a95a90a18fe",
+    "reviewed": false
+  },
+  {
+    "name": "flavoxate",
+    "uses": [
+      "Pain or burning when passing urine, and needing to go often or in a hurry"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Vomiting",
+      "Dry mouth",
+      "Headache",
+      "Dizziness"
+    ],
+    "warnings": [
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you.",
+      "Tell your doctor if you have glaucoma, or a blockage in the gut or urine."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6a06eda-2480-4c0d-8d1e-9e3e89d3ee88",
+    "reviewed": false
+  },
+  {
+    "name": "glibenclamide",
+    "uses": [
+      "Type 2 diabetes, with diet and exercise"
+    ],
+    "sideEffects": [
+      "Low blood sugar",
+      "Nausea",
+      "Heartburn"
+    ],
+    "warnings": [
+      "It can make blood sugar too low. Know the signs, such as shaking, sweating and confusion.",
+      "It is not for type 1 diabetes or diabetic ketoacidosis.",
+      "Tell your doctor if you have liver or kidney disease.",
+      "Do not drink alcohol with it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e661288-2d24-4403-86a1-754afa1d04ff",
+    "reviewed": false
+  },
+  {
+    "name": "haloperidol",
+    "uses": [
+      "Psychosis, such as schizophrenia, and tics in Tourette's"
+    ],
+    "sideEffects": [
+      "Stiff muscles",
+      "Sleepiness",
+      "Trouble sleeping"
+    ],
+    "warnings": [
+      "Tell your doctor about stiff muscles, shaking or movements you cannot control.",
+      "Get help at once for high fever with stiff muscles.",
+      "Tell your doctor if you have heart disease or an uneven heartbeat.",
+      "It is risky for older people with dementia."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8bfdc739-51b4-4914-9a60-923e83762307",
+    "reviewed": false
+  },
+  {
+    "name": "isotretinoin",
+    "uses": [
+      "Very bad acne that other treatments have not cleared"
+    ],
+    "sideEffects": [
+      "Dry lips and skin",
+      "Back pain",
+      "Joint pain",
+      "Headache"
+    ],
+    "warnings": [
+      "Never take it if you are or could be pregnant. It causes severe birth defects.",
+      "Tell your doctor at once about new sadness or thoughts of self-harm.",
+      "Do not give blood while you take it, or for a month after.",
+      "Do not take vitamin A with it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9f1c8971-c6dc-4708-848b-5cee50b6c32a",
+    "reviewed": false
+  },
+  {
+    "name": "lactulose",
+    "uses": [
+      "Constipation"
+    ],
+    "sideEffects": [
+      "Gas",
+      "Stomach pain",
+      "Diarrhoea"
+    ],
+    "warnings": [
+      "Tell your doctor if you have diabetes. It contains some sugar.",
+      "It can take 1 to 2 days to work."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3fb6e908-893c-5a57-e063-6294a90a1bfc",
+    "reviewed": false
+  },
+  {
+    "name": "lamotrigine",
+    "uses": [
+      "Epilepsy (fits)",
+      "Bipolar disorder"
+    ],
+    "sideEffects": [
+      "Dizziness",
+      "Headache",
+      "Double vision",
+      "Unsteady walking",
+      "Nausea",
+      "Sleepiness"
+    ],
+    "warnings": [
+      "Get help at once for any rash. It can become deadly, most often in the first weeks.",
+      "Do not stop it suddenly. That can bring on more fits.",
+      "Tell your doctor at once about new sadness or thoughts of self-harm."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "reviewed": false
+  },
+  {
+    "name": "lansoprazole",
+    "uses": [
+      "Heartburn that comes often. It lowers stomach acid"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not use it for trouble swallowing, vomiting blood or black stools. See a doctor.",
+      "It can take 1 to 4 days to work fully.",
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case."
+    ],
+    "foodTiming": "before",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5cbfc253-35b2-0b6e-bdba-0e212fb59f71",
+    "reviewed": false
+  },
+  {
+    "name": "letrozole",
+    "uses": [
+      "Breast cancer in women after menopause"
+    ],
+    "sideEffects": [
+      "Hot flushes",
+      "Joint pain",
+      "Tiredness",
+      "Headache",
+      "Dizziness"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "Never take it if you are or could be pregnant. It can harm the baby.",
+      "It can thin the bones. Your doctor may check them."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63e54b62-a30d-4a56-9215-75e7a0b0bf02",
+    "reviewed": false
+  },
+  {
+    "name": "loratadine",
+    "uses": [
+      "Hay fever and allergy: a runny nose, sneezing, and itchy, watery eyes"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Ask a doctor first if you have liver or kidney disease.",
+      "Do not take more than directed. More can make you sleepy."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bb2f56-3291-887d-e063-6394a90a7690",
+    "reviewed": false
+  },
+  {
+    "name": "lorazepam",
+    "uses": [
+      "Anxiety, for a short time"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Dizziness",
+      "Tiredness",
+      "Unsteady walking"
+    ],
+    "warnings": [
+      "It can be habit-forming. Take only what your doctor told you, and never share it.",
+      "It can slow or stop breathing. Never mix it with alcohol, sleeping pills or other strong painkillers.",
+      "Do not stop it suddenly. Ask your doctor how to stop.",
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=86630bdd-13ad-4ab5-9e94-fcf2ea2113e1",
+    "reviewed": false
+  },
+  {
+    "name": "lumefantrine",
+    "uses": [
+      "Malaria"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Loss of appetite",
+      "Dizziness",
+      "Tiredness",
+      "Joint pain",
+      "Fever"
+    ],
+    "warnings": [
+      "Tell your doctor if you have heart disease or an uneven heartbeat.",
+      "If you vomit soon after a dose, ask your doctor whether to take it again.",
+      "Tell your doctor if fever comes back or you cannot eat."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7866ec19-dfac-47d4-a53f-511a12643cbf",
+    "reviewed": false
+  },
+  {
+    "name": "artemether",
+    "uses": [
+      "Malaria"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Loss of appetite",
+      "Dizziness",
+      "Tiredness",
+      "Joint pain",
+      "Fever"
+    ],
+    "warnings": [
+      "Tell your doctor if you have heart disease or an uneven heartbeat.",
+      "If you vomit soon after a dose, ask your doctor whether to take it again.",
+      "Tell your doctor if fever comes back or you cannot eat."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7866ec19-dfac-47d4-a53f-511a12643cbf",
+    "reviewed": false
+  },
+  {
+    "name": "mirtazapine",
+    "uses": [
+      "Depression"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Weight gain",
+      "Dizziness"
+    ],
+    "warnings": [
+      "Tell your doctor at once about new sadness or thoughts of self-harm.",
+      "Do not stop it suddenly. Ask your doctor how to stop.",
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you.",
+      "Tell your doctor about fever or a sore throat. It can lower white blood cells."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9135e7db-cba4-4150-a69c-fdf2a347a785",
+    "reviewed": false
+  },
+  {
+    "name": "nebivolol",
+    "uses": [
+      "High blood pressure"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Tiredness"
+    ],
+    "warnings": [
+      "Do not stop it suddenly. That can cause chest pain or a heart attack.",
+      "Do not take it with a very slow heartbeat or heart block.",
+      "Tell your doctor if you have asthma or diabetes. It can hide the signs of low blood sugar."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ebcc539-efe0-4545-bd83-37c20de7efb0",
+    "reviewed": false
+  },
+  {
+    "name": "nitroglycerin",
+    "uses": [
+      "Chest pain from narrowed heart arteries (angina)"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Dizziness",
+      "Low blood pressure"
+    ],
+    "warnings": [
+      "Never take it with sildenafil, tadalafil or similar medicines. Blood pressure can drop to a deadly level.",
+      "Call an ambulance if chest pain does not go away.",
+      "Stand up slowly. It can make you dizzy or faint."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=698a46a6-29b5-4763-9442-ec9ad5eea86b",
+    "reviewed": false
+  },
+  {
+    "name": "norethisterone",
+    "uses": [
+      "Missed periods, heavy or irregular bleeding, and endometriosis"
+    ],
+    "sideEffects": [
+      "Spotting or a changed period",
+      "Swollen legs or feet"
+    ],
+    "warnings": [
+      "Do not take it if you are or may be pregnant.",
+      "Get help for leg pain or swelling, chest pain or sudden trouble seeing.",
+      "Tell your doctor if you have had breast cancer, blood clots or liver disease."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f39b608-cc62-4ff0-a52a-bc3343275269",
+    "reviewed": false
+  },
+  {
+    "name": "oxcarbazepine",
+    "uses": [
+      "Epilepsy (fits)"
+    ],
+    "sideEffects": [
+      "Dizziness",
+      "Sleepiness",
+      "Double vision",
+      "Nausea",
+      "Vomiting",
+      "Headache"
+    ],
+    "warnings": [
+      "Get help for confusion, bad headache or more fits. It can make sodium in the blood too low.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing.",
+      "Do not stop it suddenly. That can bring on more fits.",
+      "Tell your doctor at once about new sadness or thoughts of self-harm."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=64c485d3-943b-449f-b6b5-4ad2badebd4f",
+    "reviewed": false
+  },
+  {
+    "name": "progesterone (natural micronized)",
+    "uses": [
+      "Missed periods from low hormones, and protecting the womb during hormone treatment"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Dizziness"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "Get help for leg pain or swelling, chest pain or sudden trouble seeing.",
+      "Do not take it if you have had breast cancer, blood clots or liver disease.",
+      "Some kinds contain peanut oil. Do not take those if you are allergic to peanuts."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4884017f-3314-cd26-e063-6294a90a4e7e",
+    "reviewed": false
+  },
+  {
+    "name": "pseudoephedrine",
+    "uses": [
+      "A blocked nose from a cold or allergy"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Ask a doctor first if you have heart disease, high blood pressure, thyroid disease, diabetes or trouble passing urine.",
+      "Stop and ask a doctor if you get nervous, dizzy or cannot sleep."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a9e0336-c0c2-43f8-aeea-668d4a209714",
+    "reviewed": false
+  },
+  {
+    "name": "quinine",
+    "uses": [
+      "Malaria"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Ringing in the ears",
+      "Nausea",
+      "Dizziness"
+    ],
+    "warnings": [
+      "Do not take it for leg cramps. It can cause deadly bleeding problems.",
+      "Tell your doctor if you have heart disease or an uneven heartbeat.",
+      "Get help for easy bruising or bleeding.",
+      "It can make blood sugar too low. Know the signs, such as shaking, sweating and confusion."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f567d5c7-ea5d-49a7-a035-b47208135f73",
+    "reviewed": false
+  },
+  {
+    "name": "rifampicin",
+    "uses": [
+      "Tuberculosis (TB), always with other TB medicines"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Heartburn",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Never skip doses. Missing them can make TB hard to treat.",
+      "Get help for yellow skin or eyes, dark urine or strong tiredness. It can harm the liver.",
+      "Urine, sweat and tears can turn red-orange. It can stain contact lenses for good.",
+      "Birth control pills may not work with it. Ask about another method."
+    ],
+    "foodTiming": "before",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "reviewed": false
+  },
+  {
+    "name": "rifaximin",
+    "uses": [
+      "Travellers' diarrhoea and irritable bowel with diarrhoea",
+      "Confusion from liver disease (hepatic encephalopathy)"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Nausea",
+      "Constipation",
+      "Dizziness",
+      "Swollen legs or feet"
+    ],
+    "warnings": [
+      "Do not use it for diarrhoea with fever or blood. See a doctor.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7afafa63-3236-4212-9589-045db6b01c0b",
+    "reviewed": false
+  },
+  {
+    "name": "salbutamol",
+    "uses": [
+      "Wheezing and tight breathing from asthma and lung disease"
+    ],
+    "sideEffects": [
+      "Restlessness",
+      "Shaking",
+      "Headache",
+      "Fast heartbeat"
+    ],
+    "warnings": [
+      "If it stops helping, your asthma may be getting worse. See a doctor soon.",
+      "Tell your doctor if you have heart disease, high blood pressure, thyroid disease, fits or diabetes."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=230d66fc-f62c-42a6-adb3-0a0f879c8ad4",
+    "reviewed": false
+  },
+  {
+    "name": "silodosin",
+    "uses": [
+      "An enlarged prostate in men, with trouble passing urine"
+    ],
+    "sideEffects": [
+      "Sexual problems",
+      "Dizziness",
+      "Diarrhoea",
+      "Headache"
+    ],
+    "warnings": [
+      "Stand up slowly. It can make you dizzy or faint.",
+      "Tell your eye doctor you take it before cataract surgery.",
+      "Do not take it if you have severe kidney or liver disease."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=365a86b3-748a-465d-b489-dba1479be670",
+    "reviewed": false
+  },
+  {
+    "name": "sitagliptin",
+    "uses": [
+      "Type 2 diabetes, with diet and exercise"
+    ],
+    "sideEffects": [
+      "Runny or blocked nose",
+      "Headache"
+    ],
+    "warnings": [
+      "Get medical help for strong stomach pain that does not go away.",
+      "It is not for type 1 diabetes.",
+      "Tell your doctor if you have kidney disease.",
+      "Tell your doctor about swelling, trouble breathing or bad joint pain."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6809489b-cd3e-468a-b59c-3d8f88fe1b92",
+    "reviewed": false
+  },
+  {
+    "name": "sodium valproate",
+    "uses": [
+      "Epilepsy (fits)",
+      "Bipolar disorder"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Vomiting",
+      "Stomach pain",
+      "Sleepiness",
+      "Dizziness",
+      "Hair loss"
+    ],
+    "warnings": [
+      "It can cause birth defects. Women who could become pregnant must talk to their doctor first.",
+      "Get help for yellow skin or eyes, dark urine or strong tiredness. It can harm the liver.",
+      "Get medical help for strong stomach pain that does not go away.",
+      "Do not stop it suddenly. That can bring on more fits."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1004e77e-b572-4d39-8ddd-5325612dad7b",
+    "reviewed": false
+  },
+  {
+    "name": "valproic acid",
+    "uses": [
+      "Epilepsy (fits)"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Vomiting",
+      "Stomach pain",
+      "Sleepiness",
+      "Dizziness",
+      "Hair loss"
+    ],
+    "warnings": [
+      "It can cause birth defects. Women who could become pregnant must talk to their doctor first.",
+      "Get help for yellow skin or eyes, dark urine or strong tiredness. It can harm the liver.",
+      "Get medical help for strong stomach pain that does not go away.",
+      "Do not stop it suddenly. That can bring on more fits."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=453444b6-1f50-49de-ab3c-1e429c83bffa",
+    "reviewed": false
+  },
+  {
+    "name": "tadalafil",
+    "uses": [
+      "Trouble getting or keeping an erection",
+      "An enlarged prostate in men"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Indigestion",
+      "Back pain",
+      "Muscle pain",
+      "Hot flushes"
+    ],
+    "warnings": [
+      "Never take it with nitrate medicines for chest pain, such as nitroglycerin. It can be deadly.",
+      "Get help for an erection that lasts more than 4 hours, or sudden loss of sight or hearing.",
+      "Tell your doctor if you have heart disease or an uneven heartbeat."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b96ae7f1-7d4a-a211-e053-2995a90ab6e2",
+    "reviewed": false
+  },
+  {
+    "name": "tapentadol",
+    "uses": [
+      "Strong, short-term pain that other painkillers do not control"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Dizziness",
+      "Vomiting",
+      "Sleepiness"
+    ],
+    "warnings": [
+      "It can be habit-forming. Take only what your doctor told you, and never share it.",
+      "It can slow or stop breathing. Never mix it with alcohol, sleeping pills or other strong painkillers.",
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you.",
+      "Tell your doctor if you have fits, or take medicine for depression."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b769a76-5ca5-b2e9-e063-6394a90a1b1b",
+    "reviewed": false
+  },
+  {
+    "name": "terbinafine",
+    "uses": [
+      "Fungal infections of the nails"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Indigestion",
+      "Stomach pain",
+      "Skin rash",
+      "Headache"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "Get help for yellow skin or eyes, dark urine or strong tiredness. It can harm the liver.",
+      "Tell your doctor if food tastes strange or you lose your sense of taste.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cacf5fe4-8c24-47ed-9a2b-b70aa5d45ef2",
+    "reviewed": false
+  },
+  {
+    "name": "tizanidine",
+    "uses": [
+      "Tight, stiff muscles"
+    ],
+    "sideEffects": [
+      "Dry mouth",
+      "Sleepiness",
+      "Tiredness",
+      "Dizziness"
+    ],
+    "warnings": [
+      "Stand up slowly. It can make you dizzy or faint.",
+      "Do not take it with ciprofloxacin or fluvoxamine.",
+      "Do not stop it suddenly. Ask your doctor how to stop.",
+      "Get help for yellow skin or eyes, dark urine or strong tiredness. It can harm the liver.",
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72f25135-1333-4e52-83f5-7df7d90e68bb",
+    "reviewed": false
+  },
+  {
+    "name": "trifluoperazine",
+    "uses": [
+      "Schizophrenia, and short-term treatment of strong anxiety"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Dizziness",
+      "Dry mouth",
+      "Trouble sleeping",
+      "Blurred sight"
+    ],
+    "warnings": [
+      "Tell your doctor about stiff muscles, shaking or movements you cannot control.",
+      "It is risky for older people with dementia.",
+      "It can make you sleepy or dizzy. Do not drive until you know how it affects you.",
+      "Get help at once for high fever with stiff muscles."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=069d3469-138b-4e4f-a7bb-6acac5f86abb",
+    "reviewed": false
+  },
+  {
+    "name": "zolpidem",
+    "uses": [
+      "Trouble falling or staying asleep, for a short time"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Sleepiness",
+      "Dizziness"
+    ],
+    "warnings": [
+      "Stop it and call your doctor if you walk, drive or eat while not fully awake.",
+      "Take it only when you can stay in bed for 7 to 8 hours.",
+      "It can be habit-forming. Take only what your doctor told you, and never share it.",
+      "Do not drink alcohol with it.",
+      "Tell your doctor at once about new sadness or thoughts of self-harm."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=625fad5b-8817-4773-a2fc-20b662140e6e",
+    "reviewed": false
+  },
+  {
+    "name": "domperidone",
+    "uses": [
+      "Nausea and vomiting"
+    ],
+    "sideEffects": [
+      "Dry mouth"
+    ],
+    "warnings": [
+      "Do not take it if you have a heart problem, heart failure or a serious liver problem.",
+      "Tell your doctor about a fast or uneven heartbeat, or if you faint.",
+      "Do not take it for longer than your doctor says.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.medicines.org.uk/emc/files/pil.101741.pdf",
+    "reviewed": false
+  },
+  {
+    "name": "etoricoxib",
+    "uses": [
+      "Pain and swelling from arthritis and gout",
+      "Short-term pain after dental surgery"
+    ],
+    "sideEffects": [
+      "Stomach pain",
+      "Swollen legs or feet",
+      "Dizziness",
+      "Headache",
+      "Fast heartbeat",
+      "Constipation"
+    ],
+    "warnings": [
+      "Do not take it if you have heart failure, or have had a heart attack or stroke.",
+      "Have your blood pressure checked. It can go up.",
+      "It can cause stomach bleeding and ulcers. Get help for black stools or vomiting blood.",
+      "Do not take it if aspirin or another painkiller has ever given you asthma or an allergy.",
+      "Do not take it if you are pregnant or breast-feeding."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.medicines.org.uk/emc/files/pil.8537.pdf",
+    "reviewed": false
+  },
+  {
+    "name": "aceclofenac",
+    "uses": [
+      "Pain, redness and swelling in the joints from arthritis"
+    ],
+    "sideEffects": [
+      "Dizziness",
+      "Nausea",
+      "Diarrhoea"
+    ],
+    "warnings": [
+      "It can cause stomach bleeding and ulcers. Get help for black stools or vomiting blood.",
+      "Do not take it if aspirin or another painkiller has ever given you asthma or an allergy.",
+      "Do not take it if you have heart failure, or have had a heart attack or stroke.",
+      "Tell your doctor if you have liver or kidney disease.",
+      "Do not take it in the last 3 months of pregnancy."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://assets.hpra.ie/products/Human/24921/09f60fb9-e235-4075-9eba-27dffcebce35.pdf",
+    "reviewed": false
+  },
+  {
+    "name": "nimesulide",
+    "uses": [
+      "Short-term strong pain, and period pain"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "It can badly harm the liver. Stop and get help for yellow skin, dark urine, tiredness or loss of appetite.",
+      "Never give it to a child under 12.",
+      "Do not take it with paracetamol or other painkillers unless your doctor says so.",
+      "Do not use it for longer than 15 days.",
+      "Do not take it if you have liver, kidney or heart disease."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.ema.europa.eu/en/documents/referral/nimesulide-article-107-procedures-annex-iii_en.pdf",
+    "reviewed": false
+  },
+  {
+    "name": "thiocolchicoside",
+    "uses": [
+      "Painful, tight muscles, together with other treatment"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not take it if you are pregnant, could become pregnant without birth control, or are breast-feeding.",
+      "Do not take it for longer than 7 days, or in a higher dose than you were told."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.ema.europa.eu/en/documents/referral/thiocolchicoside-article-31-referral-annex-iii_en.pdf",
+    "reviewed": false
+  },
+  {
+    "name": "betahistine",
+    "uses": [
+      "Ménière's disease: dizziness, ringing in the ears and hearing loss"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Indigestion",
+      "Headache"
+    ],
+    "warnings": [
+      "Tell your doctor if you have asthma or have had a stomach ulcer.",
+      "Do not take it if you have a rare growth of the adrenal gland (pheochromocytoma).",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.medicines.org.uk/emc/files/pil.7053.pdf",
+    "reviewed": false
+  },
+  {
+    "name": "gliclazide",
+    "uses": [
+      "Type 2 diabetes, with diet and exercise"
+    ],
+    "sideEffects": [
+      "Low blood sugar"
+    ],
+    "warnings": [
+      "It can make blood sugar too low. Know the signs, such as shaking, sweating and confusion.",
+      "Eat regular meals. Skipping them can make blood sugar too low.",
+      "It is not for type 1 diabetes.",
+      "Do not take it if you have severe liver or kidney disease.",
+      "Do not drink alcohol with it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.medicines.org.uk/emc/files/pil.7023.pdf",
+    "reviewed": false
+  },
+  {
+    "name": "vildagliptin",
+    "uses": [
+      "Type 2 diabetes, with diet and exercise"
+    ],
+    "sideEffects": [
+      "Sore throat",
+      "Runny or blocked nose",
+      "Headache",
+      "Dizziness",
+      "Shaking"
+    ],
+    "warnings": [
+      "Get help for yellow skin or eyes, dark urine or strong tiredness. It can harm the liver.",
+      "Get medical help for strong stomach pain that does not go away.",
+      "It is not for type 1 diabetes.",
+      "Tell your doctor if you have heart failure or kidney problems."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.medicines.org.uk/emc/files/pil.101149.pdf",
+    "reviewed": false
+  },
+  {
+    "name": "amisulpride",
+    "uses": [
+      "Schizophrenia"
+    ],
+    "sideEffects": [
+      "Shaking",
+      "Stiff muscles",
+      "Restlessness",
+      "Extra saliva"
+    ],
+    "warnings": [
+      "Tell your doctor if you have heart disease or an uneven heartbeat.",
+      "Tell your doctor about stiff muscles or movements you cannot control.",
+      "Get help at once for high fever with stiff muscles.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.medicines.org.uk/emc/product/548/pil",
+    "reviewed": false
+  },
+  {
+    "name": "ambroxol",
+    "uses": [
+      "Cough with thick mucus. It thins the mucus so it is easier to bring up"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Stop at once and get help for swelling, a rash, blisters or trouble breathing."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.ema.europa.eu/en/medicines/human/referrals/ambroxol-bromhexine-containing-medicines",
+    "reviewed": false
+  },
+  {
+    "name": "bromhexine",
+    "uses": [
+      "Cough with thick mucus. It thins the mucus so it is easier to bring up"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Stop at once and get help for swelling, a rash, blisters or trouble breathing."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://www.ema.europa.eu/en/medicines/human/referrals/ambroxol-bromhexine-containing-medicines",
+    "reviewed": false
+  },
+  {
+    "name": "amikacin",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "It can harm the kidneys and hearing. Tell your doctor about ringing in the ears or less urine.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f260ff2a-76a0-4672-9516-91c344b67890",
+    "reviewed": false
+  },
+  {
+    "name": "ampicillin",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19546563-50b7-4160-8cbe-f8e7079cba69",
+    "reviewed": false
+  },
+  {
+    "name": "sulbactam",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections. It is always mixed with another antibiotic to help it work"
+    ],
+    "sideEffects": [
+      "Pain where it is injected",
+      "Diarrhoea",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a722de6-9dc0-4fb9-b63a-225385aa3314",
+    "reviewed": false
+  },
+  {
+    "name": "tazobactum",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections. These two medicines are given together"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Constipation",
+      "Nausea",
+      "Headache",
+      "Trouble sleeping"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "reviewed": false
+  },
+  {
+    "name": "piperacillin",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections. These two medicines are given together"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Constipation",
+      "Nausea",
+      "Headache",
+      "Trouble sleeping"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "reviewed": false
+  },
+  {
+    "name": "cefepime",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Pain where it is injected",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Tell the doctor if you have kidney disease. Too much can cause confusion or fits.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be5f8ca6-7232-423a-a2d5-cccb7abe7921",
+    "reviewed": false
+  },
+  {
+    "name": "cefotaxime",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Pain where it is injected",
+      "Diarrhoea",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Tell your doctor if you have kidney disease.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=434fb630-c8d6-4583-b3ee-8e4ba6552c3d",
+    "reviewed": false
+  },
+  {
+    "name": "ceftazidime",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Pain where it is injected",
+      "Diarrhoea",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Tell your doctor if you have kidney disease.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=112c5457-8d71-49f5-b531-9761d7d38c93",
+    "reviewed": false
+  },
+  {
+    "name": "cefuroxime",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Pain where it is injected",
+      "Diarrhoea",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Tell your doctor if you have kidney disease.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+    "reviewed": false
+  },
+  {
+    "name": "clindamycin",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Stop and get medical help for a rash, blisters, swelling of the face or trouble breathing.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=184acaee-6129-479e-850f-d89575b8b391",
+    "reviewed": false
+  },
+  {
+    "name": "meropenem",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Nausea",
+      "Constipation",
+      "Diarrhoea",
+      "Vomiting",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not take it if penicillin or a similar antibiotic has ever given you an allergy.",
+      "Get medical help for bad or bloody diarrhoea, even weeks later.",
+      "Tell the doctor if you have had fits, or take valproate.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "reviewed": false
+  },
+  {
+    "name": "vancomycin",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Pain where it is injected",
+      "Low blood pressure"
+    ],
+    "warnings": [
+      "It can harm the kidneys and hearing. Tell your doctor about ringing in the ears or less urine.",
+      "Tell the nurse at once if you feel flushed, itchy or dizzy during the drip.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7125a7f5-88dd-4cc2-8e8b-25fad1fc366f",
+    "reviewed": false
+  },
+  {
+    "name": "colistimethate sodium",
+    "form": "injection",
+    "uses": [
+      "Serious bacterial infections, given in hospital or a clinic"
+    ],
+    "sideEffects": [
+      "Dizziness"
+    ],
+    "warnings": [
+      "It can harm the kidneys and nerves. Tell the doctor about less urine, tingling or trouble breathing.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d6e13e2-dc33-4b7b-84d0-66146a57c552",
+    "reviewed": false
+  },
+  {
+    "name": "enoxaparin",
+    "form": "injection",
+    "uses": [
+      "Preventing and treating blood clots"
+    ],
+    "sideEffects": [
+      "Bleeding or bruising",
+      "Pain where it is injected",
+      "Diarrhoea",
+      "Nausea"
+    ],
+    "warnings": [
+      "Get help for bleeding that does not stop, black stools or a bad headache.",
+      "Tell the doctor before any injection in the back. Bleeding there can cause paralysis.",
+      "Tell the doctor if you have kidney disease or take aspirin or blood thinners."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59",
+    "reviewed": false
+  },
+  {
+    "name": "esomeprazole",
+    "form": "injection",
+    "uses": [
+      "Stomach acid problems, when you cannot take tablets"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Gas",
+      "Nausea",
+      "Stomach pain",
+      "Diarrhoea",
+      "Dry mouth"
+    ],
+    "warnings": [
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have.",
+      "Tell the doctor about watery diarrhoea that does not stop."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23395673-116d-4a8e-b0ce-59f9ca5b3daf",
+    "reviewed": false
+  },
+  {
+    "name": "pantoprazole",
+    "form": "injection",
+    "uses": [
+      "Stomach acid problems, when you cannot take tablets"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Diarrhoea",
+      "Nausea",
+      "Stomach pain",
+      "Vomiting",
+      "Dizziness"
+    ],
+    "warnings": [
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have.",
+      "Tell the doctor about watery diarrhoea that does not stop."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3cde88e6-28f2-4cbe-8c3f-770b05cc0e1b",
+    "reviewed": false
+  },
+  {
+    "name": "hydrocortisone",
+    "form": "injection",
+    "uses": [
+      "Bad swelling, allergy, asthma and other illnesses that need a fast-acting steroid"
+    ],
+    "sideEffects": [
+      "Trouble sleeping",
+      "Swollen legs or feet"
+    ],
+    "warnings": [
+      "It can raise blood sugar and make infections worse. Tell the doctor if you have diabetes or an infection.",
+      "Do not stop steroids suddenly after long use.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=451d6d04-b7d9-47d9-ba71-43cc5b9b3054",
+    "reviewed": false
+  },
+  {
+    "name": "methylprednisolone",
+    "form": "injection",
+    "uses": [
+      "Bad swelling, allergy, asthma and other illnesses that need a fast-acting steroid"
+    ],
+    "sideEffects": [
+      "Trouble sleeping",
+      "Swollen legs or feet"
+    ],
+    "warnings": [
+      "It can raise blood sugar and make infections worse. Tell the doctor if you have diabetes or an infection.",
+      "Do not stop steroids suddenly after long use.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ea2f9b6f-2375-40a6-8b97-b607b9f3ac63",
+    "reviewed": false
+  },
+  {
+    "name": "hydroxyprogesterone",
+    "form": "injection",
+    "uses": [
+      "Missed periods, unusual bleeding and some cancers of the womb"
+    ],
+    "sideEffects": [
+      "Pain where it is injected"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "Get help for leg pain or swelling, chest pain or sudden trouble seeing.",
+      "Tell the doctor if you have had breast cancer, blood clots or liver disease.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=687bcf42-f437-42c7-8909-a91f621f55df",
+    "reviewed": false
+  },
+  {
+    "name": "iron sucrose",
+    "form": "injection",
+    "uses": [
+      "Low blood from too little iron, in people with kidney disease"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea",
+      "Headache",
+      "Dizziness",
+      "Low blood pressure"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "Tell the nurse at once if you feel faint, itchy or short of breath.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f19c80e-22e9-4bab-aa53-4d2d958119ed",
+    "reviewed": false
+  },
+  {
+    "name": "ondansetron",
+    "form": "injection",
+    "uses": [
+      "Preventing nausea and vomiting after surgery or cancer treatment"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Diarrhoea",
+      "Fever"
+    ],
+    "warnings": [
+      "Tell your doctor if you have heart disease or an uneven heartbeat.",
+      "Tell the doctor if you take medicine for depression. Together they can be dangerous.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee1f115f-c8f8-4526-b827-c8e48aeb5050",
+    "reviewed": false
+  },
+  {
+    "name": "paracetamol",
+    "form": "injection",
+    "uses": [
+      "Pain and fever, when you cannot take tablets"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Vomiting",
+      "Headache",
+      "Trouble sleeping"
+    ],
+    "warnings": [
+      "Too much can badly harm the liver. Tell the doctor about any other paracetamol you had.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc42ab17-cd30-4d1a-e053-2995a90a86ea",
+    "reviewed": false
+  },
+  {
+    "name": "progesterone (natural micronized)",
+    "form": "injection",
+    "uses": [
+      "Missed periods and unusual bleeding from the womb"
+    ],
+    "sideEffects": [
+      "Spotting or a changed period",
+      "Swollen legs or feet",
+      "Weight gain"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "Get help for leg pain or swelling, chest pain or sudden trouble seeing.",
+      "Tell the doctor if you have had breast cancer, blood clots or liver disease.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ae219fe-c608-3442-e063-6394a90a7268",
+    "reviewed": false
+  },
+  {
+    "name": "tranexamic acid",
+    "form": "injection",
+    "uses": [
+      "Reducing bleeding in people with haemophilia, around tooth removal"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Vomiting",
+      "Diarrhoea",
+      "Dizziness"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "Get help for leg pain or swelling, chest pain or sudden trouble seeing.",
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1553f7eb-d5a8-4274-9762-5bcc5ffcf809",
+    "reviewed": false
+  },
+  {
+    "name": "vitamin b6 (pyridoxine)",
+    "form": "injection",
+    "uses": [
+      "Low vitamin B6, from poor food or some medicines"
+    ],
+    "sideEffects": [
+      "Sleepiness"
+    ],
+    "warnings": [
+      "Your doctor or nurse gives this. Tell them about every allergy and medicine you have."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=946c8e50-08d0-755d-e053-2a95a90a84de",
+    "reviewed": false
   }
 ]

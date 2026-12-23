@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import data from "../data/salts.json";
 import { explain, factsFor, SaltFacts } from "../lib/facts";
+import { sourceName } from "../lib/source";
 
 const row = (name: string, foodTiming: SaltFacts["foodTiming"], reviewed = true): SaltFacts => ({
   name,
@@ -51,6 +52,21 @@ describe("factsFor", () => {
   });
 });
 
+describe("sourceName", () => {
+  it.each([
+    ["https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1", "US label"],
+    ["https://www.medicines.org.uk/emc/files/pil.1.pdf", "UK leaflet"],
+    ["https://assets.hpra.ie/products/Human/1/a.pdf", "Irish leaflet"],
+    ["https://www.ema.europa.eu/en/documents/referral/a.pdf", "European leaflet"],
+  ])("%s is a %s", (url, name) => {
+    expect(sourceName(url)).toBe(name);
+  });
+
+  it("knows every source in the data", () => {
+    for (const { sourceUrl } of data) expect(() => sourceName(sourceUrl)).not.toThrow();
+  });
+});
+
 describe("data/salts.json", () => {
   it("has one row for each salt and form", () => {
     const rows = SaltFacts.array().parse(data);
@@ -61,7 +77,7 @@ describe("data/salts.json", () => {
       nose: 7,
       inhaler: 11,
     });
-    expect(count("mouth") + count("injection")).toBe(100);
+    expect(count("mouth") + count("injection")).toBe(191);
     expect(new Set(rows.map((row) => `${row.name} ${row.form}`)).size).toBe(rows.length);
   });
 
@@ -69,9 +85,11 @@ describe("data/salts.json", () => {
     ["Vigamox Eye Drops", "moxifloxacin", "eye"],
     ["Flomist Nasal Spray", "fluticasone propionate", "nose"],
     ["Flohale 125 Inhaler", "fluticasone propionate", "inhaler"],
+    ["Domstal 10mg Tablet", "domperidone", "mouth"],
+    ["Meromac 1000mg Injection", "meropenem", "injection"],
   ])("explains %s", (brand, name, form) => {
     const found = explain({ brand, salts: [{ name, strength: null }] });
-    expect(found).toMatchObject({ form, unknown: [], foodTiming: "ask" });
+    expect(found).toMatchObject({ form, unknown: [] });
     expect(found.facts).toHaveLength(1);
   });
 

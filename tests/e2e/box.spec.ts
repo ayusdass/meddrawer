@@ -213,6 +213,29 @@ test("enlarges a photo, adds one, and removes an item only after a second press"
   expect(calls).toEqual(["new photo", "DELETE b"]);
 });
 
+test("opens a saved medicine to read about it again", async ({ page }) => {
+  await server(page, { box: full });
+  await page.route("**/api/medicine/3**", (route) => route.fulfill({ json: {
+    form: "mouth", medicine: full[1].medicine, unknown: [], foodTiming: "before",
+    facts: [{ name: "pantoprazole", uses: ["Acid reflux"], sideEffects: ["Headache"], warnings: ["Ask first."], foodTiming: "before",
+      prescriptionOnly: true, sourceUrl: "https://www.medicines.org.uk/emc/files/pil.1.pdf", reviewed: false }],
+  } }));
+  await page.goto("/box");
+  await box(page).getByRole("button", { name: "Read about it: Pan 40 Tablet" }).click();
+  const popup = page.getByRole("dialog", { name: "Pan 40 Tablet" });
+  await expect(popup.getByText("Usually taken before food")).toBeVisible();
+  await expect(popup.getByText("No pharmacist has checked these details")).toBeVisible();
+  // It once turned white on white here, and did not stand out.
+  await expect(popup.getByText("No pharmacist has checked these details")).not.toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(popup.getByRole("link", { name: "Read the official UK leaflet for pantoprazole" })).toBeVisible();
+  await expect(popup.getByRole("button", { name: "Save to my box" })).toHaveCount(0);
+  await popup.getByRole("button", { name: "Close" }).click();
+
+  await page.route("**/api/medicine/3**", (route) => route.abort());
+  await box(page).getByRole("button", { name: "Read about it: Pan 40 Tablet" }).click();
+  await expect(box(page).getByText("Something went wrong. Try again.")).toBeVisible();
+});
+
 test("deletes everything only after a second press", async ({ page }) => {
   const { calls } = await server(page, { box: full });
   await page.goto("/box");

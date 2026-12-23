@@ -48,7 +48,7 @@ export default function Home() {
             <div>
               <dt>No pharmacist has checked it</dt>
               <dd>
-                The facts come from official US medicine labels. Always ask a doctor or pharmacist
+                The facts come from official medicine labels. Always ask a doctor or pharmacist
                 before you take a medicine.
               </dd>
             </div>

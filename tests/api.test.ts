@@ -150,11 +150,11 @@ describe("GET /api/medicine/[id]", () => {
       params: Promise.resolve({ id: path.split("?")[0] }),
     });
 
-  it("returns the medicine, its facts and the salts we know nothing about", async () => {
+  it("returns the medicine and its facts", async () => {
     const body = await (await get("246379")).json();
     expect(body.medicine).toMatchObject({ brand: "Zerodol-SP Tablet", maybeIncomplete: true });
-    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["paracetamol"]);
-    expect(body.unknown).toEqual(["aceclofenac"]);
+    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["aceclofenac", "paracetamol"]);
+    expect(body.unknown).toEqual([]);
     expect(body.foodTiming).toBe("ask");
   });
 
@@ -180,8 +180,8 @@ describe("GET /api/medicine/[id]", () => {
 
   it("adds salts that were only on the strip", async () => {
     const body = await (await get("246379?salt=paracetamol&salt=serratiopeptidase")).json();
-    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["paracetamol"]);
-    expect(body.unknown).toEqual(["aceclofenac", "serratiopeptidase"]);
+    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["aceclofenac", "paracetamol"]);
+    expect(body.unknown).toEqual(["serratiopeptidase"]);
   });
 
   it("refuses oversized salt lists instead of dropping some", async () => {

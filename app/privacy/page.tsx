@@ -19,7 +19,6 @@ export default function Privacy() {
           name, email or account detail with it.
         </li>
         <li>We do not keep the full photo.</li>
-        <li>A cookie with a random number counts your scans for the day. It does not say who you are.</li>
       </ul>
 
       <h2>When you sign in</h2>
@@ -30,6 +29,13 @@ export default function Privacy() {
           strip so you can find it again. This can say something about your health.
         </li>
         <li>Only your account can open them. We keep at most 100 medicines and your 50 newest scans.</li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>We use only the cookies the app needs. None of them follow you around or show adverts.</p>
+      <ul>
+        <li>One holds a random number that counts your scans for the day. It does not say who you are.</li>
+        <li>If you sign in, others keep you signed in. Signing out removes them.</li>
       </ul>
 
       <h2>Where it is</h2>
