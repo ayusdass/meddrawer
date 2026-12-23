@@ -22,3 +22,13 @@ export async function cleanImage(input: Buffer): Promise<Buffer> {
     throw new BadImageError("Not a usable photo", { cause: error });
   }
 }
+
+const TINY = 400;
+
+/** The whole strip, small and in colour, so its owner can find it in the box. About 20 KB. */
+export async function tinyPhoto(input: Buffer): Promise<Buffer> {
+  return sharp(await cleanImage(input))
+    .resize({ width: TINY, height: TINY, fit: "inside", withoutEnlargement: true })
+    .jpeg({ quality: 65 })
+    .toBuffer();
+}

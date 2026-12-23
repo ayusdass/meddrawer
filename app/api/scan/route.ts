@@ -8,12 +8,14 @@ import { NOT_CLEAR, SCANS_FULL, WENT_WRONG } from "@/lib/messages";
 import { sameOrigin } from "@/lib/origin";
 import { takeScan } from "@/lib/quota";
 import { QuotaError, readStrip } from "@/lib/reader";
+import { currentUser } from "@/lib/session";
 import { BadImageError, cleanImage } from "@/lib/upload";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 const FORM_EXTRA = 10 * 1024; // the form around the photo
 const GUEST_COOKIE = "guest";
 const GUEST_SCANS = 5;
+const USER_SCANS = 20;
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
@@ -23,12 +25,12 @@ function appCap(): number {
   return cap;
 }
 
-async function scan(photo: Buffer, guest: string): Promise<NextResponse> {
+async function scan(photo: Buffer, key: string, limit: number): Promise<NextResponse> {
   const db = getDb();
   const cap = appCap();
-  // The guest's own limit goes first, so one guest cannot use up the app's cap.
+  // The person's own limit goes first, so one person cannot use up the app's cap.
   const allowed =
-    (await takeScan(db, `guest:${guest}`, GUEST_SCANS)) && (await takeScan(db, "app", cap));
+    (await takeScan(db, key, limit)) && (await takeScan(db, "app", cap));
   if (!allowed) return fail(SCANS_FULL, 429);
 
   try {
@@ -60,11 +62,14 @@ export const POST = route("/api/scan", async (request: NextRequest) => {
     throw error;
   }
 
+  const user = await currentUser();
+  if (user) return scan(photo, `user:${user.id}`, USER_SCANS);
+
   const known = guestId(request.cookies.get(GUEST_COOKIE)?.value);
-  if (known) return scan(photo, known);
+  if (known) return scan(photo, `guest:${known}`, GUEST_SCANS);
 
   const cookie = newGuest();
-  const response = await scan(photo, guestId(cookie)!);
+  const response = await scan(photo, `guest:${guestId(cookie)}`, GUEST_SCANS);
   response.cookies.set(GUEST_COOKIE, cookie, {
     httpOnly: true,
     secure: true,

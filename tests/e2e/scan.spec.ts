@@ -2,6 +2,7 @@ import { randomFillSync } from "node:crypto";
 import { crc32, deflateSync } from "node:zlib";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openScan } from "./open";
 
 const match = (id: number, brand: string, salts: object[], maybeIncomplete = false) => ({
   id,
@@ -80,7 +81,7 @@ test("shrinks a 12 MP photo to under 2 MB", async ({ page }) => {
       return send(input, init);
     };
   });
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles({ ...small, buffer: noisePng(4000, 3000) });
   await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible({ timeout: 40_000 });
   const sent = await page.evaluate(() => (window as unknown as { sent: File & DOMRect }).sent);
@@ -89,7 +90,7 @@ test("shrinks a 12 MP photo to under 2 MB", async ({ page }) => {
 });
 
 test("says where the photo goes before the first scan", async ({ page }) => {
-  await page.goto("/");
+  await openScan(page);
   const notice = page.getByTestId("photo-notice");
   await expect(notice).toBeVisible();
   await expect(notice).toContainText("Google");
@@ -106,7 +107,7 @@ test("explains nothing until a match is chosen, then shows the full result", asy
     unknown: ["aceclofenac"],
     foodTiming: "ask",
   });
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
 
   const choice = page.getByRole("button", { name: /Zerodol-SP/ });
@@ -134,7 +135,7 @@ test("explains nothing until a match is chosen, then shows the full result", asy
 test("shows no needless warnings for a simple, checked medicine", async ({ page }) => {
   await mockScan(page, [dolo]);
   await mockMedicine(page, { medicine: dolo, facts: [facts()], unknown: [], foodTiming: "either" });
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   await page.getByRole("button", { name: /Dolo 650/ }).click();
   await expect(result(page).getByText("Usually taken before or after food")).toBeVisible();
@@ -151,7 +152,7 @@ test("says so when a pharmacist has not checked the details", async ({ page }) =
     unknown: [],
     foodTiming: "ask",
   });
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   await page.getByRole("button", { name: /Dolo 650/ }).click();
   await expect(page.getByText("No pharmacist has checked these details")).toBeVisible();
@@ -162,7 +163,7 @@ test("explains a cream without food advice", async ({ page }) => {
   await mockScan(page, [cream]);
   const row = facts({ name: "clobetasol", uses: ["Itchy, swollen skin"], form: "skin" });
   await mockMedicine(page, { medicine: cream, form: "skin", facts: [row], unknown: [], foodTiming: "ask" });
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   await page.getByRole("button", { name: /Cosvate-Gm/ }).click();
   await expect(result(page).getByText("This goes on the skin. Do not swallow it")).toBeVisible();
@@ -174,7 +175,7 @@ test("gives no food advice for something not taken by mouth", async ({ page }) =
   const gel = match(3, "Paingo Eye Drops", [{ name: "diclofenac", strength: "1%w/w" }]);
   await mockScan(page, [gel]);
   await mockMedicine(page, { medicine: gel, form: "other", facts: [], unknown: ["diclofenac"], foodTiming: "ask" });
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   await page.getByRole("button", { name: /Paingo Eye Drops/ }).click();
   await expect(result(page).getByText("We cannot explain this kind of medicine yet")).toBeVisible();
@@ -184,7 +185,7 @@ test("gives no food advice for something not taken by mouth", async ({ page }) =
 test("passes on every salt read from the strip", async ({ page }) => {
   await mockScan(page, [{ ...zerodol, salts: [...zerodol.salts, { name: "serratiopeptidase", strength: "15mg" }] }]);
   await mockMedicine(page, { medicine: zerodol, facts: [], unknown: [], foodTiming: "ask" });
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   const request = page.waitForRequest("**/api/medicine/**");
   await page.getByRole("button", { name: /Zerodol-SP/ }).click();
@@ -198,7 +199,7 @@ test("passes on every salt read from the strip", async ({ page }) => {
 test("shows the name read from the strip, so a lookalike stands out", async ({ page }) => {
   await mockScan(page, [zerodol]);
   await page.route("**/api/search?q=dolo", (route) => route.fulfill({ json: { matches: [dolo] } }));
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   await expect(result(page).getByText("Your strip says: ZERODOL-SP")).toBeVisible();
 
@@ -211,7 +212,7 @@ test("shows the name read from the strip, so a lookalike stands out", async ({ p
 
 test("stops at None of these, with a way back", async ({ page }) => {
   await mockScan(page, [zerodol]);
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   await page.getByRole("button", { name: "None of these" }).click();
   await expect(result(page).getByText("Not sure. Please ask a pharmacist.")).toBeVisible();
@@ -222,7 +223,7 @@ test("stops at None of these, with a way back", async ({ page }) => {
 test("offers typing when photo reading is full", async ({ page }) => {
   await mockScan(page, [], 429, "Photo reading is full for today. Type the name instead.");
   await page.route("**/api/search?q=dolo", (route) => route.fulfill({ json: { matches: [dolo] } }));
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   await expect(page.getByText("Photo reading is full for today. Type the name instead.")).toBeVisible();
   await expect(nameBox(page)).toBeInViewport();
@@ -233,7 +234,7 @@ test("offers typing when photo reading is full", async ({ page }) => {
 
 test("handles no match, an unreadable file and a lost connection", async ({ page }) => {
   await mockScan(page, []);
-  await page.goto("/");
+  await openScan(page);
   await photo(page).setInputFiles(small);
   await expect(page.getByText("Not found. Please ask a pharmacist.")).toBeVisible();
 
@@ -258,7 +259,7 @@ test("is accessible, with big enough text and buttons", async ({ page }) => {
   const check = async () => {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     const tooSmall = await page.evaluate(() => {
-      const shown = [...document.querySelectorAll<HTMLElement>("main *, nav *")].filter(
+      const shown = [...document.querySelectorAll<HTMLElement>("main *, nav *, dialog *")].filter(
         (el) => el.offsetParent && !el.closest("[aria-hidden]"),
       );
       const text = shown.filter(
@@ -272,12 +273,54 @@ test("is accessible, with big enough text and buttons", async ({ page }) => {
     expect(tooSmall).toEqual([]);
   };
   await check();
+  await openScan(page);
+  await check();
   await photo(page).setInputFiles(small);
   await expect(page.getByRole("button", { name: "None of these" })).toBeVisible();
   await check();
   await page.getByRole("button", { name: /Zerodol-SP/ }).click();
   await expect(result(page).getByText("Your doctor's advice comes first.")).toBeVisible();
   await check();
+});
+
+test("scans in a pop-up, and gives the page back when it closes", async ({ page }) => {
+  await mockScan(page, [dolo]);
+  await openScan(page);
+  expect(await page.evaluate(() => scrollY)).toBe(0); // the page did not move
+  await photo(page).setInputFiles(small);
+  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
+  // A stray tap beside it must not throw away a scan. There are only a few a day.
+  await page.mouse.click(3, 3);
+  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("navigation").getByRole("button", { name: "Try a scan" })).toBeFocused();
+});
+
+test("plays the three steps as the page scrolls", async ({ page }) => {
+  await page.goto("/");
+  const story = page.locator("#how");
+  const camera = story.locator(".cam");
+  for (const [step, title] of ["Photograph the strip", "Confirm the name", "Read what it is for"].entries()) {
+    await story.getByRole("heading", { name: title }).evaluate((el) => {
+      scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * 0.45, behavior: "instant" });
+    });
+    await expect(camera).toHaveAttribute("data-s", String(step));
+    await expect(camera).toBeInViewport({ ratio: 0.9 }); // it stays in view while the words move
+  }
+});
+
+test("scrolls down to how it works, without a pop-up", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "See how it works" }).click();
+  await expect(page.getByRole("heading", { name: "Three steps, and you check the middle one" })).toBeInViewport();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The top bar's link works from the box page too. It only shows on wide screens.
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto("/box");
+  await page.getByRole("link", { name: "How it works" }).click();
+  await expect(page.getByRole("heading", { name: "Three steps, and you check the middle one" })).toBeInViewport();
 });
 
 test("stops all motion when the visitor asks for less", async ({ page }) => {
@@ -293,25 +336,26 @@ test("stops all motion when the visitor asks for less", async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
-test("keeps the top bar and closing headline readable", async ({ page }) => {
+test("keeps the top bar readable", async ({ page }) => {
   await page.goto("/");
   const bar = page.getByRole("navigation", { name: "Main" });
   // The build once dropped this rule, and page text showed through the bar.
   expect.soft(await bar.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur");
+  await expect(page.getByText("No pharmacist has checked it")).toBeVisible();
+});
 
-  const heading = page.getByRole("heading", { name: "Open the drawer and find out" });
-  await heading.scrollIntoViewIfNeeded();
-  const covered = await heading.evaluate((el) => {
-    // Pills ignore the pointer, so let them be found while looking for what is on top.
-    const pills = [...document.querySelectorAll<HTMLElement>(".end .pill")];
-    pills.forEach((pill) => (pill.style.pointerEvents = "auto"));
-    const box = el.getBoundingClientRect();
-    return pills.some((pill) => {
-      const p = pill.getBoundingClientRect();
-      const x = (Math.max(p.left, box.left) + Math.min(p.right, box.right)) / 2;
-      const y = (Math.max(p.top, box.top) + Math.min(p.bottom, box.bottom)) / 2;
-      return pill.contains(document.elementFromPoint(x, y));
-    });
-  });
-  expect(covered).toBe(false);
+test("shows the logo, and links to its maker at the bottom", async ({ page }) => {
+  for (const path of ["/", "/box"]) {
+    await page.goto(path);
+    const logo = page.getByRole("link", { name: "MedDrawer" }).first().locator("img");
+    expect(await logo.evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(0);
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByText("This is not medical advice.")).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Ayus's GitHub profile" })).toHaveAttribute("href", "https://github.com/ayusdass");
+    await expect(footer.getByRole("link", { name: "Ayus's Instagram profile" })).toHaveAttribute("href", "https://www.instagram.com/ayusdass");
+    await expect(footer.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+    expect(await footer.getByRole("link").evaluateAll((links) => links.filter((el) => el.getBoundingClientRect().height < 44).length)).toBe(0);
+  }
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
 });

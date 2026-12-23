@@ -4,7 +4,23 @@ import { useEffect, useRef } from "react";
 import { onScrollFrame, prefersStill } from "@/lib/motion";
 import { Strip } from "./Strip";
 
-export function HowItWorks() {
+const STEPS = [
+  {
+    title: "Photograph the strip",
+    text: "Shiny, bent or half used is fine. The full photo is read once and not kept.",
+  },
+  {
+    title: "Confirm the name",
+    text: "Many medicine names differ by a letter. You see the closest matches to the name we read, and nothing is explained until you choose.",
+  },
+  {
+    title: "Read what it is for",
+    text: "Uses, side effects, warnings, and whether it is usually taken before or after food. If we are not sure, we say so.",
+  },
+];
+
+/** The three steps, played by scrolling the page. */
+export function Story() {
   const stepsRef = useRef<HTMLOListElement>(null);
   const cameraRef = useRef<HTMLDivElement>(null);
 
@@ -30,27 +46,15 @@ export function HowItWorks() {
         <h2>Three steps, and you check the middle one</h2>
         <div className="story">
           <ol className="steps" ref={stepsRef}>
-            <li>
-              <h3>Photograph the strip</h3>
-              <p>Shiny, bent or half used is fine. The photo is read once, and we do not keep it.</p>
-            </li>
-            <li>
-              <h3>Confirm the name</h3>
-              <p>
-                Many medicine names differ by a letter. You see the closest matches to the name we
-                read, and nothing is explained until you choose.
-              </p>
-            </li>
-            <li>
-              <h3>Read what it is for</h3>
-              <p>
-                Uses, side effects, warnings, and whether it is usually taken before or after food.
-                If we are not sure, we say so.
-              </p>
-            </li>
+            {STEPS.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
           </ol>
-          <div className="view" aria-hidden="true">
-            <div className="cam" ref={cameraRef} data-s="0">
+          <div className="view">
+            <div className="cam" ref={cameraRef} data-s="0" aria-hidden="true">
               <Strip />
               <div className="beam" />
               <div className="tag t1 glass">

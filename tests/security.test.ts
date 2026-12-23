@@ -9,7 +9,7 @@ import { sameOrigin } from "../lib/origin";
 import { readStrip } from "../lib/reader";
 import { BadImageError, cleanImage } from "../lib/upload";
 import { importBrands } from "../scripts/import-brands";
-import { testDb } from "./helpers/db";
+import { asApp, testDb } from "./helpers/db";
 
 vi.mock("../lib/db");
 vi.mock("../lib/reader", async (original) => ({
@@ -26,20 +26,11 @@ let owner: Db;
 let withGps: Buffer;
 let log: ReturnType<typeof vi.spyOn>;
 
-/** The same database, seen the way the running app sees it. */
-const app: Db = {
-  async query(sql, params) {
-    await owner.query("set role app_server");
-    try {
-      return await owner.query(sql, params);
-    } finally {
-      await owner.query("reset role");
-    }
-  },
-};
+let app: Db;
 
 beforeAll(async () => {
   owner = await testDb();
+  app = asApp(owner);
   await importBrands(owner, "tests/fixtures/brands.csv");
   withGps = await blank(40, 20)
     .withExif({ IFD0: { Make: "SecretPhone" }, IFD3: { GPSLatitudeRef: "N", GPSLatitude: "28/1 36/1 0/1" } })
@@ -153,6 +144,7 @@ describe("when something breaks", () => {
   it("says only that it went wrong, and logs only the kind of error", async () => {
     vi.mocked(getDb).mockReturnValue({
       query: () => Promise.reject(Object.assign(new Error(secret), { code: "28P01" })),
+      transaction: () => Promise.reject(new Error(secret)),
     });
     const params = Promise.resolve({ id: "1" });
     const medicine = getMedicine(new NextRequest(`${URL_}/api/medicine/1`), { params });
@@ -212,7 +204,6 @@ describe("the app's database login", () => {
   });
 
   it("leaves Supabase's public roles seeing nothing", async () => {
-    await owner.query("create role anon");
     await owner.query("grant select on medicines, scan_quota to anon");
     await owner.query("set role anon");
     const { rows } = await owner.query("select * from medicines").finally(() => owner.query("reset role"));

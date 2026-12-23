@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { Match } from "@/lib/match";
 import { NOT_CLEAR, NOT_FOUND, NOT_SURE, WENT_WRONG } from "@/lib/messages";
-import { shrink } from "@/lib/shrink";
+import { request, Shown } from "@/lib/request";
+import { shrink, TINY } from "@/lib/shrink";
+import { formFor, useAccount } from "./Account";
 import { Capture } from "./Capture";
 import { Confirm } from "./Confirm";
 import { Result, type Details } from "./Result";
@@ -11,39 +13,24 @@ import { Strip } from "./Strip";
 
 /** `name` is what was read from the photo. It is null for a typed search. */
 type Scan = { name: string | null; matches: Match[]; expiry: string | null };
-type Matches = { step: "confirm" } & Scan;
+/** `photo` is the tiny copy for the box and past scans. It is null for a typed search. */
+type Matches = { step: "confirm"; photo: Blob | null } & Scan;
 type View =
   | { step: "start" }
   | { step: "reading"; preview?: string }
   | { step: "loading" }
   | Matches
-  | { step: "result"; match: Match; expiry: string | null; details: Details }
+  | { step: "result"; match: Match; expiry: string | null; photo: Blob | null; details: Details }
   | { step: "message"; text: string; back?: Matches; typeInstead?: boolean };
 
-/** An error whose text is meant for the person using the app. */
-class Shown extends Error {
-  constructor(
-    message: string,
-    readonly typeInstead = false,
-  ) {
-    super(message);
-  }
-}
-
-async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(url, init);
-  const body = await response.json();
-  if (!response.ok) throw new Shown(body.error ?? WENT_WRONG, response.status === 429);
-  return body;
-}
-
-function toChoices(scan: Scan): View {
+function toChoices(scan: Scan, photo: Blob | null): View {
   return scan.matches.length
-    ? { step: "confirm", ...scan }
+    ? { step: "confirm", photo, ...scan }
     : { step: "message", text: NOT_FOUND };
 }
 
 export function Scanner() {
+  const { user, change } = useAccount();
   const [view, setView] = useState<View>({ step: "start" });
   const nameRef = useRef<HTMLInputElement>(null);
   const outRef = useRef<HTMLElement>(null);
@@ -75,7 +62,7 @@ export function Scanner() {
   function scan(photo: File) {
     setView({ step: "reading" });
     void show(async () => {
-      const small = await shrink(photo).catch(() => {
+      const [small, tiny] = await Promise.all([shrink(photo), shrink(photo, TINY)]).catch(() => {
         throw new Shown(NOT_CLEAR);
       });
       const preview = URL.createObjectURL(small);
@@ -83,7 +70,7 @@ export function Scanner() {
       try {
         const form = new FormData();
         form.set("photo", small, "strip.jpg");
-        return toChoices(await request<Scan>("/api/scan", { method: "POST", body: form }));
+        return toChoices(await request<Scan>("/api/scan", { method: "POST", body: form }), tiny);
       } finally {
         URL.revokeObjectURL(preview);
       }
@@ -96,16 +83,21 @@ export function Scanner() {
       const { matches } = await request<{ matches: Match[] }>(
         `/api/search?q=${encodeURIComponent(name)}`,
       );
-      return toChoices({ name: null, matches, expiry: null });
+      return toChoices({ name: null, matches, expiry: null }, null);
     });
   }
 
-  function choose(match: Match, expiry: string | null) {
+  function choose(match: Match, { expiry, photo }: Matches) {
     setView({ step: "loading" });
     void show(async () => {
       const salts = new URLSearchParams(match.salts.map(({ name }) => ["salt", name]));
       const details = await request<Details>(`/api/medicine/${match.id}?${salts}`);
-      return { step: "result", match, expiry, details };
+      if (user && photo) {
+        // A past scan that fails to save must not get in the way of the result.
+        const body = formFor({ medicineId: match.id, expiry, photo });
+        void change(() => request("/api/scans", { method: "POST", body }));
+      }
+      return { step: "result", match, expiry, photo, details };
     });
   }
 
@@ -136,12 +128,12 @@ export function Scanner() {
           <Confirm
             name={view.name}
             matches={view.matches}
-            onChoose={(match) => choose(match, view.expiry)}
+            onChoose={(match) => choose(match, view)}
             onNone={() => setView({ step: "message", text: NOT_SURE, back: view })}
           />
         )}
         {view.step === "result" && (
-          <Result match={view.match} expiry={view.expiry} details={view.details} />
+          <Result match={view.match} expiry={view.expiry} photo={view.photo} details={view.details} />
         )}
         {view.step === "message" && (
           <div className="in-up">
