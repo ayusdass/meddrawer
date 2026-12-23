@@ -4,5 +4,7 @@ export const NOT_FOUND = "Not found. Please ask a pharmacist.";
 export const SCANS_FULL = "Photo reading is full for today. Type the name instead.";
 export const WENT_WRONG = "Something went wrong. Try again.";
 export const DOCTOR_FIRST = "Your doctor's advice comes first.";
+export const NOT_REVIEWED =
+  "No pharmacist has checked these details. They come from US medicine labels and are not medical advice. Ask a doctor or pharmacist before you take it.";
 export const MAYBE_INCOMPLETE =
   "This medicine may contain more ingredients than shown. Check the strip.";

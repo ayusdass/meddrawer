@@ -1,15 +1,22 @@
 import type { SaltFacts, factsFor } from "@/lib/facts";
+import type { Form } from "@/lib/form";
 import type { Match } from "@/lib/match";
-import { DOCTOR_FIRST, MAYBE_INCOMPLETE } from "@/lib/messages";
+import { DOCTOR_FIRST, MAYBE_INCOMPLETE, NOT_REVIEWED } from "@/lib/messages";
 import { sameSalt } from "@/lib/salt";
 
-export type Details = ReturnType<typeof factsFor>;
+export type Details = ReturnType<typeof factsFor> & { form: Form };
 
 const FOOD: Record<SaltFacts["foodTiming"], string> = {
   before: "Usually taken before food",
   after: "Usually taken after food",
   either: "Usually taken before or after food",
   ask: "Ask your pharmacist whether to take it before or after food",
+};
+
+/** Food advice makes no sense for these. */
+const NOT_BY_MOUTH: Record<Exclude<Form, "mouth">, string> = {
+  injection: "This is an injection. Ask your doctor or pharmacist about it",
+  other: "We only explain medicines taken by mouth. Ask your pharmacist about this one",
 };
 
 function Expiry({ expiry }: { expiry: string }) {
@@ -55,15 +62,12 @@ export function Result({ match, expiry, details }: Props) {
   return (
     <div className="in-up">
       <h3>{match.brand}</h3>
-      <p className="food">{FOOD[details.foodTiming]}</p>
+      <p className="food">
+        {details.form === "mouth" ? FOOD[details.foodTiming] : NOT_BY_MOUTH[details.form]}
+      </p>
       {expiry && <Expiry expiry={expiry} />}
       {match.maybeIncomplete && <p className="note alert">{MAYBE_INCOMPLETE}</p>}
-      {details.facts.some((salt) => !salt.reviewed) && (
-        <p className="note alert">
-          The details here still need a pharmacist&apos;s check, so don&apos;t use them for a real
-          decision.
-        </p>
-      )}
+      {details.facts.some((salt) => !salt.reviewed) && <p className="note alert">{NOT_REVIEWED}</p>}
       {details.facts.map((salt) => (
         <div className="salt" key={salt.name}>
           <h4>{title(salt.name)}</h4>

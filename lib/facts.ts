@@ -1,5 +1,6 @@
 import { z } from "zod";
 import data from "@/data/salts.json";
+import { formOf } from "./form";
 import { sameSalt, type Salt } from "./salt";
 
 export const SaltFacts = z.object({
@@ -9,6 +10,8 @@ export const SaltFacts = z.object({
   warnings: z.array(z.string()),
   foodTiming: z.enum(["before", "after", "either", "ask"]),
   prescriptionOnly: z.boolean(),
+  /** True when the row is about the injection. All others are about medicines taken by mouth. */
+  injection: z.boolean().optional(),
   sourceUrl: z.url(),
   /** True only after a pharmacist has checked the row. */
   reviewed: z.boolean(),
@@ -16,6 +19,13 @@ export const SaltFacts = z.object({
 export type SaltFacts = z.infer<typeof SaltFacts>;
 
 const SALTS = SaltFacts.array().parse(data);
+
+/** Facts about a tablet are wrong for a cream, so only rows for the same form are used. */
+export function rowsFor(brand: string): SaltFacts[] {
+  const form = formOf(brand);
+  if (form === "other") return [];
+  return SALTS.filter((row) => Boolean(row.injection) === (form === "injection"));
+}
 
 export function factsFor(
   salts: Salt[],

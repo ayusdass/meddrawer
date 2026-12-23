@@ -62,7 +62,7 @@ async function mockScan(page: Page, matches: object[], status = 200, error?: str
   );
 }
 async function mockMedicine(page: Page, result: object) {
-  await page.route("**/api/medicine/**", (route) => route.fulfill({ json: result }));
+  await page.route("**/api/medicine/**", (route) => route.fulfill({ json: { form: "mouth", ...result } }));
 }
 
 test("shrinks a 12 MP photo to under 2 MB", async ({ page }) => {
@@ -139,7 +139,7 @@ test("shows no needless warnings for a simple, checked medicine", async ({ page 
   await expect(result(page).getByText("Usually taken before or after food")).toBeVisible();
   await expect(page.getByText("may contain more ingredients")).toHaveCount(0);
   await expect(page.getByText("Do not reuse leftovers")).toHaveCount(0);
-  await expect(page.getByText("still need a pharmacist's check")).toHaveCount(0);
+  await expect(page.getByText("No pharmacist has checked these details")).toHaveCount(0);
 });
 
 test("says so when a pharmacist has not checked the details", async ({ page }) => {
@@ -153,7 +153,18 @@ test("says so when a pharmacist has not checked the details", async ({ page }) =
   await page.goto("/");
   await photo(page).setInputFiles(small);
   await page.getByRole("button", { name: /Dolo 650/ }).click();
-  await expect(page.getByText("still need a pharmacist's check")).toBeVisible();
+  await expect(page.getByText("No pharmacist has checked these details")).toBeVisible();
+});
+
+test("gives no food advice for something not taken by mouth", async ({ page }) => {
+  const gel = match(3, "Paingo Gel", [{ name: "diclofenac", strength: "1%w/w" }]);
+  await mockScan(page, [gel]);
+  await mockMedicine(page, { medicine: gel, form: "other", facts: [], unknown: ["diclofenac"], foodTiming: "ask" });
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  await page.getByRole("button", { name: /Paingo Gel/ }).click();
+  await expect(result(page).getByText("We only explain medicines taken by mouth")).toBeVisible();
+  await expect(result(page).getByText(/before or after food/)).toHaveCount(0);
 });
 
 test("passes on every salt read from the strip", async ({ page }) => {

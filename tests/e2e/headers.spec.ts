@@ -67,3 +67,9 @@ test("accepts uploads from its own page and refuses other sites", async ({ page,
   const other = await request.post("/api/scan", { headers: { origin: "https://evil.test" }, multipart: {} });
   expect(other.status()).toBe(403);
 });
+
+test("is honest up front, and asks search engines not to list it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("No pharmacist has checked it")).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});

@@ -1,7 +1,8 @@
 import type { NextRequest } from "next/server";
 import { route } from "@/lib/api";
 import { getDb } from "@/lib/db";
-import { factsFor } from "@/lib/facts";
+import { factsFor, rowsFor } from "@/lib/facts";
+import { formOf } from "@/lib/form";
 import { medicineById } from "@/lib/match";
 import { NOT_FOUND } from "@/lib/messages";
 import { sameSalt } from "@/lib/salt";
@@ -22,5 +23,9 @@ export const GET = route("/api/medicine/[id]", async (request: NextRequest, { pa
   const extra = printed
     .filter((name) => !medicine.salts.some((salt) => sameSalt(salt.name, name)))
     .map((name) => ({ name, strength: null }));
-  return Response.json({ medicine, ...factsFor([...medicine.salts, ...extra]) });
+  return Response.json({
+    medicine,
+    form: formOf(medicine.brand),
+    ...factsFor([...medicine.salts, ...extra], rowsFor(medicine.brand)),
+  });
 });

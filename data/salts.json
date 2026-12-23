@@ -193,7 +193,8 @@
     "foodTiming": "ask",
     "prescriptionOnly": true,
     "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
-    "reviewed": false
+    "reviewed": false,
+    "injection": true
   },
   {
     "name": "cefpodoxime proxetil",

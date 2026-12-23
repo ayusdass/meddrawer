@@ -69,6 +69,13 @@ export default function Home() {
                 <dd>If none of the matches is yours, it says &ldquo;{NOT_SURE}&rdquo;</dd>
               </div>
               <div>
+                <dt>No pharmacist has checked it</dt>
+                <dd>
+                  The facts come from official US medicine labels, written in simpler words. Always
+                  ask a doctor or pharmacist before you take a medicine.
+                </dd>
+              </div>
+              <div>
                 <dt>We do not keep your photo</dt>
                 <dd>
                   Google&apos;s Gemini reads it and may use it to improve Google&apos;s products, so

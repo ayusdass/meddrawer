@@ -158,6 +158,24 @@ describe("GET /api/medicine/[id]", () => {
     expect(body.foodTiming).toBe("ask");
   });
 
+  it("does not show tablet facts for a gel, drops or an injection", async () => {
+    const insert = `insert into medicines (id, brand, manufacturer, salts, maybe_incomplete, discontinued)
+      values ($1, $2, 'Test Ltd', $3, false, false) on conflict (id) do nothing`;
+    const add = (id: number, brand: string, name: string) =>
+      db.query(insert, [id, brand, JSON.stringify([{ name, strength: null }])]);
+    await add(900001, "Paingo Gel", "diclofenac");
+    await add(900002, "Paingo Injection", "diclofenac");
+    await add(900003, "Cefgo Injection", "ceftriaxone");
+    await add(900004, "Paingo Tablet", "diclofenac");
+    const read = async (id: number) => (await get(String(id))).json();
+
+    expect(await read(900001)).toMatchObject({ form: "other", facts: [], unknown: ["diclofenac"] });
+    expect(await read(900002)).toMatchObject({ form: "injection", facts: [], unknown: ["diclofenac"] });
+    expect((await read(900004)).facts).toHaveLength(1);
+    // Our ceftriaxone facts are about the injection.
+    expect(await read(900003)).toMatchObject({ form: "injection", unknown: [] });
+  });
+
   it("adds salts that were only on the strip", async () => {
     const body = await (await get("246379?salt=paracetamol&salt=serratiopeptidase")).json();
     expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["paracetamol"]);
