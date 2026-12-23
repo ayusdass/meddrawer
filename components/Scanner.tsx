@@ -133,7 +133,7 @@ export function Scanner() {
           />
         )}
         {view.step === "result" && (
-          <Result match={view.match} expiry={view.expiry} photo={view.photo} details={view.details} />
+          <Result match={view.match} expiry={view.expiry} details={view.details} save={{ photo: view.photo }} />
         )}
         {view.step === "message" && (
           <div className="in-up">

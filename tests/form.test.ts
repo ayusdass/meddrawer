@@ -45,6 +45,19 @@ it.each([
   expect(formOf(medicine(brand))).toBe(form);
 });
 
+it("knows drops for the mouth by their salt, and never guesses", () => {
+  expect(formOf(medicine("Calpol Drops", ["paracetamol"]))).toBe("mouth");
+  expect(formOf(medicine("Calpol Ear Drops", ["paracetamol"]))).toBe("other");
+  expect(formOf(medicine("Ciplox Drops", ["ciprofloxacin"]))).toBe("other"); // eye, ear or mouth
+});
+
+it("knows an antiseptic solution by its salt", () => {
+  expect(formOf(medicine("Betadine 10% Solution", ["povidone iodine"]))).toBe("skin");
+  expect(formOf(medicine("Betadine 2% Gargle Mint", ["povidone iodine"]))).toBe("other");
+  expect(formOf(medicine("Amgargl", ["povidone iodine"]))).toBe("other");
+  expect(formOf(medicine("Betadine Vaginal Pessary", ["povidone iodine"]))).toBe("other");
+});
+
 it("knows a hair solution by its salt", () => {
   expect(formOf(medicine("Mintop 5% Solution", ["minoxidil"]))).toBe("skin");
   expect(formOf(medicine("Mintop 5mg Tablet", ["minoxidil"]))).toBe("mouth");

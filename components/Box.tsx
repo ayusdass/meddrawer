@@ -8,6 +8,7 @@ import { shrink, TINY } from "@/lib/shrink";
 import { useAccount } from "./Account";
 import { ConfirmButton } from "./ConfirmButton";
 import { Dialog } from "./Dialog";
+import { Result, type Details } from "./Result";
 import { ScanButton } from "./ScanPopup";
 import { StripPhoto } from "./StripPhoto";
 
@@ -31,13 +32,30 @@ function When({ expiry }: { expiry: string | null }) {
   );
 }
 
-type ItemProps = { item: BoxEntry; version: number; onPhoto: (photo: File) => void; onRemove: () => void };
+type ItemProps = {
+  item: BoxEntry;
+  version: number;
+  onError: (message: string) => void;
+  onPhoto: (photo: File) => void;
+  onRemove: () => void;
+};
 
-function Item({ item, version, onPhoto, onRemove }: ItemProps) {
+function Item({ item, version, onError, onPhoto, onRemove }: ItemProps) {
   const [open, setOpen] = useState(false);
+  const [details, setDetails] = useState<Details | "loading" | null>(null);
   const { brand, salts } = item.medicine;
   const src = item.hasPhoto ? `/api/box/${item.id}/photo?v=${version}` : null;
   const change = `${src ? "Change the" : "Add a"} photo`;
+  async function read() {
+    setDetails("loading");
+    try {
+      const found = await request<Details>(`/api/medicine/${item.medicine.id}`);
+      setDetails((now) => now && found); // null when it was closed while loading
+    } catch (problem) {
+      setDetails(null);
+      onError(messageOf(problem));
+    }
+  }
   return (
     <li className="card">
       {src ? (
@@ -54,6 +72,9 @@ function Item({ item, version, onPhoto, onRemove }: ItemProps) {
         </p>
         <p className="use">{item.uses[0] ?? "Ask your pharmacist what this is for"}</p>
         <When expiry={item.expiry} />
+        <button className="btn read" type="button" aria-label={`Read about it: ${brand}`} onClick={read}>
+          Read about it
+        </button>
         <div className="do">
           <label className="change">
             <input
@@ -72,6 +93,15 @@ function Item({ item, version, onPhoto, onRemove }: ItemProps) {
           <ConfirmButton label="Remove" name={`Remove ${brand}`} sure="Remove it? Press again" onConfirm={onRemove} />
         </div>
       </div>
+      {details && (
+        <Dialog title={brand} className="about" onClose={() => setDetails(null)}>
+          {details === "loading" ? (
+            <p role="status">Looking it up</p>
+          ) : (
+            <Result match={item.medicine} expiry={item.expiry} details={details} />
+          )}
+        </Dialog>
+      )}
       {open && (
         <Dialog title={brand} onClose={() => setOpen(false)}>
           <StripPhoto src={src} brand={brand} />
@@ -164,6 +194,7 @@ export function Box() {
       key={item.id}
       item={item}
       version={version}
+      onError={setError}
       onRemove={async () =>
         setError(await change(() => request(`/api/box/${item.id}`, { method: "DELETE" })))
       }

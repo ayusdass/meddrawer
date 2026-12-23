@@ -3,6 +3,7 @@ import type { Form } from "@/lib/form";
 import type { Match } from "@/lib/match";
 import { DOCTOR_FIRST, MAYBE_INCOMPLETE, NOT_REVIEWED } from "@/lib/messages";
 import { sameSalt } from "@/lib/salt";
+import { sourceName } from "@/lib/source";
 import { SaveToBox } from "./SaveToBox";
 
 export type Details = ReturnType<typeof explain>;
@@ -57,9 +58,15 @@ function List({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-type Props = { match: Match; expiry: string | null; photo: Blob | null; details: Details };
+type Props = {
+  match: Match;
+  expiry: string | null;
+  details: Details;
+  /** For a new scan, what to save with it. Left out for a medicine that is already in the box. */
+  save?: { photo: Blob | null };
+};
 
-export function Result({ match, expiry, photo, details }: Props) {
+export function Result({ match, expiry, details, save }: Props) {
   const title = (name: string) => {
     const strength = match.salts.find((salt) => sameSalt(salt.name, name))?.strength;
     return strength ? `${name} ${strength}` : name;
@@ -82,7 +89,7 @@ export function Result({ match, expiry, photo, details }: Props) {
             <List title="Warnings" items={salt.warnings} />
           </dl>
           <a href={salt.sourceUrl} target="_blank" rel="noreferrer">
-            Read the official US label for {salt.name}
+            Read the official {sourceName(salt.sourceUrl)} for {salt.name}
           </a>
         </div>
       ))}
@@ -98,7 +105,7 @@ export function Result({ match, expiry, photo, details }: Props) {
         )}
         <p>{DOCTOR_FIRST}</p>
       </div>
-      <SaveToBox key={match.id} match={match} expiry={expiry} photo={photo} />
+      {save && <SaveToBox key={match.id} match={match} expiry={expiry} photo={save.photo} />}
     </div>
   );
 }

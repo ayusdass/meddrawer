@@ -150,11 +150,11 @@ describe("GET /api/medicine/[id]", () => {
       params: Promise.resolve({ id: path.split("?")[0] }),
     });
 
-  it("returns the medicine, its facts and the salts we know nothing about", async () => {
+  it("returns the medicine and its facts", async () => {
     const body = await (await get("246379")).json();
     expect(body.medicine).toMatchObject({ brand: "Zerodol-SP Tablet", maybeIncomplete: true });
-    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["paracetamol"]);
-    expect(body.unknown).toEqual(["aceclofenac"]);
+    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["aceclofenac", "paracetamol"]);
+    expect(body.unknown).toEqual([]);
     expect(body.foodTiming).toBe("ask");
   });
 
@@ -172,7 +172,9 @@ describe("GET /api/medicine/[id]", () => {
     const gel = await read(900001);
     expect(gel).toMatchObject({ form: "skin", unknown: [] });
     expect(gel.facts[0].uses).not.toEqual((await read(900004)).facts[0].uses);
-    expect(await read(900002)).toMatchObject({ form: "injection", facts: [], unknown: ["diclofenac"] });
+    const injection = await read(900002);
+    expect(injection).toMatchObject({ form: "injection", unknown: [] });
+    expect(injection.facts[0].uses).not.toEqual(gel.facts[0].uses);
     expect((await read(900004)).facts).toHaveLength(1);
     // Our ceftriaxone facts are about the injection.
     expect(await read(900003)).toMatchObject({ form: "injection", unknown: [] });
@@ -180,8 +182,8 @@ describe("GET /api/medicine/[id]", () => {
 
   it("adds salts that were only on the strip", async () => {
     const body = await (await get("246379?salt=paracetamol&salt=serratiopeptidase")).json();
-    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["paracetamol"]);
-    expect(body.unknown).toEqual(["aceclofenac", "serratiopeptidase"]);
+    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["aceclofenac", "paracetamol"]);
+    expect(body.unknown).toEqual(["serratiopeptidase"]);
   });
 
   it("refuses oversized salt lists instead of dropping some", async () => {
