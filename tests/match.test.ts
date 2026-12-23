@@ -71,6 +71,17 @@ describe("findMatches", () => {
     expect(zerodol.maybeIncomplete).toBe(false);
   });
 
+  it("finds a torn strip, and never shows its half-read strengths", async () => {
+    const torn = [salt("aceclofenac", "1"), salt("paracetamol", "325"), salt("serratiopeptidase", "1")];
+    const [zerodol] = await findMatches(db, read("Zerodol-SP", torn));
+    expect(zerodol.salts).toEqual([
+      salt("aceclofenac", "100mg"),
+      salt("paracetamol", "325mg"),
+      salt("serratiopeptidase", null),
+    ]);
+    expect(await findMatches(db, read("Dolo 650", [salt("paracetamol", "500")]))).toEqual([]);
+  });
+
   it("removes a complete brand when the strip shows an extra salt", async () => {
     const printed = [salt("paracetamol", "650mg"), salt("caffeine", "50mg")];
     expect(await findMatches(db, read("Dolo 650", printed))).toEqual([]);

@@ -58,7 +58,7 @@ const nameBox = (page: Page) => page.getByLabel("Medicine name");
 
 async function mockScan(page: Page, matches: object[], status = 200, error?: string) {
   await page.route("**/api/scan", (route) =>
-    route.fulfill({ status, json: error ? { error } : { matches, expiry: "2099-08" } }),
+    route.fulfill({ status, json: error ? { error } : { name: "ZERODOL-SP", matches, expiry: "2099-08" } }),
   );
 }
 async function mockMedicine(page: Page, result: object) {
@@ -168,6 +168,20 @@ test("passes on every salt read from the strip", async ({ page }) => {
     "paracetamol",
     "serratiopeptidase",
   ]);
+});
+
+test("shows the name read from the strip, so a lookalike stands out", async ({ page }) => {
+  await mockScan(page, [zerodol]);
+  await page.route("**/api/search?q=dolo", (route) => route.fulfill({ json: { matches: [dolo] } }));
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  await expect(result(page).getByText("Your strip says: ZERODOL-SP")).toBeVisible();
+
+  // A typed name was not read from a strip.
+  await nameBox(page).fill("dolo");
+  await nameBox(page).press("Enter");
+  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
+  await expect(page.getByText("Your strip says")).toHaveCount(0);
 });
 
 test("stops at None of these, with a way back", async ({ page }) => {

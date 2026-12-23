@@ -21,6 +21,23 @@ describe("parseSalt", () => {
     expect(parseSalt("Paracetamol IP 650 mg")).toEqual({ name: "paracetamol", strength: "650mg" });
   });
 
+  it("drops the mark when it is written with dots", () => {
+    for (const printed of ["Paracetamol I.P. 650 mg", "Paracetamol I.P (650mg)", "Paracetamol B.P. 650mg"]) {
+      expect(parseSalt(printed)).toEqual({ name: "paracetamol", strength: "650mg" });
+    }
+  });
+
+  it("takes the salt the strength is stated for", () => {
+    const amoxicillin = { name: "amoxicillin", strength: "500mg" };
+    for (const printed of ["equivalent to", "eq. to", "Eq to", "equiv. to"]) {
+      expect(parseSalt(`Amoxycillin Trihydrate IP ${printed} Amoxycillin (500 mg)`)).toEqual(amoxicillin);
+    }
+    expect(parseSalt("Amoxycillin Trihydrate IP eq. to (500 mg)")).toEqual({
+      name: "amoxicillin trihydrate",
+      strength: "500mg",
+    });
+  });
+
   it("keeps digits that belong to the name", () => {
     expect(parseSalt("Vitamin D3 60,000 IU")).toEqual({ name: "vitamin d3", strength: "60000iu" });
     expect(parseSalt("Vitamin B12")).toEqual({ name: "vitamin b12", strength: null });
@@ -53,6 +70,14 @@ describe("sameStrength", () => {
     expect(sameStrength("250mg/5ml", "250mg")).toBe(false);
   });
 
+  it("accepts a number whose unit or end is torn off, when it still fits", () => {
+    expect(sameStrength("500", "500mg")).toBe(true);
+    expect(sameStrength("1", "125mg")).toBe(true);
+    expect(sameStrength("125mg", "25")).toBe(true);
+    expect(sameStrength("500", "250mg")).toBe(false);
+    expect(sameStrength("5", "10mg/5ml")).toBe(false);
+  });
+
   it("treats an unreadable strength as no conflict", () => {
     expect(sameStrength(null, "650mg")).toBe(true);
     expect(sameStrength("650mg", null)).toBe(true);
@@ -64,6 +89,21 @@ describe("sameSalt", () => {
     expect(sameSalt("metformin hydrochloride", "metformin")).toBe(true);
     expect(sameSalt("amoxicillin", "amoxicillin trihydrate")).toBe(true);
     expect(sameSalt("pantoprazole sodium sesquihydrate", "pantoprazole")).toBe(true);
+  });
+
+  it("matches a strip that gives the strength as the plain salt", () => {
+    // "Escitalopram Oxalate IP eq. to Escitalopram 10 mg" is read as escitalopram.
+    for (const listed of ["escitalopram oxalate", "olmesartan medoxomil", "cefpodoxime proxetil", "cefuroxime axetil"]) {
+      expect(sameSalt(listed.split(" ")[0], listed)).toBe(true);
+    }
+  });
+
+  it("knows the names strips use for clavulanic acid", () => {
+    for (const printed of ["potassium clavulanate", "clavulanate potassium", "potassium clavulanate diluted"]) {
+      expect(sameSalt(printed, "clavulanic acid")).toBe(true);
+      expect(sameSalt("clavulanic acid", printed)).toBe(true);
+    }
+    expect(sameSalt("potassium clavulanate", "potassium chloride")).toBe(false);
   });
 
   it("keeps two different forms apart", () => {

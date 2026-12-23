@@ -1,11 +1,16 @@
 import type { Match } from "@/lib/match";
 
-type Props = { matches: Match[]; onChoose: (match: Match) => void; onNone: () => void };
+type Props = { name: string | null; matches: Match[]; onChoose: (match: Match) => void; onNone: () => void };
 
-export function Confirm({ matches, onChoose, onNone }: Props) {
+export function Confirm({ name, matches, onChoose, onNone }: Props) {
   return (
     <div className="in-up">
       <h3>Which one is on your strip?</h3>
+      {name && (
+        <p className="note">
+          Your strip says: <strong>{name}</strong>
+        </p>
+      )}
       <div className="opts">
         {matches.map((match) => (
           <button key={match.id} type="button" onClick={() => onChoose(match)}>

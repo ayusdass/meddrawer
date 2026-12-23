@@ -61,6 +61,7 @@ describe("POST /api/scan", () => {
     const body = await response.json();
     expect(body.matches[0].brand).toBe("Dolo 650 Tablet");
     expect(body.expiry).toBe("2027-08");
+    expect(body.name).toBe("Dolo 650");
   });
 
   it("refuses a file over 2 MB, and anything that is not a photo, without using a scan", async () => {

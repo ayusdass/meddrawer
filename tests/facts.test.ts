@@ -51,9 +51,9 @@ describe("factsFor", () => {
 });
 
 describe("data/salts.json", () => {
-  it("has 20 different salts, all in the right shape", () => {
-    expect(SaltFacts.array().parse(data)).toHaveLength(20);
-    expect(new Set(data.map((salt) => salt.name)).size).toBe(20);
+  it("has 100 different salts, all in the right shape", () => {
+    expect(SaltFacts.array().parse(data)).toHaveLength(100);
+    expect(new Set(data.map((salt) => salt.name)).size).toBe(100);
   });
 
   it.each(data)("$name has a source and gives no dose or time of day", (salt) => {

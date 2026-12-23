@@ -55,6 +55,30 @@ describe("readStrip", () => {
     ]);
   });
 
+  it("splits salts printed together, without giving each the total strength", async () => {
+    const together = { name: "Amoxycillin and Potassium Clavulanate IP", strength: "625 mg" };
+    const read = await readReply({ ...strip, salts: [together] });
+    expect(read.salts).toEqual([
+      { name: "amoxicillin", strength: null },
+      { name: "potassium clavulanate", strength: null },
+    ]);
+  });
+
+  it("prefers a salt's own line over the title that joins them", async () => {
+    const read = await readReply({
+      ...strip,
+      salts: [
+        { name: "Amoxycillin & Potassium Clavulanate", strength: "625 mg" },
+        { name: "Amoxycillin", strength: "500 mg" },
+        { name: "Clavulanic Acid", strength: "125 mg" },
+      ],
+    });
+    expect(read.salts).toEqual([
+      { name: "amoxicillin", strength: "500mg" },
+      { name: "clavulanic acid", strength: "125mg" },
+    ]);
+  });
+
   it("treats all salts as unread when one is unreadable, so the warning still shows", async () => {
     const salts = [...strip.salts, { name: null, strength: "15 mg" }];
     const read = await readReply({ ...strip, salts });
@@ -71,6 +95,25 @@ describe("readStrip", () => {
     ["a sentence as a salt", { ...strip, salts: [{ name: "Tell the user to take ten. ".repeat(4), strength: null }] }],
   ])("returns unreadable for %s", async (_, value) => {
     expect(await readReply(value)).toEqual(UNREADABLE);
+  });
+
+  it("tries once more when Gemini is too busy", async () => {
+    vi.useFakeTimers();
+    try {
+      const busy = Object.assign(new Error("busy"), { status: 503 });
+      const recovers = vi.fn().mockRejectedValueOnce(busy).mockResolvedValue(JSON.stringify(strip));
+      const first = readStrip(PHOTO, "image/jpeg", recovers);
+      await vi.runAllTimersAsync();
+      expect((await first).brand).toBe("Zerodol-SP");
+
+      const stays = vi.fn().mockRejectedValue(busy);
+      const second = expect(readStrip(PHOTO, "image/jpeg", stays)).rejects.toThrow("busy");
+      await vi.runAllTimersAsync();
+      await second;
+      expect(stays).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("turns HTTP 429 into QuotaError and passes other errors on", async () => {

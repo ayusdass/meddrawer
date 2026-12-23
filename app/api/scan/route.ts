@@ -34,7 +34,8 @@ async function scan(photo: Buffer, guest: string): Promise<NextResponse> {
   try {
     const read = await readStrip(photo, "image/jpeg");
     if (!read.readable) return fail(NOT_CLEAR, 422);
-    return NextResponse.json({ matches: await findMatches(db, read), expiry: read.expiry });
+    const matches = await findMatches(db, read);
+    return NextResponse.json({ name: read.brand, matches, expiry: read.expiry });
   } catch (error) {
     if (error instanceof QuotaError) return fail(SCANS_FULL, 429);
     throw error;

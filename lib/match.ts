@@ -1,5 +1,5 @@
 import type { Db } from "./db";
-import { sameSalt, sameStrength, type Salt } from "./salt";
+import { isPartial, sameSalt, sameStrength, type Salt } from "./salt";
 
 /** What was read off the strip. `expiry` is YYYY-MM. */
 export type StripRead = {
@@ -51,12 +51,16 @@ function checkSalts(candidate: Match, printed: Salt[]): Match | null {
   );
   if (!agrees) return null;
 
-  const hasExtra = printed.some((p) => !candidate.salts.some((salt) => sameSalt(salt.name, p.name)));
-  if (hasExtra && !candidate.maybeIncomplete) return null;
+  const extra = printed.filter((p) => !candidate.salts.some((salt) => sameSalt(salt.name, p.name)));
+  if (extra.length && !candidate.maybeIncomplete) return null;
 
   return {
     ...candidate,
-    salts: hasExtra ? printed : candidate.salts,
+    salts: [
+      ...candidate.salts,
+      // "1" torn from "15mg" must not be shown as the strength.
+      ...extra.map((salt) => (isPartial(salt.strength) ? { ...salt, strength: null } : salt)),
+    ],
     maybeIncomplete: false,
   };
 }

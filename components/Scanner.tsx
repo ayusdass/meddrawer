@@ -9,7 +9,9 @@ import { Confirm } from "./Confirm";
 import { Result, type Details } from "./Result";
 import { Strip } from "./Strip";
 
-type Matches = { step: "confirm"; matches: Match[]; expiry: string | null };
+/** `name` is what was read from the photo. It is null for a typed search. */
+type Scan = { name: string | null; matches: Match[]; expiry: string | null };
+type Matches = { step: "confirm" } & Scan;
 type View =
   | { step: "start" }
   | { step: "reading"; preview?: string }
@@ -35,9 +37,9 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return body;
 }
 
-function toChoices(matches: Match[], expiry: string | null): View {
-  return matches.length
-    ? { step: "confirm", matches, expiry }
+function toChoices(scan: Scan): View {
+  return scan.matches.length
+    ? { step: "confirm", ...scan }
     : { step: "message", text: NOT_FOUND };
 }
 
@@ -81,11 +83,7 @@ export function Scanner() {
       try {
         const form = new FormData();
         form.set("photo", small, "strip.jpg");
-        const { matches, expiry } = await request<{ matches: Match[]; expiry: string | null }>(
-          "/api/scan",
-          { method: "POST", body: form },
-        );
-        return toChoices(matches, expiry);
+        return toChoices(await request<Scan>("/api/scan", { method: "POST", body: form }));
       } finally {
         URL.revokeObjectURL(preview);
       }
@@ -98,7 +96,7 @@ export function Scanner() {
       const { matches } = await request<{ matches: Match[] }>(
         `/api/search?q=${encodeURIComponent(name)}`,
       );
-      return toChoices(matches, null);
+      return toChoices({ name: null, matches, expiry: null });
     });
   }
 
@@ -136,6 +134,7 @@ export function Scanner() {
         {view.step === "loading" && <h3>Looking it up</h3>}
         {view.step === "confirm" && (
           <Confirm
+            name={view.name}
             matches={view.matches}
             onChoose={(match) => choose(match, view.expiry)}
             onNone={() => setView({ step: "message", text: NOT_SURE, back: view })}
