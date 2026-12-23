@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Match } from "@/lib/match";
 import { useAccount } from "./Account";
-import { usePopup } from "./Popups";
+import { useScanPopup } from "./ScanPopup";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const YEARS = Array.from({ length: 12 }, (_, i) => String(new Date().getFullYear() - 3 + i));
@@ -13,7 +13,7 @@ type Props = { match: Match; expiry: string | null; photo: Blob | null };
 
 export function SaveToBox({ match, expiry: printed, photo }: Props) {
   const { signIn, box, save } = useAccount();
-  const popup = usePopup();
+  const popup = useScanPopup();
   const [month, setMonth] = useState("");
   const [year, setYear] = useState("");
   const [busy, setBusy] = useState(false);
@@ -58,7 +58,7 @@ export function SaveToBox({ match, expiry: printed, photo }: Props) {
         {saved ? "Saved in your box" : "Save to my box"}
       </button>
       {saved && (
-        <Link className="btn line" href="/box" onClick={() => popup(null)}>
+        <Link className="btn line" href="/box" onClick={() => popup(false)}>
           Open my box
         </Link>
       )}

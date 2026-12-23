@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BoxLink } from "@/components/BoxLinks";
 import { Lens } from "@/components/Lens";
 import { Pill } from "@/components/Pill";
-import { PopupButton } from "@/components/Popups";
+import { ScanButton } from "@/components/ScanPopup";
 import { Shell } from "@/components/Shell";
 import { Story } from "@/components/Story";
 import { DOCTOR_FIRST, NOT_SURE } from "@/lib/messages";
@@ -22,8 +22,8 @@ export default function Home() {
             <h1>What is this medicine for?</h1>
             <p>Photograph the strip. Read what it treats in plain words.</p>
             <div className="acts">
-              <PopupButton opens="scan" className="btn">Try a scan</PopupButton>
-              <PopupButton opens="how" className="btn line">See how it works</PopupButton>
+              <ScanButton />
+              <a className="btn line" href="#how">See how it works</a>
               <BoxLink className="btn line">Open my box</BoxLink>
             </div>
           </div>

@@ -146,6 +146,27 @@ test("keeps the box on its own page, one press from the home page", async ({ pag
   await expect(page.getByRole("heading", { name: "What is this medicine for?" })).toBeVisible();
 });
 
+test("shows an open drawer in every state, with a way to fill it", async ({ page }) => {
+  const { state } = await server(page, { user: null });
+  await page.goto("/box");
+  await expect(box(page).getByRole("button", { name: "Sign in to start your box" })).toBeVisible();
+
+  state.user = user;
+  await page.reload();
+  await expect(box(page).getByText("Your drawer is empty")).toBeVisible();
+  await box(page).getByRole("button", { name: "Add a medicine" }).click();
+  await expect(page.getByRole("dialog", { name: "Scan your strip" })).toBeVisible();
+
+  state.box = full;
+  await page.reload();
+  const tally = box(page).getByRole("list", { name: "At a glance" });
+  await expect(tally.getByRole("listitem")).toHaveText(["4 medicines", "1 near expiry", "1 expired"]);
+  await expect(box(page).getByRole("button", { name: "Add a medicine" })).toBeVisible();
+  // While searching, only matches belong in the drawer.
+  await box(page).getByLabel("Search your box").fill("fever");
+  await expect(box(page).getByRole("button", { name: "Add a medicine" })).toHaveCount(0);
+});
+
 const full = [
   entry("a", dolo, month(1), ["Fever"], true),
   entry("b", medicine(3, "Pan 40 Tablet", ["pantoprazole"]), month(20), ["Acid reflux"]),

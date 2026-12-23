@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { expiryState, listedFor, sharedSalts, type BoxEntry } from "@/lib/box";
 import { messageOf, request, Shown } from "@/lib/request";
 import { NOT_CLEAR } from "@/lib/messages";
@@ -8,6 +8,7 @@ import { shrink, TINY } from "@/lib/shrink";
 import { useAccount } from "./Account";
 import { ConfirmButton } from "./ConfirmButton";
 import { Dialog } from "./Dialog";
+import { ScanButton } from "./ScanPopup";
 import { StripPhoto } from "./StripPhoto";
 
 const names = new Intl.ListFormat("en-GB", { type: "conjunction" });
@@ -15,16 +16,16 @@ const monthYear = (expiry: string) => expiry.split("-").reverse().join("/");
 
 function When({ expiry }: { expiry: string | null }) {
   const state = expiryState(expiry);
-  if (!expiry) return <p>No expiry date saved. Check the strip</p>;
+  if (!expiry) return <p className="when-ex">No expiry date saved. Check the strip</p>;
   if (state === "expired") {
     return (
-      <p>
+      <p className="when-ex">
         <strong className="expired">Expired</strong> {monthYear(expiry)}
       </p>
     );
   }
   return (
-    <p>
+    <p className="when-ex">
       {state === "soon" && <strong className="soon">Expires soon</strong>} Expires {monthYear(expiry)}
     </p>
   );
@@ -38,7 +39,7 @@ function Item({ item, version, onPhoto, onRemove }: ItemProps) {
   const src = item.hasPhoto ? `/api/box/${item.id}/photo?v=${version}` : null;
   const change = `${src ? "Change the" : "Add a"} photo`;
   return (
-    <li>
+    <li className="card">
       {src ? (
         <button className="look" type="button" aria-label={`Enlarge your photo of ${brand}`} onClick={() => setOpen(true)}>
           <StripPhoto src={src} brand={brand} />
@@ -51,7 +52,7 @@ function Item({ item, version, onPhoto, onRemove }: ItemProps) {
         <p className="small">
           {salts.map(({ name, strength }) => [name, strength].filter(Boolean).join(" ")).join(" + ")}
         </p>
-        <p>{item.uses[0] ?? "Ask your pharmacist what this is for"}</p>
+        <p className="use">{item.uses[0] ?? "Ask your pharmacist what this is for"}</p>
         <When expiry={item.expiry} />
         <div className="do">
           <label className="change">
@@ -80,17 +81,67 @@ function Item({ item, version, onPhoto, onRemove }: ItemProps) {
   );
 }
 
+/** The drawer from the logo, pulled open. Capsules peek out from behind it. */
+function Drawer({ className = "", children }: { className?: string; children: ReactNode }) {
+  return (
+    <div className={`cabinet ${className}`}>
+      <div className="peek" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="drawer">{children}</div>
+    </div>
+  );
+}
+
+function Tally({ box }: { box: BoxEntry[] }) {
+  const count = (wanted: string) => box.filter((item) => expiryState(item.expiry) === wanted).length;
+  const [soon, expired] = [count("soon"), count("expired")];
+  return (
+    <ul className="tally" aria-label="At a glance">
+      <li>
+        <b>{box.length}</b> {box.length === 1 ? "medicine" : "medicines"}
+      </li>
+      {soon > 0 && (
+        <li className="near">
+          <b>{soon}</b> near expiry
+        </li>
+      )}
+      {expired > 0 && (
+        <li className="over">
+          <b>{expired}</b> expired
+        </li>
+      )}
+    </ul>
+  );
+}
+
 export function Box() {
   const { signIn, ready, user, box, change, openPanel } = useAccount();
   const [text, setText] = useState("");
   const [version, setVersion] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  if (!signIn) {
+  if (!signIn || !user) {
     return (
       <section className="box" id="box">
         <div className="wrap">
           <h1>My medicine box</h1>
-          <p role="status">{ready ? "The medicine box is not open yet." : "Opening your box"}</p>
+          <Drawer>
+            <div className="empty">
+              {signIn ? (
+                <>
+                  <h2>Know what you have at home</h2>
+                  <p>Sign in to keep a list of your medicines, with a photo to help you find each one.</p>
+                  <button className="btn" type="button" disabled={!ready} onClick={openPanel}>
+                    Sign in to start your box
+                  </button>
+                </>
+              ) : (
+                <p role="status">{ready ? "The medicine box is not open yet." : "Opening your box"}</p>
+              )}
+            </div>
+          </Drawer>
         </div>
       </section>
     );
@@ -102,13 +153,11 @@ export function Box() {
   const usable = found.filter((item) => !isExpired(item));
   const expired = found.filter(isExpired);
 
-  const count = !box.length
-    ? "Your box is empty. Scan a strip and save it here."
-    : !wanted
-      ? `${box.length} in your box`
-      : usable.length
-        ? `${usable.length} in your box listed for "${wanted}"`
-        : `Nothing usable in your box is listed for "${wanted}"`;
+  const count = !wanted
+    ? ""
+    : usable.length
+      ? `${usable.length} in your box listed for "${wanted}"`
+      : `Nothing usable in your box is listed for "${wanted}"`;
 
   const row = (item: BoxEntry) => (
     <Item
@@ -137,68 +186,82 @@ export function Box() {
   return (
     <section className="box" id="box">
       <div className="wrap">
-        <h1>My medicine box</h1>
-        {!user ? (
-          <div className="find">
-            <p>Sign in to keep a list of the medicines at home, with a photo to help you find each strip.</p>
-            <button className="btn" type="button" disabled={!ready} onClick={openPanel}>
-              Sign in to start your box
-            </button>
-          </div>
-        ) : (
-          <>
-            {box.length > 0 && (
-              <form className="find" role="search" aria-label="Your box" onSubmit={(event) => event.preventDefault()}>
-                <input
-                  type="search"
-                  aria-label="Search your box"
-                  placeholder="Search fever, acidity, allergy"
-                  autoComplete="off"
-                  value={text}
-                  onChange={(event) => setText(event.target.value)}
-                />
-                {["Fever", "Allergy"].map((word) => (
-                  <button className="chip" type="button" key={word} onClick={() => setText(word.toLowerCase())}>
-                    {word}
-                  </button>
-                ))}
-                <button className="chip" type="button" onClick={() => setText("")}>
-                  Show all
-                </button>
-              </form>
-            )}
-            {error && (
-              <p className="note alert" role="alert">
-                {error}
-              </p>
-            )}
-            <p aria-live="polite">{count}</p>
-            {sharedSalts(box).map(({ salt, brands }) => (
-              <p className="note alert" key={salt}>
-                {names.format(brands)} contain {salt}. Using them together could be too much. Ask a
-                pharmacist first.
-              </p>
+        <div className="top">
+          <h1>My medicine box</h1>
+          {box.length > 0 && <Tally box={box} />}
+        </div>
+        {box.length > 0 && (
+          <form className="find" role="search" aria-label="Your box" onSubmit={(event) => event.preventDefault()}>
+            <input
+              type="search"
+              aria-label="Search your box"
+              placeholder="Search fever, acidity, allergy"
+              autoComplete="off"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+            />
+            {["Fever", "Allergy"].map((word) => (
+              <button className="chip" type="button" key={word} onClick={() => setText(word.toLowerCase())}>
+                {word}
+              </button>
             ))}
-            {usable.length > 0 && (
-              <>
-                <h2 className="sr">Medicines</h2>
-                <ul className="shelf">{usable.map(row)}</ul>
-              </>
-            )}
-            {expired.length > 0 && (
-              <section className="dead" aria-label="Expired. Do not use">
-                <h2>Expired. Do not use</h2>
-                <ul className="shelf">{expired.map(row)}</ul>
-              </section>
-            )}
-            {box.length > 0 && (
-              <p className="small">
-                The box shows what each medicine is listed for. It does not choose one for you, and no
-                pharmacist has checked it. Ask a doctor or pharmacist first for a child, in pregnancy, or
-                if you take other medicines.
-              </p>
-            )}
-          </>
+            <button className="chip" type="button" onClick={() => setText("")}>
+              Show all
+            </button>
+          </form>
+        )}
+        {error && (
+          <p className="note alert" role="alert">
+            {error}
+          </p>
+        )}
+        <p className="count" aria-live="polite">
+          {count}
+        </p>
+        {sharedSalts(box).map(({ salt, brands }) => (
+          <p className="note alert" key={salt}>
+            {names.format(brands)} contain {salt}. Using them together could be too much. Ask a
+            pharmacist first.
+          </p>
+        ))}
+
+        {!box.length ? (
+          <Drawer>
+            <div className="empty">
+              <h2>Your drawer is empty</h2>
+              <p>Scan a strip, tube or bottle, then save it here.</p>
+              <ScanButton>Add a medicine</ScanButton>
+            </div>
+          </Drawer>
+        ) : (
+          (usable.length > 0 || !wanted) && (
+            <Drawer>
+              <h2 className="sr">Medicines</h2>
+              <ul className="shelf">
+                {usable.map(row)}
+                {!wanted && (
+                  <li className="add">
+                    <ScanButton className="slot">Add a medicine</ScanButton>
+                  </li>
+                )}
+              </ul>
+            </Drawer>
+          )
+        )}
+        {expired.length > 0 && (
+          <section className="dead" aria-label="Expired. Do not use">
+            <Drawer className="old">
+              <h2>Expired. Do not use</h2>
+              <ul className="shelf">{expired.map(row)}</ul>
+            </Drawer>
+          </section>
+        )}
+        {box.length > 0 && (
+          <p className="small">
+            The box shows what each medicine is listed for. It does not choose one for you, and no
+            pharmacist has checked it. Ask a doctor or pharmacist first for a child, in pregnancy, or
+            if you take other medicines.
+          </p>
         )}
       </div>
     </section>

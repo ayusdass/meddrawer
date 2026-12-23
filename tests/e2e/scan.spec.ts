@@ -310,25 +310,17 @@ test("plays the three steps as the page scrolls", async ({ page }) => {
   }
 });
 
-test("shows how it works in a pop-up, one step at a time", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await openScan(page); // the page is ready
-  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
-  await page.getByRole("button", { name: "See how it works" }).click();
-  const pop = page.getByRole("dialog");
-  await expect(pop.getByRole("heading", { name: "Photograph the strip" })).toBeVisible();
-  await expect(pop.getByRole("button", { name: "Back" })).toHaveCount(0);
-  await pop.getByRole("button", { name: "Next" }).click();
-  await expect(pop.getByRole("heading", { name: "Confirm the name" })).toBeVisible();
-  await pop.getByRole("button", { name: "Next" }).click();
-  await expect(pop.getByRole("heading", { name: "Read what it is for" })).toBeVisible();
-  expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations).toEqual([]);
-  await pop.getByRole("button", { name: "Back" }).click();
-  await expect(pop.getByRole("heading", { name: "Confirm the name" })).toBeVisible();
-  await pop.getByRole("button", { name: "Next" }).click();
-  await pop.getByRole("button", { name: "Try a scan" }).click();
-  await expect(page.getByRole("dialog", { name: "Scan your strip" })).toBeVisible();
-  await expect(page.getByRole("dialog")).toHaveCount(1);
+test("scrolls down to how it works, without a pop-up", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "See how it works" }).click();
+  await expect(page.getByRole("heading", { name: "Three steps, and you check the middle one" })).toBeInViewport();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The top bar's link works from the box page too. It only shows on wide screens.
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto("/box");
+  await page.getByRole("link", { name: "How it works" }).click();
+  await expect(page.getByRole("heading", { name: "Three steps, and you check the middle one" })).toBeInViewport();
 });
 
 test("stops all motion when the visitor asks for less", async ({ page }) => {
