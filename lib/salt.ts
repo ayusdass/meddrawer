@@ -43,7 +43,7 @@ export function parseSalt(raw: string): Salt | null {
 const FORMS = new Set(
   `hydrochloride dihydrochloride hcl hydrobromide sodium potassium calcium magnesium
    maleate succinate tartrate fumarate citrate phosphate sulphate sulfate
-   besylate besilate mesylate mesilate oxalate hyclate propanediol
+   besylate besilate mesylate mesilate oxalate hyclate propanediol diethylamine nitrate gluconate
    axetil medoxomil proxetil
    anhydrous hemihydrate monohydrate dihydrate trihydrate sesquihydrate`.split(/\s+/),
 );

@@ -166,7 +166,7 @@ export function Box() {
             <p aria-live="polite">{count}</p>
             {sharedSalts(box).map(({ salt, brands }) => (
               <p className="note alert" key={salt}>
-                {names.format(brands)} contain {salt}. Taking them together could be too much. Ask a
+                {names.format(brands)} contain {salt}. Using them together could be too much. Ask a
                 pharmacist first.
               </p>
             ))}

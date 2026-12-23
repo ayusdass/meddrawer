@@ -4,8 +4,8 @@ const TABLETS = [90, 330].flatMap((y) => [0, 1, 2, 3, 4].map((i) => ({ x: 78 + i
 const OUTLINE =
   "M24 2H616a22 22 0 0 1 22 22V396a22 22 0 0 1-22 22H24A22 22 0 0 1 2 396V24A22 22 0 0 1 24 2Z";
 
-/** The sample strip from the prototype: a drawing, not a real product. `blank` leaves out its name and date. */
-export function Strip({ blank = false }: { blank?: boolean }) {
+/** The sample strip from the prototype: a drawing, not a real product. */
+export function Strip() {
   const id = useId();
   return (
     <svg className="strip" viewBox="0 0 640 420" aria-hidden="true">
@@ -34,17 +34,15 @@ export function Strip({ blank = false }: { blank?: boolean }) {
       <path d={OUTLINE} fill={`url(#${id}foil)`} />
       <path d={OUTLINE} fill={`url(#${id}hatch)`} />
       <rect x="2" y="155" width="636" height="110" fill="#00736e" />
-      {!blank && (
-        <g fill="#fff" fontSize="23">
-          <text x="30" y="209" fontSize="50" fontWeight="750">
-            Paracetamol
-          </text>
-          <text x="30" y="246">Tablets IP 650 mg</text>
-          <text x="610" y="246" textAnchor="end">
-            EXP 08/2028
-          </text>
-        </g>
-      )}
+      <g fill="#fff" fontSize="23">
+        <text x="30" y="209" fontSize="50" fontWeight="750">
+          Paracetamol
+        </text>
+        <text x="30" y="246">Tablets IP 650 mg</text>
+        <text x="610" y="246" textAnchor="end">
+          EXP 08/2028
+        </text>
+      </g>
       {TABLETS.map(({ x, y }) => (
         <g key={`${x} ${y}`}>
           <ellipse cx={x + 4} cy={y + 7} rx="50" ry="50" fill="#8a97a3" opacity=".45" />

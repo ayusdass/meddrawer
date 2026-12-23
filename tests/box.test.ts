@@ -6,12 +6,11 @@ const entry = (brand: string, salts: string[], uses: string[] = []): BoxEntry =>
   id: brand,
   expiry: null,
   hasPhoto: false,
-  form: "mouth",
   uses,
   medicine: { id: 1, brand, manufacturer: "", maybeIncomplete: false, salts: salts.map((name) => ({ name, strength: null })) },
 });
-const withFacts = (brand: string, salt: string) =>
-  entry(brand, [salt], data.find((row) => row.name === salt)!.uses);
+const withFacts = (brand: string, salt: string, form = "mouth") =>
+  entry(brand, [salt], data.find((row) => row.name === salt && (row.form ?? "mouth") === form)!.uses);
 
 describe("expiryState", () => {
   const today = new Date(2026, 11, 23);
@@ -35,18 +34,32 @@ describe("listedFor", () => {
     withFacts("Cetzine Tablet", "cetirizine"),
     withFacts("Hepakind 300mg Tablet", "ursodeoxycholic acid"),
     withFacts("Telma 40 Tablet", "telmisartan"),
+    withFacts("Silverex Cream", "silver sulfadiazine", "skin"),
+    withFacts("Scabex Lotion", "permethrin", "skin"),
+    withFacts("Refresh Tears", "carboxymethylcellulose", "eye"),
+    withFacts("Flomist Nasal Spray", "fluticasone propionate", "nose"),
   ];
   const find = (text: string) => box.filter((item) => listedFor(item, text)).map((item) => item.medicine.brand);
 
   it("finds by use, in everyday words", () => {
     expect(find("acidity")).toEqual(["Pan 40 Tablet"]);
-    expect(find("Allergy")).toEqual(["Cetzine Tablet"]);
+    expect(find("Allergy")).toEqual(["Cetzine Tablet", "Flomist Nasal Spray"]);
     expect(find("BP")).toEqual(["Telma 40 Tablet"]);
   });
 
   it("does not offer typhoid or hay fever medicine for a fever", () => {
     expect(find("fever")).toEqual(["Dolo 650 Tablet"]);
     expect(find("typhoid")).toEqual(["Ciplox 500 Tablet"]);
+    expect(find("hay fever")).toContain("Flomist Nasal Spray");
+    expect(find("hay fever")).not.toContain("Dolo 650 Tablet");
+  });
+
+  it("finds creams, drops and sprays", () => {
+    // Not Pan 40, which is for heartburn, or the drops for burning eyes.
+    expect(find("burn")).toEqual(["Silverex Cream"]);
+    expect(find("itching")).toContain("Scabex Lotion");
+    expect(find("dry eyes")).toEqual(["Refresh Tears"]);
+    expect(find("blocked nose")).toContain("Flomist Nasal Spray");
   });
 
   it("finds by brand and ingredient, and lists all for no text", () => {

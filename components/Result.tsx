@@ -1,11 +1,11 @@
-import type { SaltFacts, factsFor } from "@/lib/facts";
+import type { SaltFacts, explain } from "@/lib/facts";
 import type { Form } from "@/lib/form";
 import type { Match } from "@/lib/match";
 import { DOCTOR_FIRST, MAYBE_INCOMPLETE, NOT_REVIEWED } from "@/lib/messages";
 import { sameSalt } from "@/lib/salt";
 import { SaveToBox } from "./SaveToBox";
 
-export type Details = ReturnType<typeof factsFor> & { form: Form };
+export type Details = ReturnType<typeof explain>;
 
 const FOOD: Record<SaltFacts["foodTiming"], string> = {
   before: "Usually taken before food",
@@ -17,7 +17,11 @@ const FOOD: Record<SaltFacts["foodTiming"], string> = {
 /** Food advice makes no sense for these. */
 const NOT_BY_MOUTH: Record<Exclude<Form, "mouth">, string> = {
   injection: "This is an injection. Ask your doctor or pharmacist about it",
-  other: "We only explain medicines taken by mouth. Ask your pharmacist about this one",
+  skin: "This goes on the skin. Do not swallow it, and keep it out of your eyes",
+  eye: "This is for the eye, or the ear if the pack says so. Do not swallow it",
+  nose: "This goes in the nose. Do not swallow it, and keep it out of your eyes",
+  inhaler: "You breathe this in. Ask your pharmacist to show you how",
+  other: "We cannot explain this kind of medicine yet. Ask your pharmacist about it",
 };
 
 function Expiry({ expiry }: { expiry: string }) {

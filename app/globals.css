@@ -103,7 +103,8 @@ a{color:inherit}.wrap{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
 .shelf{list-style:none;padding:0 0 18px;margin:20px 0 0;border-bottom:12px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:30px 22px}
 .shelf li{display:grid;grid-template-rows:auto 1fr;gap:12px}.shelf li p.small{margin:2px 0 6px}
 .look{border:0;padding:0;background:none;cursor:zoom-in;border-radius:16px}
-.shelf .own,.shelf .strip{height:170px}.shelf .own{display:block;width:100%;object-fit:contain;border-radius:16px;background:#fff}
+.nophoto,.hist .nophoto{display:grid;place-items:center;height:170px;border:2px dashed var(--ink);border-radius:16px;text-align:center;font-weight:600}.hist .nophoto{height:64px;font-size:14px;line-height:1.2}
+.shelf .own{height:170px;display:block;width:100%;object-fit:contain;border-radius:16px;background:#fff}
 .do{display:flex;flex-wrap:wrap;gap:0 18px}.change{display:inline-flex;align-items:center}.change:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
 .dead h3{margin:36px 0 0;font-size:24px}.dead .shelf h3{margin:0;font-size:22px}
 .soon{background:var(--sun);border-radius:8px;padding:4px 9px 1px;font-weight:650}

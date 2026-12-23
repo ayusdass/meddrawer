@@ -66,6 +66,7 @@ async function mockMedicine(page: Page, result: object) {
 }
 
 test("shrinks a 12 MP photo to under 2 MB", async ({ page }) => {
+  test.slow(); // a busy machine needs a while for a photo this size
   await mockScan(page, [dolo]);
   // Playwright cannot see files inside a form, so note them as the page sends them.
   await page.addInitScript(() => {
@@ -81,7 +82,7 @@ test("shrinks a 12 MP photo to under 2 MB", async ({ page }) => {
   });
   await page.goto("/");
   await photo(page).setInputFiles({ ...small, buffer: noisePng(4000, 3000) });
-  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible({ timeout: 40_000 });
   const sent = await page.evaluate(() => (window as unknown as { sent: File & DOMRect }).sent);
   expect(sent).toMatchObject({ type: "image/jpeg", width: 1600, height: 1200 });
   expect(sent.size).toBeLessThan(2 * 1024 * 1024);
@@ -156,14 +157,27 @@ test("says so when a pharmacist has not checked the details", async ({ page }) =
   await expect(page.getByText("No pharmacist has checked these details")).toBeVisible();
 });
 
+test("explains a cream without food advice", async ({ page }) => {
+  const cream = match(4, "Cosvate-Gm Cream", [{ name: "clobetasol", strength: "0.05%w/w" }]);
+  await mockScan(page, [cream]);
+  const row = facts({ name: "clobetasol", uses: ["Itchy, swollen skin"], form: "skin" });
+  await mockMedicine(page, { medicine: cream, form: "skin", facts: [row], unknown: [], foodTiming: "ask" });
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  await page.getByRole("button", { name: /Cosvate-Gm/ }).click();
+  await expect(result(page).getByText("This goes on the skin. Do not swallow it")).toBeVisible();
+  await expect(result(page).getByText("Itchy, swollen skin")).toBeVisible();
+  await expect(result(page).getByText(/before or after food/)).toHaveCount(0);
+});
+
 test("gives no food advice for something not taken by mouth", async ({ page }) => {
-  const gel = match(3, "Paingo Gel", [{ name: "diclofenac", strength: "1%w/w" }]);
+  const gel = match(3, "Paingo Eye Drops", [{ name: "diclofenac", strength: "1%w/w" }]);
   await mockScan(page, [gel]);
   await mockMedicine(page, { medicine: gel, form: "other", facts: [], unknown: ["diclofenac"], foodTiming: "ask" });
   await page.goto("/");
   await photo(page).setInputFiles(small);
-  await page.getByRole("button", { name: /Paingo Gel/ }).click();
-  await expect(result(page).getByText("We only explain medicines taken by mouth")).toBeVisible();
+  await page.getByRole("button", { name: /Paingo Eye Drops/ }).click();
+  await expect(result(page).getByText("We cannot explain this kind of medicine yet")).toBeVisible();
   await expect(result(page).getByText(/before or after food/)).toHaveCount(0);
 });
 

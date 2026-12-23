@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import data from "../data/salts.json";
-import { factsFor, SaltFacts } from "../lib/facts";
+import { explain, factsFor, SaltFacts } from "../lib/facts";
 
 const row = (name: string, foodTiming: SaltFacts["foodTiming"], reviewed = true): SaltFacts => ({
   name,
@@ -9,6 +9,7 @@ const row = (name: string, foodTiming: SaltFacts["foodTiming"], reviewed = true)
   warnings: ["Ask first"],
   foodTiming,
   prescriptionOnly: false,
+  form: "mouth",
   sourceUrl: "https://example.com",
   reviewed,
 });
@@ -51,9 +52,48 @@ describe("factsFor", () => {
 });
 
 describe("data/salts.json", () => {
-  it("has 100 different salts, all in the right shape", () => {
-    expect(SaltFacts.array().parse(data)).toHaveLength(100);
-    expect(new Set(data.map((salt) => salt.name)).size).toBe(100);
+  it("has one row for each salt and form", () => {
+    const rows = SaltFacts.array().parse(data);
+    const count = (form: string) => rows.filter((row) => row.form === form).length;
+    expect({ skin: count("skin"), eye: count("eye"), nose: count("nose"), inhaler: count("inhaler") }).toEqual({
+      skin: 36,
+      eye: 30,
+      nose: 7,
+      inhaler: 11,
+    });
+    expect(count("mouth") + count("injection")).toBe(100);
+    expect(new Set(rows.map((row) => `${row.name} ${row.form}`)).size).toBe(rows.length);
+  });
+
+  it.each([
+    ["Vigamox Eye Drops", "moxifloxacin", "eye"],
+    ["Flomist Nasal Spray", "fluticasone propionate", "nose"],
+    ["Flohale 125 Inhaler", "fluticasone propionate", "inhaler"],
+  ])("explains %s", (brand, name, form) => {
+    const found = explain({ brand, salts: [{ name, strength: null }] });
+    expect(found).toMatchObject({ form, unknown: [], foodTiming: "ask" });
+    expect(found.facts).toHaveLength(1);
+  });
+
+  it("uses each row only for its own form", () => {
+    const medicine = (brand: string, ...names: string[]) => ({
+      brand,
+      salts: names.map((name) => ({ name, strength: null })),
+    });
+    const tablet = explain(medicine("Voveran Tablet", "diclofenac"));
+    const gel = explain(medicine("Voveran Gel", "diclofenac diethylamine"));
+    expect([tablet.form, gel.form]).toEqual(["mouth", "skin"]);
+    expect(gel.facts).toHaveLength(1);
+    expect(gel.facts[0].uses).not.toEqual(tablet.facts[0].uses);
+
+    const cosvate = explain(medicine("Cosvate-Gm Cream", "clobetasol", "gentamicin"), [
+      { name: "miconazole nitrate", strength: "2%w/w" }, // printed on the strip, missing from our list
+    ]);
+    expect(cosvate.facts.map((row) => row.name)).toEqual(["clobetasol", "gentamicin", "miconazole"]);
+    expect(explain(medicine("Silverex SSD Cream", "chlorhexidine gluconate", "silver sulfadiazine")).unknown).toEqual([]);
+
+    // A gel we know nothing about may be swallowed, so it is not called a skin medicine.
+    expect(explain(medicine("Pepsigard Gel", "sucralfate"))).toMatchObject({ form: "other", facts: [] });
   });
 
   it.each(data)("$name has a source and gives no dose or time of day", (salt) => {

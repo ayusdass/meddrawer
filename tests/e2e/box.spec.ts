@@ -10,7 +10,7 @@ const medicine = (id: number, brand: string, salts: string[]) => ({
 });
 const dolo = medicine(2, "Dolo 650 Tablet", ["paracetamol"]);
 const entry = (id: string, item: object, expiry: string | null, uses: string[], hasPhoto = false) =>
-  ({ id, expiry, hasPhoto, form: "mouth", uses, medicine: item });
+  ({ id, expiry, hasPhoto, uses, medicine: item });
 const user = { name: "Asha", email: "asha@example.test" };
 
 /** A tiny stand-in server that remembers what was saved. */
@@ -149,10 +149,9 @@ test("keeps expired medicine apart, warns, and searches without advising", async
   await expect(expired.getByRole("heading", { name: "Calpol 500 Tablet" })).toBeVisible();
   await expect(box(page).getByText("It does not choose one for you")).toBeVisible();
 
-  // The sample drawing has a name and date on it, which would be wrong for any other medicine.
   await box(page).getByRole("button", { name: "Show all" }).click();
-  await expect(box(page).getByRole("listitem").filter({ hasText: "Pan 40 Tablet" }).locator("svg")).toBeVisible();
-  await expect(box(page).locator("svg text")).toHaveCount(0);
+  await expect(box(page).getByRole("heading", { name: "Pan 40 Tablet" })).toBeVisible();
+  await expect(box(page).locator("svg")).toHaveCount(0); // never a drawing in place of the real thing
 });
 
 test("enlarges a photo, adds one, and removes an item only after a second press", async ({ page }) => {
@@ -163,6 +162,7 @@ test("enlarges a photo, adds one, and removes an item only after a second press"
   await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
 
   const pan = box(page).getByRole("listitem").filter({ hasText: "Pan 40 Tablet" });
+  await expect(pan.getByText("No photo yet")).toBeVisible();
   await pan.getByLabel("Add a photo of Pan 40 Tablet").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer: jpeg });
   await expect(pan.getByRole("img", { name: "Your photo of Pan 40 Tablet" })).toBeVisible();
 

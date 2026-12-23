@@ -1,9 +1,8 @@
 import type { BoxItem } from "./account";
-import type { Form } from "./form";
 import { sameSalt } from "./salt";
 
 /** A box item with what the page needs to show it. */
-export type BoxEntry = BoxItem & { form: Form; uses: string[] };
+export type BoxEntry = BoxItem & { uses: string[] };
 export type ExpiryState = "expired" | "soon" | "ok" | "unknown";
 
 const SOON_MONTHS = 3;
@@ -22,10 +21,17 @@ const EVERYDAY: Record<string, string[]> = {
   acidity: ["acid reflux", "heartburn"],
   allergy: ["allerg"],
   allergies: ["allerg"],
+  "blocked nose": ["blocked nose", "a blocked, runny"],
   bp: ["blood pressure"],
+  burn: ["burns"], // not heartburn, or burning eyes
   cold: ["runny nose", "blocked nose"],
+  "dry eyes": ["dry eyes", "dry, burning eyes"],
   gas: ["bloating"],
+  "hay fever": ["hay"],
+  itching: ["itch"],
+  pimples: ["acne"],
   sugar: ["diabetes"],
+  "typhoid fever": ["typhoid"],
 };
 
 /** True when the medicine's name, ingredients or listed uses contain the text. It never ranks. */

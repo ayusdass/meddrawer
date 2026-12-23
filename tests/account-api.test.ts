@@ -71,11 +71,21 @@ describe("GET /api/account", () => {
 });
 
 describe("the box", () => {
+  it("lists what a cream is for, not what the tablet is for", async () => {
+    await owner.query(
+      `insert into medicines (id, brand, manufacturer, salts, maybe_incomplete, discontinued)
+       values (900010, 'Paingo Gel', 'Test Ltd', '[{"name":"diclofenac","strength":null}]'::jsonb, false, false)
+       on conflict do nothing`,
+    );
+    expect((await save(ask("POST", { medicineId: "900010" }))).status).toBe(200);
+    expect((await mine()).box[0].uses).toEqual(["Joint pain from arthritis in the hands, elbows, knees and feet"]);
+  });
+
   it("saves a medicine with a small, clean, uncropped photo", async () => {
     const response = await save(ask("POST", { medicineId: DOLO, expiry: "2028-08", photo: big }));
     expect(response.status).toBe(200);
     const { box } = await mine();
-    expect(box[0]).toMatchObject({ expiry: "2028-08", hasPhoto: true, form: "mouth", medicine: { brand: "Dolo 650 Tablet" } });
+    expect(box[0]).toMatchObject({ expiry: "2028-08", hasPhoto: true, medicine: { brand: "Dolo 650 Tablet" } });
     expect(box[0].uses).toContain("Fever");
 
     const photo = await boxPhoto(ask("GET"), at(box[0].id));
