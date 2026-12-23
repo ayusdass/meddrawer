@@ -158,7 +158,7 @@ describe("GET /api/medicine/[id]", () => {
     expect(body.foodTiming).toBe("ask");
   });
 
-  it("does not show tablet facts for a gel, drops or an injection", async () => {
+  it("shows only facts that fit the form", async () => {
     const insert = `insert into medicines (id, brand, manufacturer, salts, maybe_incomplete, discontinued)
       values ($1, $2, 'Test Ltd', $3, false, false) on conflict (id) do nothing`;
     const add = (id: number, brand: string, name: string) =>
@@ -169,7 +169,9 @@ describe("GET /api/medicine/[id]", () => {
     await add(900004, "Paingo Tablet", "diclofenac");
     const read = async (id: number) => (await get(String(id))).json();
 
-    expect(await read(900001)).toMatchObject({ form: "other", facts: [], unknown: ["diclofenac"] });
+    const gel = await read(900001);
+    expect(gel).toMatchObject({ form: "skin", unknown: [] });
+    expect(gel.facts[0].uses).not.toEqual((await read(900004)).facts[0].uses);
     expect(await read(900002)).toMatchObject({ form: "injection", facts: [], unknown: ["diclofenac"] });
     expect((await read(900004)).facts).toHaveLength(1);
     // Our ceftriaxone facts are about the injection.
