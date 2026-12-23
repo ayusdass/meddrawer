@@ -10,7 +10,7 @@ import { parse } from "csv-parse/sync";
 import { Pool } from "pg";
 import sharp from "sharp";
 import { errorType } from "../lib/api";
-import type { Db } from "../lib/db";
+import type { Tx } from "../lib/db";
 import { env } from "../lib/env";
 import { findMatches, searchByName } from "../lib/match";
 import { QuotaError, readStrip } from "../lib/reader";
@@ -68,7 +68,7 @@ export async function loadStrips(folder: string): Promise<Strip[]> {
 }
 
 /** Brands in the sheet that the medicine list does not have, so they can never be right. */
-export async function unknownBrands(db: Db, strips: Strip[]) {
+export async function unknownBrands(db: Tx, strips: Strip[]) {
   const unknown: { brand: string; closest: string | undefined }[] = [];
   for (const brand of new Set(strips.map((strip) => strip.brand))) {
     const { rows } = await db.query(
@@ -81,7 +81,7 @@ export async function unknownBrands(db: Db, strips: Strip[]) {
 }
 
 export async function testStrips(
-  db: Db,
+  db: Tx,
   strips: Strip[],
   reader: (photo: Buffer, mime: string) => ReturnType<typeof readStrip> = readStrip,
   wait: () => Promise<unknown> = () => sleep(SECONDS_BETWEEN * 1000),
@@ -142,7 +142,7 @@ async function main() {
   env("GEMINI_API_KEY"); // or every strip would fail one by one
   const pool = new Pool({ connectionString: env("DATABASE_URL") });
   try {
-    const db = pool as Db;
+    const db = pool as Tx;
     const strips = await loadStrips(FOLDER);
     for (const { brand, closest } of await unknownBrands(db, strips)) {
       console.log(`"${brand}" is not in the medicine list, so it will count as a miss.${closest ? ` Closest: "${closest}"` : ""}`);

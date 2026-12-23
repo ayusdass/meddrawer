@@ -3,7 +3,7 @@
 import { createReadStream } from "node:fs";
 import { parse } from "csv-parse";
 import { Pool } from "pg";
-import type { Db } from "../lib/db";
+import type { Tx } from "../lib/db";
 import { parseSalt } from "../lib/salt";
 
 const BATCH = 1000;
@@ -35,7 +35,7 @@ function toMedicine(row: CsvRow) {
   };
 }
 
-async function save(db: Db, batch: ReturnType<typeof toMedicine>[]) {
+async function save(db: Tx, batch: ReturnType<typeof toMedicine>[]) {
   await db.query(
     `insert into medicines (id, brand, manufacturer, salts, maybe_incomplete, discontinued)
      select id, brand, manufacturer, salts, maybe_incomplete, discontinued
@@ -52,7 +52,7 @@ async function save(db: Db, batch: ReturnType<typeof toMedicine>[]) {
 }
 
 /** Returns the number of rows read. Safe to run again: rows are matched by id. */
-export async function importBrands(db: Db, csvPath: string): Promise<number> {
+export async function importBrands(db: Tx, csvPath: string): Promise<number> {
   const file = createReadStream(csvPath);
   const rows = parse({ columns: true, bom: true });
   file.on("error", (error) => rows.destroy(error));
@@ -77,7 +77,7 @@ async function main(csvPath: string | undefined) {
   }
   const pool = new Pool({ connectionString: process.env.OWNER_DATABASE_URL });
   try {
-    console.log(await importBrands(pool as Db, csvPath));
+    console.log(await importBrands(pool as Tx, csvPath));
   } finally {
     await pool.end();
   }

@@ -1,0 +1,192 @@
+"use client";
+
+import { useState } from "react";
+import { expiryState, listedFor, sharedSalts, type BoxEntry } from "@/lib/box";
+import { messageOf, request, Shown } from "@/lib/request";
+import { NOT_CLEAR } from "@/lib/messages";
+import { shrink, TINY } from "@/lib/shrink";
+import { useAccount } from "./Account";
+import { ConfirmButton } from "./ConfirmButton";
+import { Dialog } from "./Dialog";
+import { StripPhoto } from "./StripPhoto";
+
+const names = new Intl.ListFormat("en-GB", { type: "conjunction" });
+const monthYear = (expiry: string) => expiry.split("-").reverse().join("/");
+
+function When({ expiry }: { expiry: string | null }) {
+  const state = expiryState(expiry);
+  if (!expiry) return <p>No expiry date saved. Check the strip</p>;
+  if (state === "expired") {
+    return (
+      <p>
+        <strong className="expired">Expired</strong> {monthYear(expiry)}
+      </p>
+    );
+  }
+  return (
+    <p>
+      {state === "soon" && <strong className="soon">Expires soon</strong>} Expires {monthYear(expiry)}
+    </p>
+  );
+}
+
+type ItemProps = { item: BoxEntry; version: number; onPhoto: (photo: File) => void; onRemove: () => void };
+
+function Item({ item, version, onPhoto, onRemove }: ItemProps) {
+  const [open, setOpen] = useState(false);
+  const { brand, salts } = item.medicine;
+  const src = item.hasPhoto ? `/api/box/${item.id}/photo?v=${version}` : null;
+  const change = `${src ? "Change the" : "Add a"} photo`;
+  return (
+    <li>
+      {src ? (
+        <button className="look" type="button" aria-label={`Enlarge your photo of ${brand}`} onClick={() => setOpen(true)}>
+          <StripPhoto src={src} brand={brand} />
+        </button>
+      ) : (
+        <StripPhoto src={null} brand={brand} />
+      )}
+      <div>
+        <h3>{brand}</h3>
+        <p className="small">
+          {salts.map(({ name, strength }) => [name, strength].filter(Boolean).join(" ")).join(" + ")}
+        </p>
+        <p>{item.uses[0] ?? "Ask your pharmacist what this is for"}</p>
+        <When expiry={item.expiry} />
+        <div className="do">
+          <label className="change">
+            <input
+              className="sr"
+              type="file"
+              accept="image/*"
+              aria-label={`${change} of ${brand}`}
+              onChange={(event) => {
+                const photo = event.target.files?.[0];
+                event.target.value = "";
+                if (photo) onPhoto(photo);
+              }}
+            />
+            {change}
+          </label>
+          <ConfirmButton label="Remove" name={`Remove ${brand}`} sure="Remove it? Press again" onConfirm={onRemove} />
+        </div>
+      </div>
+      {open && (
+        <Dialog title={brand} onClose={() => setOpen(false)}>
+          <StripPhoto src={src} brand={brand} />
+        </Dialog>
+      )}
+    </li>
+  );
+}
+
+export function Box() {
+  const { signIn, ready, user, box, change, openPanel } = useAccount();
+  const [text, setText] = useState("");
+  const [version, setVersion] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  if (!signIn) return null;
+
+  const wanted = text.trim();
+  const found = box.filter((item) => listedFor(item, text));
+  const isExpired = (item: BoxEntry) => expiryState(item.expiry) === "expired";
+  const usable = found.filter((item) => !isExpired(item));
+  const expired = found.filter(isExpired);
+
+  const count = !box.length
+    ? "Your box is empty. Scan a strip and save it here."
+    : !wanted
+      ? `${box.length} in your box`
+      : usable.length
+        ? `${usable.length} in your box listed for "${wanted}"`
+        : `Nothing usable in your box is listed for "${wanted}"`;
+
+  const row = (item: BoxEntry) => (
+    <Item
+      key={item.id}
+      item={item}
+      version={version}
+      onRemove={async () =>
+        setError(await change(() => request(`/api/box/${item.id}`, { method: "DELETE" })))
+      }
+      onPhoto={async (photo) => {
+        try {
+          const small = await shrink(photo, TINY).catch(() => {
+            throw new Shown(NOT_CLEAR);
+          });
+          const form = new FormData();
+          form.set("photo", small, "strip.jpg");
+          setError(await change(() => request(`/api/box/${item.id}/photo`, { method: "PUT", body: form })));
+          setVersion((now) => now + 1); // the address is the same, so ask for the new picture
+        } catch (problem) {
+          setError(messageOf(problem));
+        }
+      }}
+    />
+  );
+
+  return (
+    <section className="box" id="box">
+      <div className="wrap">
+        <h2>What do I already have for a fever?</h2>
+        {!user ? (
+          <div className="find">
+            <p>Sign in to keep a list of the medicines at home, with a photo to help you find each strip.</p>
+            <button className="btn" type="button" disabled={!ready} onClick={openPanel}>
+              Sign in to start your box
+            </button>
+          </div>
+        ) : (
+          <>
+            {box.length > 0 && (
+              <form className="find" role="search" aria-label="Your box" onSubmit={(event) => event.preventDefault()}>
+                <input
+                  type="search"
+                  aria-label="Search your box"
+                  placeholder="Search fever, acidity, allergy"
+                  autoComplete="off"
+                  value={text}
+                  onChange={(event) => setText(event.target.value)}
+                />
+                {["Fever", "Allergy"].map((word) => (
+                  <button className="chip" type="button" key={word} onClick={() => setText(word.toLowerCase())}>
+                    {word}
+                  </button>
+                ))}
+                <button className="chip" type="button" onClick={() => setText("")}>
+                  Show all
+                </button>
+              </form>
+            )}
+            {error && (
+              <p className="note alert" role="alert">
+                {error}
+              </p>
+            )}
+            <p aria-live="polite">{count}</p>
+            {sharedSalts(box).map(({ salt, brands }) => (
+              <p className="note alert" key={salt}>
+                {names.format(brands)} contain {salt}. Taking them together could be too much. Ask a
+                pharmacist first.
+              </p>
+            ))}
+            {usable.length > 0 && <ul className="shelf">{usable.map(row)}</ul>}
+            {expired.length > 0 && (
+              <section className="dead" aria-label="Expired. Do not use">
+                <h3>Expired. Do not use</h3>
+                <ul className="shelf">{expired.map(row)}</ul>
+              </section>
+            )}
+            {box.length > 0 && (
+              <p className="small">
+                The box shows what each medicine is listed for. It does not choose one for you, and no
+                pharmacist has checked it. Ask a doctor or pharmacist first for a child, in pregnancy, or
+                if you take other medicines.
+              </p>
+            )}
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

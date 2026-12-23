@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { AccountButton, AccountProvider } from "@/components/Account";
+import { Box } from "@/components/Box";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Lens } from "@/components/Lens";
 import { Pill } from "@/components/Pill";
@@ -10,7 +13,7 @@ const halves = (left: string, right: string) =>
 
 export default function Home() {
   return (
-    <>
+    <AccountProvider>
       <a className="skip" href="#try">
         Skip to the scanner
       </a>
@@ -18,6 +21,7 @@ export default function Home() {
         <b>{BRAND}</b>
         <a href="#how">How it works</a>
         <a href="#safe">Safety</a>
+        <AccountButton />
         <a className="btn" href="#try">
           Try a scan
         </a>
@@ -56,6 +60,8 @@ export default function Home() {
           </div>
         </section>
 
+        <Box />
+
         <section className="safe" id="safe">
           <div className="wrap">
             <h2>It knows when to stop</h2>
@@ -76,10 +82,18 @@ export default function Home() {
                 </dd>
               </div>
               <div>
-                <dt>We do not keep your photo</dt>
+                <dt>We do not keep your full photo</dt>
                 <dd>
                   Google&apos;s Gemini reads it and may use it to improve Google&apos;s products, so
-                  photograph only the strip.
+                  photograph only the strip. If you sign in, we keep a tiny copy to help you find the
+                  strip again, and you can delete it.
+                </dd>
+              </div>
+              <div>
+                <dt>Your box is yours alone</dt>
+                <dd>
+                  Only your account can open it, and one button deletes everything.{" "}
+                  <Link href="/privacy">Read what we keep</Link>
                 </dd>
               </div>
             </dl>
@@ -98,6 +112,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-    </>
+    </AccountProvider>
   );
 }

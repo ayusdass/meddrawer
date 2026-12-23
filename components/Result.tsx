@@ -3,6 +3,7 @@ import type { Form } from "@/lib/form";
 import type { Match } from "@/lib/match";
 import { DOCTOR_FIRST, MAYBE_INCOMPLETE, NOT_REVIEWED } from "@/lib/messages";
 import { sameSalt } from "@/lib/salt";
+import { SaveToBox } from "./SaveToBox";
 
 export type Details = ReturnType<typeof factsFor> & { form: Form };
 
@@ -52,9 +53,9 @@ function List({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-type Props = { match: Match; expiry: string | null; details: Details };
+type Props = { match: Match; expiry: string | null; photo: Blob | null; details: Details };
 
-export function Result({ match, expiry, details }: Props) {
+export function Result({ match, expiry, photo, details }: Props) {
   const title = (name: string) => {
     const strength = match.salts.find((salt) => sameSalt(salt.name, name))?.strength;
     return strength ? `${name} ${strength}` : name;
@@ -93,6 +94,7 @@ export function Result({ match, expiry, details }: Props) {
         )}
         <p>{DOCTOR_FIRST}</p>
       </div>
+      <SaveToBox key={match.id} match={match} expiry={expiry} photo={photo} />
     </div>
   );
 }

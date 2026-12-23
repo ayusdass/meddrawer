@@ -32,7 +32,7 @@ export function HowItWorks() {
           <ol className="steps" ref={stepsRef}>
             <li>
               <h3>Photograph the strip</h3>
-              <p>Shiny, bent or half used is fine. The photo is read once, and we do not keep it.</p>
+              <p>Shiny, bent or half used is fine. The full photo is read once and not kept.</p>
             </li>
             <li>
               <h3>Confirm the name</h3>

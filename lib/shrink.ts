@@ -1,10 +1,12 @@
 const MAX_SIDE = 1600;
+/** Enough to recognise a strip by its shape and colour. */
+export const TINY = 400;
 const MAX_BYTES = 2 * 1024 * 1024;
 
 /** Makes a JPEG small enough to upload. Redrawing it also drops hidden data such as location. */
-export async function shrink(file: File): Promise<Blob> {
+export async function shrink(file: File, maxSide = MAX_SIDE): Promise<Blob> {
   const photo = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(photo.width, photo.height));
+  const scale = Math.min(1, maxSide / Math.max(photo.width, photo.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(photo.width * scale);
   canvas.height = Math.round(photo.height * scale);

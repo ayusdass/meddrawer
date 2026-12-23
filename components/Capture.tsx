@@ -31,6 +31,7 @@ export function Capture({ busy, nameRef, onPhoto, onName }: Props) {
       <form
         className="find"
         role="search"
+        aria-label="All medicines"
         onSubmit={(event) => {
           event.preventDefault();
           const name = nameRef.current!.value.trim();
