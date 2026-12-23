@@ -69,7 +69,7 @@ const box = (page: Page) => page.locator("#box");
 const result = (page: Page) => page.getByRole("region", { name: "Result" });
 const scanDolo = async (page: Page, buffer: Buffer) => {
   await openScan(page);
-  await page.getByLabel("Photograph your medicine").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
+  await page.getByLabel("Choose a photo").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
   await page.getByRole("button", { name: /Dolo 650/ }).click();
 };
 

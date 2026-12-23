@@ -48,7 +48,7 @@ test("works under its own rules, and shows a hostile brand as text", async ({ pa
 
   // The camera is turned off for scripts. Choosing a photo must still work.
   const chooser = page.waitForEvent("filechooser");
-  await page.getByText("Photograph your medicine", { exact: true }).last().click();
+  await page.getByText("Choose a photo", { exact: true }).last().click();
   await (await chooser).setFiles({ name: "strip.png", mimeType: "image/png", buffer });
 
   await page.getByRole("button", { name: brand }).click();

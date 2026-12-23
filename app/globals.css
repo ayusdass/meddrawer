@@ -67,6 +67,8 @@ a{color:inherit}.wrap{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
 .take .btn:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .take .btn:has(input:disabled),.btn:disabled{opacity:.6;cursor:default}
 .take .shoot{min-height:64px;font-size:20px;position:relative}
+/* Only phones and tablets open a camera from here. A laptop would show the same file window twice. */
+.picks{display:grid;gap:10px}.snap{display:none}@media(pointer:coarse){.snap{display:inline-flex}.pick{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}}
 .find{display:flex;flex-wrap:wrap;gap:10px}.find label{flex:1 0 100%;font-weight:600}
 .find input{flex:1 1 200px;min-height:58px;border:2px solid var(--ink);border-radius:99px;background:#fff;padding:4px 24px 0;font:500 18px var(--anek),sans-serif;color:var(--ink)}
 .find .btn{min-height:58px}

@@ -53,7 +53,7 @@ function noisePng(width: number, height: number): Buffer {
 }
 
 const small = { name: "strip.png", mimeType: "image/png", buffer: noisePng(40, 30) };
-const photo = (page: Page) => page.getByLabel("Photograph your medicine");
+const photo = (page: Page) => page.getByLabel("Choose a photo");
 const result = (page: Page) => page.getByRole("region", { name: "Result" });
 const nameBox = (page: Page) => page.getByLabel("Medicine name");
 
@@ -97,6 +97,24 @@ test("says where the photo goes before the first scan", async ({ page }) => {
   await expect(notice).toContainText("only the medicine");
   await expect(notice).toContainText("prescription");
   await expect(notice).toContainText("name on it");
+});
+
+test("offers the camera and the gallery on a phone, and one button on a laptop", async ({ page, browser }) => {
+  await mockScan(page, [dolo]);
+  await openScan(page);
+  const camera = page.getByLabel("Take a photo");
+  await expect(page.getByText("Take a photo")).toBeVisible();
+  await expect(page.getByText("Choose a photo")).toBeVisible();
+  await expect(camera).toHaveAttribute("capture", "environment");
+  await expect(photo(page)).not.toHaveAttribute("capture");
+  await camera.setInputFiles(small);
+  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
+
+  const laptop = await browser.newPage({ isMobile: false, hasTouch: false, viewport: { width: 1280, height: 800 } });
+  await openScan(laptop);
+  await expect(laptop.getByText("Choose a photo")).toBeVisible();
+  await expect(laptop.getByText("Take a photo")).toBeHidden();
+  await laptop.close();
 });
 
 test("explains nothing until a match is chosen, then shows the full result", async ({ page }) => {

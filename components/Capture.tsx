@@ -9,23 +9,36 @@ type Props = {
   onName: (name: string) => void;
 };
 
+type PickProps = { className: string; label: string; camera?: boolean; busy: boolean; onPhoto: (photo: File) => void };
+
+function Pick({ className, label, camera, busy, onPhoto }: PickProps) {
+  return (
+    <label className={`btn shoot ${className}`}>
+      <input
+        className="sr"
+        type="file"
+        accept="image/*"
+        capture={camera ? "environment" : undefined} // the back camera
+        disabled={busy}
+        onChange={(event) => {
+          const photo = event.target.files?.[0];
+          event.target.value = ""; // so the same photo can be chosen again
+          if (photo) onPhoto(photo);
+        }}
+      />
+      {label}
+    </label>
+  );
+}
+
 export function Capture({ hidden, busy, nameRef, onPhoto, onName }: Props) {
   return (
     <div className="take" hidden={hidden}>
-      <label className="btn shoot">
-        <input
-          className="sr"
-          type="file"
-          accept="image/*"
-          disabled={busy}
-          onChange={(event) => {
-            const photo = event.target.files?.[0];
-            event.target.value = ""; // so the same photo can be chosen again
-            if (photo) onPhoto(photo);
-          }}
-        />
-        Photograph your medicine
-      </label>
+      <div className="picks">
+        {/* Some phones offer only the gallery unless asked for the camera. */}
+        <Pick className="snap" label="Take a photo" camera busy={busy} onPhoto={onPhoto} />
+        <Pick className="pick" label="Choose a photo" busy={busy} onPhoto={onPhoto} />
+      </div>
       <p data-testid="photo-notice">
         Google&apos;s Gemini reads the photo, and Google may use it to improve its products.
         Photograph only the medicine, not a prescription or a label with a name on it.
