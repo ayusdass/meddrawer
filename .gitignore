@@ -43,3 +43,7 @@ next-env.d.ts
 
 # brand dataset, downloaded for the import
 *indian_medicine_data.csv
+
+# Playwright
+/test-results/
+/playwright-report/

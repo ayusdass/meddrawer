@@ -1,0 +1,94 @@
+import type { SaltFacts, factsFor } from "@/lib/facts";
+import type { Match } from "@/lib/match";
+import { DOCTOR_FIRST, MAYBE_INCOMPLETE } from "@/lib/messages";
+import { sameSalt } from "@/lib/salt";
+
+export type Details = ReturnType<typeof factsFor>;
+
+const FOOD: Record<SaltFacts["foodTiming"], string> = {
+  before: "Usually taken before food",
+  after: "Usually taken after food",
+  either: "Usually taken before or after food",
+  ask: "Ask your pharmacist whether to take it before or after food",
+};
+
+function Expiry({ expiry }: { expiry: string }) {
+  const [year, month] = expiry.split("-");
+  const now = new Date();
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  return expiry < thisMonth ? (
+    <p className="note">
+      <strong className="expired">
+        Expired {month}/{year}. Do not use
+      </strong>
+    </p>
+  ) : (
+    <p className="note">
+      Expires {month}/{year}
+    </p>
+  );
+}
+
+function List({ title, items }: { title: string; items: string[] }) {
+  if (!items.length) return null;
+  return (
+    <div>
+      <dt>{title}</dt>
+      <dd>
+        <ul>
+          {items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  );
+}
+
+type Props = { match: Match; expiry: string | null; details: Details };
+
+export function Result({ match, expiry, details }: Props) {
+  const title = (name: string) => {
+    const strength = match.salts.find((salt) => sameSalt(salt.name, name))?.strength;
+    return strength ? `${name} ${strength}` : name;
+  };
+  return (
+    <div className="in-up">
+      <h3>{match.brand}</h3>
+      <p className="food">{FOOD[details.foodTiming]}</p>
+      {expiry && <Expiry expiry={expiry} />}
+      {match.maybeIncomplete && <p className="note alert">{MAYBE_INCOMPLETE}</p>}
+      {details.facts.some((salt) => !salt.reviewed) && (
+        <p className="note alert">
+          The details here still need a pharmacist&apos;s check, so don&apos;t use them for a real
+          decision.
+        </p>
+      )}
+      {details.facts.map((salt) => (
+        <div className="salt" key={salt.name}>
+          <h4>{title(salt.name)}</h4>
+          <dl>
+            <List title="What it is for" items={salt.uses} />
+            <List title="Common side effects" items={salt.sideEffects} />
+            <List title="Warnings" items={salt.warnings} />
+          </dl>
+          <a href={salt.sourceUrl} target="_blank" rel="noreferrer">
+            Read the official US label for {salt.name}
+          </a>
+        </div>
+      ))}
+      {details.unknown.map((name) => (
+        <div className="salt" key={name}>
+          <h4>{title(name)}</h4>
+          <p>Ask your pharmacist about this ingredient.</p>
+        </div>
+      ))}
+      <div className="salt">
+        {details.facts.some((salt) => salt.prescriptionOnly) && (
+          <p>Do not reuse leftovers without asking a doctor.</p>
+        )}
+        <p>{DOCTOR_FIRST}</p>
+      </div>
+    </div>
+  );
+}

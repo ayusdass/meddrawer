@@ -1,0 +1,278 @@
+import { randomFillSync } from "node:crypto";
+import { crc32, deflateSync } from "node:zlib";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const match = (id: number, brand: string, salts: object[], maybeIncomplete = false) => ({
+  id,
+  brand,
+  manufacturer: "Test Ltd",
+  salts,
+  maybeIncomplete,
+});
+const paracetamol = { name: "paracetamol", strength: "325mg" };
+const aceclofenac = { name: "aceclofenac", strength: "100mg" };
+const zerodol = match(1, "Zerodol-SP Tablet", [aceclofenac, paracetamol], true);
+const dolo = match(2, "Dolo 650 Tablet", [{ name: "paracetamol", strength: "650mg" }]);
+
+const facts = (changes: object = {}) => ({
+  name: "paracetamol",
+  uses: ["Fever and pain"],
+  sideEffects: ["A skin rash, rarely"],
+  warnings: ["Too much can harm the liver."],
+  foodTiming: "either",
+  prescriptionOnly: false,
+  sourceUrl: "https://dailymed.nlm.nih.gov/x",
+  reviewed: true,
+  ...changes,
+});
+
+/** A PNG of random grey dots, which is as hard to compress as a photo gets. */
+function noisePng(width: number, height: number): Buffer {
+  const chunk = (type: string, data: Buffer) => {
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const length = Buffer.alloc(4);
+    length.writeUInt32BE(data.length);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(body));
+    return Buffer.concat([length, body, crc]);
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8; // bits per dot; the zeros after it mean greyscale
+  const pixels = randomFillSync(Buffer.alloc((width + 1) * height));
+  for (let y = 0; y < height; y++) pixels[y * (width + 1)] = 0;
+  return Buffer.concat([
+    Buffer.from("\x89PNG\r\n\x1a\n", "latin1"),
+    chunk("IHDR", header),
+    chunk("IDAT", deflateSync(pixels, { level: 1 })),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
+const small = { name: "strip.png", mimeType: "image/png", buffer: noisePng(40, 30) };
+const photo = (page: Page) => page.getByLabel("Photograph the strip");
+const result = (page: Page) => page.getByRole("region", { name: "Result" });
+const nameBox = (page: Page) => page.getByLabel("Medicine name");
+
+async function mockScan(page: Page, matches: object[], status = 200, error?: string) {
+  await page.route("**/api/scan", (route) =>
+    route.fulfill({ status, json: error ? { error } : { matches, expiry: "2099-08" } }),
+  );
+}
+async function mockMedicine(page: Page, result: object) {
+  await page.route("**/api/medicine/**", (route) => route.fulfill({ json: result }));
+}
+
+test("shrinks a 12 MP photo to under 2 MB", async ({ page }) => {
+  await mockScan(page, [dolo]);
+  // Playwright cannot see files inside a form, so note them as the page sends them.
+  await page.addInitScript(() => {
+    const send = window.fetch;
+    window.fetch = async (input, init) => {
+      if (init?.body instanceof FormData) {
+        const file = init.body.get("photo") as File;
+        const { width, height } = await createImageBitmap(file);
+        Object.assign(window, { sent: { size: file.size, type: file.type, width, height } });
+      }
+      return send(input, init);
+    };
+  });
+  await page.goto("/");
+  await photo(page).setInputFiles({ ...small, buffer: noisePng(4000, 3000) });
+  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
+  const sent = await page.evaluate(() => (window as unknown as { sent: File & DOMRect }).sent);
+  expect(sent).toMatchObject({ type: "image/jpeg", width: 1600, height: 1200 });
+  expect(sent.size).toBeLessThan(2 * 1024 * 1024);
+});
+
+test("says where the photo goes before the first scan", async ({ page }) => {
+  await page.goto("/");
+  const notice = page.getByTestId("photo-notice");
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText("Google");
+  await expect(notice).toContainText("only the strip");
+  await expect(notice).toContainText("prescription");
+  await expect(notice).toContainText("name on it");
+});
+
+test("explains nothing until a match is chosen, then shows the full result", async ({ page }) => {
+  await mockScan(page, [zerodol, dolo]);
+  await mockMedicine(page, {
+    medicine: zerodol,
+    facts: [facts({ prescriptionOnly: true })],
+    unknown: ["aceclofenac"],
+    foodTiming: "ask",
+  });
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+
+  const choice = page.getByRole("button", { name: /Zerodol-SP/ });
+  await expect(choice).toContainText("aceclofenac 100mg");
+  await expect(result(page).getByText("Fever and pain")).toHaveCount(0);
+
+  await choice.click();
+  await expect(page.getByRole("heading", { name: "Zerodol-SP Tablet" })).toBeVisible();
+  for (const text of [
+    "Fever and pain",
+    "A skin rash, rarely",
+    "Too much can harm the liver.",
+    "Ask your pharmacist whether to take it before or after food",
+    "Your doctor's advice comes first.",
+    "This medicine may contain more ingredients than shown. Check the strip.",
+    "Do not reuse leftovers without asking a doctor.",
+    "Ask your pharmacist about this ingredient.",
+    "Expires 08/2099",
+  ]) {
+    await expect(result(page).getByText(text)).toBeVisible();
+  }
+  await expect(page.getByRole("heading", { name: "aceclofenac" })).toBeVisible();
+});
+
+test("shows no needless warnings for a simple, checked medicine", async ({ page }) => {
+  await mockScan(page, [dolo]);
+  await mockMedicine(page, { medicine: dolo, facts: [facts()], unknown: [], foodTiming: "either" });
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  await page.getByRole("button", { name: /Dolo 650/ }).click();
+  await expect(result(page).getByText("Usually taken before or after food")).toBeVisible();
+  await expect(page.getByText("may contain more ingredients")).toHaveCount(0);
+  await expect(page.getByText("Do not reuse leftovers")).toHaveCount(0);
+  await expect(page.getByText("still need a pharmacist's check")).toHaveCount(0);
+});
+
+test("says so when a pharmacist has not checked the details", async ({ page }) => {
+  await mockScan(page, [dolo]);
+  await mockMedicine(page, {
+    medicine: dolo,
+    facts: [facts({ reviewed: false })],
+    unknown: [],
+    foodTiming: "ask",
+  });
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  await page.getByRole("button", { name: /Dolo 650/ }).click();
+  await expect(page.getByText("still need a pharmacist's check")).toBeVisible();
+});
+
+test("passes on every salt read from the strip", async ({ page }) => {
+  await mockScan(page, [{ ...zerodol, salts: [...zerodol.salts, { name: "serratiopeptidase", strength: "15mg" }] }]);
+  await mockMedicine(page, { medicine: zerodol, facts: [], unknown: [], foodTiming: "ask" });
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  const request = page.waitForRequest("**/api/medicine/**");
+  await page.getByRole("button", { name: /Zerodol-SP/ }).click();
+  expect(new URL((await request).url()).searchParams.getAll("salt")).toEqual([
+    "aceclofenac",
+    "paracetamol",
+    "serratiopeptidase",
+  ]);
+});
+
+test("stops at None of these, with a way back", async ({ page }) => {
+  await mockScan(page, [zerodol]);
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  await page.getByRole("button", { name: "None of these" }).click();
+  await expect(result(page).getByText("Not sure. Please ask a pharmacist.")).toBeVisible();
+  await page.getByRole("button", { name: "Go back to the matches" }).click();
+  await expect(page.getByRole("button", { name: /Zerodol-SP/ })).toBeVisible();
+});
+
+test("offers typing when photo reading is full", async ({ page }) => {
+  await mockScan(page, [], 429, "Photo reading is full for today. Type the name instead.");
+  await page.route("**/api/search?q=dolo", (route) => route.fulfill({ json: { matches: [dolo] } }));
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  await expect(page.getByText("Photo reading is full for today. Type the name instead.")).toBeVisible();
+  await expect(nameBox(page)).toBeInViewport();
+  await nameBox(page).fill("dolo");
+  await nameBox(page).press("Enter");
+  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
+});
+
+test("handles no match, an unreadable file and a lost connection", async ({ page }) => {
+  await mockScan(page, []);
+  await page.goto("/");
+  await photo(page).setInputFiles(small);
+  await expect(page.getByText("Not found. Please ask a pharmacist.")).toBeVisible();
+
+  await photo(page).setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer: Buffer.from("no") });
+  await expect(page.getByText("Not clear. Try again in better light.")).toBeVisible();
+
+  await page.route("**/api/scan", (route) => route.abort());
+  await photo(page).setInputFiles(small);
+  await expect(page.getByText("Something went wrong. Try again.")).toBeVisible();
+});
+
+test("is accessible, with big enough text and buttons", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await mockScan(page, [zerodol]);
+  await mockMedicine(page, {
+    medicine: zerodol,
+    facts: [facts({ reviewed: false, prescriptionOnly: true })],
+    unknown: ["aceclofenac"],
+    foodTiming: "ask",
+  });
+  await page.goto("/");
+  const check = async () => {
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    const tooSmall = await page.evaluate(() => {
+      const shown = [...document.querySelectorAll<HTMLElement>("main *, nav *")].filter(
+        (el) => el.offsetParent && !el.closest("[aria-hidden]"),
+      );
+      const text = shown.filter(
+        (el) =>
+          [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) &&
+          parseFloat(getComputedStyle(el).fontSize) < 16,
+      );
+      const buttons = shown.filter((el) => el.matches("button, .btn, input[type=search]") && el.offsetHeight < 44);
+      return [...text, ...buttons].map((el) => el.outerHTML.slice(0, 120));
+    });
+    expect(tooSmall).toEqual([]);
+  };
+  await check();
+  await photo(page).setInputFiles(small);
+  await expect(page.getByRole("button", { name: "None of these" })).toBeVisible();
+  await check();
+  await page.getByRole("button", { name: /Zerodol-SP/ }).click();
+  await expect(result(page).getByText("Your doctor's advice comes first.")).toBeVisible();
+  await check();
+});
+
+test("stops all motion when the visitor asks for less", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const moving = () =>
+    page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".pill, .lens")].map((el) => el.style.transform));
+  const before = await moving();
+  expect(before.length).toBeGreaterThan(1);
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.waitForTimeout(400);
+  expect(await moving()).toEqual(before);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test("keeps the top bar and closing headline readable", async ({ page }) => {
+  await page.goto("/");
+  const bar = page.getByRole("navigation", { name: "Main" });
+  // The build once dropped this rule, and page text showed through the bar.
+  expect.soft(await bar.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur");
+
+  const heading = page.getByRole("heading", { name: "Open the drawer and find out" });
+  await heading.scrollIntoViewIfNeeded();
+  const covered = await heading.evaluate((el) => {
+    // Pills ignore the pointer, so let them be found while looking for what is on top.
+    const pills = [...document.querySelectorAll<HTMLElement>(".end .pill")];
+    pills.forEach((pill) => (pill.style.pointerEvents = "auto"));
+    const box = el.getBoundingClientRect();
+    return pills.some((pill) => {
+      const p = pill.getBoundingClientRect();
+      const x = (Math.max(p.left, box.left) + Math.min(p.right, box.right)) / 2;
+      const y = (Math.max(p.top, box.top) + Math.min(p.bottom, box.bottom)) / 2;
+      return pill.contains(document.elementFromPoint(x, y));
+    });
+  });
+  expect(covered).toBe(false);
+});

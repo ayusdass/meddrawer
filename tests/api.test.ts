@@ -136,9 +136,9 @@ describe("GET /api/search", () => {
 });
 
 describe("GET /api/medicine/[id]", () => {
-  const get = (id: string) =>
-    getMedicine(new NextRequest(`https://meddrawer.test/api/medicine/${id}`), {
-      params: Promise.resolve({ id }),
+  const get = (path: string) =>
+    getMedicine(new NextRequest(`https://meddrawer.test/api/medicine/${path}`), {
+      params: Promise.resolve({ id: path.split("?")[0] }),
     });
 
   it("returns the medicine, its facts and the salts we know nothing about", async () => {
@@ -147,6 +147,17 @@ describe("GET /api/medicine/[id]", () => {
     expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["paracetamol"]);
     expect(body.unknown).toEqual(["aceclofenac"]);
     expect(body.foodTiming).toBe("ask");
+  });
+
+  it("adds salts that were only on the strip", async () => {
+    const body = await (await get("246379?salt=paracetamol&salt=serratiopeptidase")).json();
+    expect(body.facts.map((f: { name: string }) => f.name)).toEqual(["paracetamol"]);
+    expect(body.unknown).toEqual(["aceclofenac", "serratiopeptidase"]);
+  });
+
+  it("refuses oversized salt lists instead of dropping some", async () => {
+    expect((await get(`246379?salt=${"x".repeat(81)}`)).status).toBe(400);
+    expect((await get(`246379?${"salt=x&".repeat(51)}`)).status).toBe(400);
   });
 
   it.each(["999", "abc", "1.5", "99999999999999"])("returns 404 for %s", async (id) => {
