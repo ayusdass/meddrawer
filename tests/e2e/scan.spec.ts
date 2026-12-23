@@ -351,3 +351,19 @@ test("keeps the top bar readable", async ({ page }) => {
   expect.soft(await bar.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur");
   await expect(page.getByText("No pharmacist has checked it")).toBeVisible();
 });
+
+test("shows the logo, and links to its maker at the bottom", async ({ page }) => {
+  for (const path of ["/", "/box"]) {
+    await page.goto(path);
+    const logo = page.getByRole("link", { name: "MedDrawer" }).first().locator("img");
+    expect(await logo.evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(0);
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByText("This is not medical advice.")).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Ayus's GitHub profile" })).toHaveAttribute("href", "https://github.com/ayusdass");
+    await expect(footer.getByRole("link", { name: "Ayus's Instagram profile" })).toHaveAttribute("href", "https://www.instagram.com/ayusdass");
+    await expect(footer.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+    expect(await footer.getByRole("link").evaluateAll((links) => links.filter((el) => el.getBoundingClientRect().height < 44).length)).toBe(0);
+  }
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+});

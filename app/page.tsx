@@ -60,7 +60,6 @@ export default function Home() {
               </dd>
             </div>
           </dl>
-          <footer>This is not medical advice.</footer>
         </div>
       </section>
     </Shell>
