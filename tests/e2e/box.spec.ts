@@ -69,7 +69,7 @@ const box = (page: Page) => page.locator("#box");
 const result = (page: Page) => page.getByRole("region", { name: "Result" });
 const scanDolo = async (page: Page, buffer: Buffer) => {
   await openScan(page);
-  await page.getByLabel("Photograph the strip").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
+  await page.getByLabel("Photograph your medicine").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
   await page.getByRole("button", { name: /Dolo 650/ }).click();
 };
 
@@ -86,6 +86,7 @@ test("hides sign-in and the box when sign-in is not set up", async ({ page }) =>
 test("scans, saves to the box with the photo, and keeps the past scan", async ({ page }) => {
   const { calls, jpeg } = await server(page);
   await scanDolo(page, jpeg);
+  await expect(result(page).getByRole("button", { name: "Save to my box" })).toBeInViewport({ ratio: 1 }); // without scrolling
   await result(page).getByRole("button", { name: "Save to my box" }).click();
   await expect(result(page).getByRole("button", { name: "Saved in your box" })).toBeDisabled();
   await result(page).getByRole("link", { name: "Open my box" }).click();
@@ -108,7 +109,11 @@ test("asks for the expiry month when the strip did not show it", async ({ page }
   await page.getByLabel("Medicine name").fill("dolo");
   await page.keyboard.press("Enter");
   await page.getByRole("button", { name: /Dolo 650/ }).click();
+  await result(page).getByRole("button", { name: "Save to my box" }).click();
+  await expect(result(page).getByRole("button", { name: "Save without a date" })).toBeEnabled();
+  expect(calls).toEqual([]); // it asks first
   await result(page).getByLabel("Expiry month").selectOption("08");
+  await expect(result(page).getByRole("button", { name: "Save to my box" })).toBeDisabled();
   await result(page).getByLabel("Expiry year").selectOption("2028");
   await result(page).getByRole("button", { name: "Save to my box" }).click();
   await expect(result(page).getByRole("button", { name: "Saved in your box" })).toBeVisible();
@@ -155,7 +160,7 @@ test("shows an open drawer in every state, with a way to fill it", async ({ page
   await page.reload();
   await expect(box(page).getByText("Your drawer is empty")).toBeVisible();
   await box(page).getByRole("button", { name: "Add a medicine" }).click();
-  await expect(page.getByRole("dialog", { name: "Scan your strip" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Scan your medicine" })).toBeVisible();
 
   state.box = full;
   await page.reload();
@@ -180,7 +185,7 @@ test("keeps expired medicine apart, warns, and searches without advising", async
   const expired = box(page).getByRole("region", { name: "Expired. Do not use" });
   await expect(expired.getByRole("heading", { name: "Calpol 500 Tablet" })).toBeVisible();
   await expect(box(page).getByText("Expires soon")).toHaveCount(1);
-  await expect(box(page).getByText("No expiry date saved. Check the strip")).toHaveCount(1);
+  await expect(box(page).getByText("No expiry date saved. Check the pack")).toHaveCount(1);
   await expect(box(page).getByText(/contain paracetamol/)).toContainText("Dolo 650 Tablet, Calpol 500 Tablet and Zerodol-P Tablet");
 
   await box(page).getByLabel("Search your box").fill("fever");
@@ -191,7 +196,7 @@ test("keeps expired medicine apart, warns, and searches without advising", async
 
   await box(page).getByRole("button", { name: "Show all" }).click();
   await expect(box(page).getByRole("heading", { name: "Pan 40 Tablet" })).toBeVisible();
-  await expect(box(page).locator("svg")).toHaveCount(0); // never a drawing in place of the real thing
+  await expect(box(page).locator(".nophoto svg, .look svg")).toHaveCount(0); // never a drawing in place of the real thing
 });
 
 test("enlarges a photo, adds one, and removes an item only after a second press", async ({ page }) => {
@@ -263,6 +268,7 @@ test("is accessible and fits the phone", async ({ page }) => {
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "Your account" }).click();
   expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   const small = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("#box button, #box .change, dialog button, dialog a")]
       .filter((el) => el.offsetParent && el.offsetHeight < 44).map((el) => el.outerHTML.slice(0, 100)));

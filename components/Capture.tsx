@@ -1,15 +1,17 @@
 import type { RefObject } from "react";
 
 type Props = {
+  /** Hidden rather than removed, so that a typed name is still there on the way back. */
+  hidden: boolean;
   busy: boolean;
   nameRef: RefObject<HTMLInputElement | null>;
   onPhoto: (photo: File) => void;
   onName: (name: string) => void;
 };
 
-export function Capture({ busy, nameRef, onPhoto, onName }: Props) {
+export function Capture({ hidden, busy, nameRef, onPhoto, onName }: Props) {
   return (
-    <div className="take">
+    <div className="take" hidden={hidden}>
       <label className="btn shoot">
         <input
           className="sr"
@@ -22,11 +24,11 @@ export function Capture({ busy, nameRef, onPhoto, onName }: Props) {
             if (photo) onPhoto(photo);
           }}
         />
-        Photograph the strip
+        Photograph your medicine
       </label>
       <p data-testid="photo-notice">
         Google&apos;s Gemini reads the photo, and Google may use it to improve its products.
-        Photograph only the strip, not a prescription or a label with a name on it.
+        Photograph only the medicine, not a prescription or a label with a name on it.
       </p>
       <form
         className="find"

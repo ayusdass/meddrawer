@@ -29,13 +29,16 @@ const MAX_CANDIDATES = 5000;
 const WHOLE_NAME = `(lower(brand) % lower($1) and similarity(lower(brand), lower($1)) >= ${MIN_SIMILARITY}::real)`;
 const NAME_INSIDE = `lower($1) <% lower(brand)`;
 
+// "dolo" most likely means "Dolo 650 Tablet", not "Dolo Drops" or "Dolo-T Tablet".
+const LIKELY = `starts_with(lower(brand), lower($1) || ' ') desc, brand ~* '\\y(tablet|capsule)' desc,`;
+
 const COLUMNS = `id, brand, manufacturer, salts, maybe_incomplete as "maybeIncomplete"`;
 
-async function rankBrands(db: Tx, text: string, where: string, limit: number): Promise<Match[]> {
+async function rankBrands(db: Tx, text: string, where: string, limit: number, first = ""): Promise<Match[]> {
   const { rows } = await db.query<Match>(
     `select ${COLUMNS}
      from (select * from medicines where ${where} limit ${MAX_CANDIDATES}) candidates
-     order by word_similarity(lower($1), lower(brand)) desc, similarity(lower(brand), lower($1)) desc, id
+     order by word_similarity(lower($1), lower(brand)) desc, ${first} similarity(lower(brand), lower($1)) desc, id
      limit $2`,
     [text, limit],
   );
@@ -76,7 +79,7 @@ export async function findMatches(db: Tx, read: StripRead): Promise<Match[]> {
 
 /** For a typed name, which is often only the start of the brand ("dolo"). */
 export function searchByName(db: Tx, text: string): Promise<Match[]> {
-  return rankBrands(db, text, NAME_INSIDE, MAX_MATCHES);
+  return rankBrands(db, text, NAME_INSIDE, MAX_MATCHES, LIKELY);
 }
 
 export async function medicineById(db: Tx, id: number): Promise<Match | null> {

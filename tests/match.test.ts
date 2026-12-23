@@ -29,6 +29,9 @@ beforeAll(async () => {
   await add(1000003, "Crocin Advance 500mg Tablet", [salt("paracetamol", "500mg")]);
   await add(1000004, "Supirocin Cream", [salt("mupirocin", "2%w/w")]);
   await add(1000005, "Metolar XR 50 Capsule", [salt("metoprolol succinate", "50mg")]);
+  await add(1000006, "Fevkin Drops", [salt("paracetamol", "100mg/ml")]);
+  await add(1000007, "Fevkin-T Tablet", [salt("paracetamol", "325mg")]);
+  await add(1000008, "Fevkin 650 Tablet", [salt("paracetamol", "650mg")]);
   for (let i = 0; i < 5; i++) await add(1000010 + i, `Calpol ${i} Tablet`, [salt("paracetamol", "500mg")]);
 });
 
@@ -138,6 +141,12 @@ describe("findMatches", () => {
 describe("searchByName", () => {
   it("finds a brand from a short typed name", async () => {
     expect((await searchByName(db, "dolo"))[0].brand).toBe("Dolo 650 Tablet");
+  });
+
+  it("puts a tablet of exactly that name above its drops and its cousins", async () => {
+    const brands = (await searchByName(db, "fevkin")).map((match) => match.brand);
+    expect(brands).toEqual(["Fevkin 650 Tablet", "Fevkin Drops", "Fevkin-T Tablet"]);
+    expect((await searchByName(db, "fevkin drops"))[0].brand).toBe("Fevkin Drops");
   });
 
   it("keeps the ingredient warning", async () => {

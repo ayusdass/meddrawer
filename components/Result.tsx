@@ -4,6 +4,7 @@ import type { Match } from "@/lib/match";
 import { DOCTOR_FIRST, MAYBE_INCOMPLETE, NOT_REVIEWED } from "@/lib/messages";
 import { sameSalt } from "@/lib/salt";
 import { sourceName } from "@/lib/source";
+import { KindIcon } from "./KindIcon";
 import { SaveToBox } from "./SaveToBox";
 
 export type Details = ReturnType<typeof explain>;
@@ -71,32 +72,48 @@ export function Result({ match, expiry, details, save }: Props) {
     const strength = match.salts.find((salt) => sameSalt(salt.name, name))?.strength;
     return strength ? `${name} ${strength}` : name;
   };
+  const several = details.facts.length + details.unknown.length > 1;
   return (
-    <div className="in-up">
-      <h3>{match.brand}</h3>
+    <div className="result">
+      <h3>
+        <KindIcon brand={match.brand} />
+        {match.brand}
+      </h3>
+      {expiry && <Expiry expiry={expiry} />}
+      <section className="answer">
+        <h4>What it is for</h4>
+        {details.facts.map((salt) => (
+          <div key={salt.name}>
+            {several && <h5>{salt.name}</h5>}
+            <ul>
+              {salt.uses.map((use) => (
+                <li key={use}>{use}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        {details.unknown.map((name) => (
+          <div key={name}>
+            <h5>{title(name)}</h5>
+            <p>Ask your pharmacist about this ingredient.</p>
+          </div>
+        ))}
+      </section>
       <p className="food">
         {details.form === "mouth" ? FOOD[details.foodTiming] : NOT_BY_MOUTH[details.form]}
       </p>
-      {expiry && <Expiry expiry={expiry} />}
       {match.maybeIncomplete && <p className="note alert">{MAYBE_INCOMPLETE}</p>}
-      {details.facts.some((salt) => !salt.reviewed) && <p className="note alert">{NOT_REVIEWED}</p>}
+      {details.facts.some((salt) => !salt.reviewed) && <p className="note fine">{NOT_REVIEWED}</p>}
       {details.facts.map((salt) => (
         <div className="salt" key={salt.name}>
           <h4>{title(salt.name)}</h4>
           <dl>
-            <List title="What it is for" items={salt.uses} />
             <List title="Common side effects" items={salt.sideEffects} />
             <List title="Warnings" items={salt.warnings} />
           </dl>
           <a href={salt.sourceUrl} target="_blank" rel="noreferrer">
             Read the official {sourceName(salt.sourceUrl)} for {salt.name}
           </a>
-        </div>
-      ))}
-      {details.unknown.map((name) => (
-        <div className="salt" key={name}>
-          <h4>{title(name)}</h4>
-          <p>Ask your pharmacist about this ingredient.</p>
         </div>
       ))}
       <div className="salt">

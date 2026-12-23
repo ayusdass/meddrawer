@@ -14,7 +14,7 @@ export function ScanPopup({ children }: { children: ReactNode }) {
     <Context value={setOpen}>
       {children}
       {open && (
-        <Dialog title="Scan your strip" className="sheet" keep onClose={() => setOpen(false)}>
+        <Dialog title="Scan your medicine" className="sheet" keep onClose={() => setOpen(false)}>
           <Scanner />
         </Dialog>
       )}

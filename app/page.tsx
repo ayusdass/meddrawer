@@ -1,14 +1,26 @@
 import Link from "next/link";
 import { BoxLink } from "@/components/BoxLinks";
+import { Example } from "@/components/Example";
 import { Lens } from "@/components/Lens";
 import { Pill } from "@/components/Pill";
 import { ScanButton } from "@/components/ScanPopup";
 import { Shell } from "@/components/Shell";
 import { Story } from "@/components/Story";
+import { explain } from "@/lib/facts";
+import type { Match } from "@/lib/match";
 import { DOCTOR_FIRST, NOT_SURE } from "@/lib/messages";
 
 const halves = (left: string, right: string) =>
   `linear-gradient(90deg,${left} 50%,${right} 50%)`;
+
+/** The medicine drawn on this page. It is not a real product. */
+const SAMPLE: Match = {
+  id: 0,
+  brand: "Paracetamol 650 mg Tablet",
+  manufacturer: "",
+  salts: [{ name: "paracetamol", strength: "650mg" }],
+  maybeIncomplete: false,
+};
 
 export default function Home() {
   return (
@@ -20,11 +32,14 @@ export default function Home() {
         <div className="wrap">
           <div>
             <h1>What is this medicine for?</h1>
-            <p>Photograph the strip. Read what it treats in plain words.</p>
+            <p>Photograph a strip, tube or bottle. Read what it treats in plain words.</p>
             <div className="acts">
               <ScanButton />
-              <a className="btn line" href="#how">See how it works</a>
-              <BoxLink className="btn line">Open my box</BoxLink>
+              <Example match={SAMPLE} details={explain(SAMPLE)} />
+            </div>
+            <div className="more">
+              <a href="#how">See how it works</a>
+              <BoxLink>Open my box</BoxLink>
             </div>
           </div>
           <Lens />
@@ -55,7 +70,7 @@ export default function Home() {
             <div>
               <dt>We do not keep your full photo</dt>
               <dd>
-                Google&apos;s Gemini reads it, so photograph only the strip.{" "}
+                Google&apos;s Gemini reads it, so photograph only the medicine.{" "}
                 <Link href="/privacy">Read what we keep</Link>
               </dd>
             </div>
