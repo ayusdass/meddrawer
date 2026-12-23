@@ -328,6 +328,8 @@ test("stops all motion when the visitor asks for less", async ({ page }) => {
   await page.goto("/");
   const moving = () =>
     page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".pill, .lens")].map((el) => el.style.transform));
+  // The page puts the lens in its place once, as it starts. That is not motion.
+  await expect(page.locator(".lens")).toHaveAttribute("style", /translate/);
   const before = await moving();
   expect(before.length).toBeGreaterThan(1);
   await page.evaluate(() => window.scrollTo(0, 500));
