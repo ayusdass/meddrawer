@@ -8,6 +8,7 @@ import { shrink, TINY } from "@/lib/shrink";
 import { useAccount } from "./Account";
 import { ConfirmButton } from "./ConfirmButton";
 import { Dialog } from "./Dialog";
+import { KindIcon } from "./KindIcon";
 import { Result, type Details } from "./Result";
 import { ScanButton } from "./ScanPopup";
 import { StripPhoto } from "./StripPhoto";
@@ -17,7 +18,7 @@ const monthYear = (expiry: string) => expiry.split("-").reverse().join("/");
 
 function When({ expiry }: { expiry: string | null }) {
   const state = expiryState(expiry);
-  if (!expiry) return <p className="when-ex">No expiry date saved. Check the strip</p>;
+  if (!expiry) return <p className="when-ex">No expiry date saved. Check the pack</p>;
   if (state === "expired") {
     return (
       <p className="when-ex">
@@ -45,7 +46,7 @@ function Item({ item, version, onError, onPhoto, onRemove }: ItemProps) {
   const [details, setDetails] = useState<Details | "loading" | null>(null);
   const { brand, salts } = item.medicine;
   const src = item.hasPhoto ? `/api/box/${item.id}/photo?v=${version}` : null;
-  const change = `${src ? "Change the" : "Add a"} photo`;
+  const change = src ? "Change photo" : "Add a photo";
   async function read() {
     setDetails("loading");
     try {
@@ -66,7 +67,10 @@ function Item({ item, version, onError, onPhoto, onRemove }: ItemProps) {
         <StripPhoto src={null} brand={brand} />
       )}
       <div>
-        <h3>{brand}</h3>
+        <h3>
+          <KindIcon brand={brand} />
+          {brand}
+        </h3>
         <p className="small">
           {salts.map(({ name, strength }) => [name, strength].filter(Boolean).join(" ")).join(" + ")}
         </p>
@@ -111,10 +115,14 @@ function Item({ item, version, onError, onPhoto, onRemove }: ItemProps) {
   );
 }
 
+type DrawerProps = { className?: string; opens?: boolean; children: ReactNode };
+
 /** The drawer from the logo, pulled open. Capsules peek out from behind it. */
-function Drawer({ className = "", children }: { className?: string; children: ReactNode }) {
+function Drawer({ className = "", opens = false, children }: DrawerProps) {
+  // Only as it first appears. It must not open again while someone types a search.
+  const [slides] = useState(opens);
   return (
-    <div className={`cabinet ${className}`}>
+    <div className={`cabinet ${className} ${slides ? "slides" : ""}`}>
       <div className="peek" aria-hidden="true">
         <i />
         <i />
@@ -157,7 +165,7 @@ export function Box() {
       <section className="box" id="box">
         <div className="wrap">
           <h1>My medicine box</h1>
-          <Drawer>
+          <Drawer key={String(ready)} opens={ready}>
             <div className="empty">
               {signIn ? (
                 <>
@@ -257,7 +265,7 @@ export function Box() {
         ))}
 
         {!box.length ? (
-          <Drawer>
+          <Drawer opens>
             <div className="empty">
               <h2>Your drawer is empty</h2>
               <p>Scan a strip, tube or bottle, then save it here.</p>
@@ -266,7 +274,7 @@ export function Box() {
           </Drawer>
         ) : (
           (usable.length > 0 || !wanted) && (
-            <Drawer>
+            <Drawer opens={!wanted}>
               <h2 className="sr">Medicines</h2>
               <ul className="shelf">
                 {usable.map(row)}

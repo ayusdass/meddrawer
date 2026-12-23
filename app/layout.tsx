@@ -8,7 +8,7 @@ const anek = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], variable: "--anek"
 
 export const metadata: Metadata = {
   title: `${BRAND}: what is this medicine for?`,
-  description: "Photograph a medicine strip and read what it is for in plain words.",
+  description: "Photograph a medicine and read what it is for in plain words.",
   // Open to anyone with the link, but not promoted: no pharmacist has checked the facts.
   robots: { index: false, follow: false },
 };

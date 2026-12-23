@@ -38,7 +38,7 @@ export function AccountPanel({ problem, onClose }: { problem: string | null; onC
         </a>
         <p className="small">
           Google handles the sign-in, and we never see your password. We keep your email address,
-          your box, your past scans and a tiny photo of each strip. You can delete it all at any
+          your box, your past scans and a tiny photo of each medicine. You can delete it all at any
           time. <a href="/privacy">Read what we keep</a>
         </p>
       </Dialog>
@@ -81,7 +81,7 @@ export function AccountPanel({ problem, onClose }: { problem: string | null; onC
         Sign out
       </button>
       <ConfirmButton
-        className="btn red"
+        className="wipe"
         label="Delete all my data"
         sure="Delete everything? Press again"
         onConfirm={() => run("/api/account", "DELETE", true)}

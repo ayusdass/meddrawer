@@ -9,4 +9,4 @@ export const DOCTOR_FIRST = "Your doctor's advice comes first.";
 export const NOT_REVIEWED =
   "No pharmacist has checked these details. They come from official medicine labels and leaflets, and are not medical advice. Ask a doctor or pharmacist before you take it.";
 export const MAYBE_INCOMPLETE =
-  "This medicine may contain more ingredients than shown. Check the strip.";
+  "This medicine may contain more ingredients than shown. Check the pack.";

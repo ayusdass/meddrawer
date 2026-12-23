@@ -6,8 +6,8 @@ import { Strip } from "./Strip";
 
 const STEPS = [
   {
-    title: "Photograph the strip",
-    text: "Shiny, bent or half used is fine. The full photo is read once and not kept.",
+    title: "Photograph the medicine",
+    text: "A strip, tube or bottle. Shiny, bent or half used is fine. The full photo is read once and not kept.",
   },
   {
     title: "Confirm the name",
@@ -29,7 +29,7 @@ export function Story() {
     const camera = cameraRef.current!;
     const still = prefersStill();
     return onScrollFrame(() => {
-      const line = innerHeight * (innerWidth < 761 ? 0.78 : 0.55);
+      const line = innerHeight * (innerWidth < 761 ? 0.72 : 0.55);
       const current = steps.findLastIndex(
         (step, i) => step.getBoundingClientRect().top < line - (i ? 40 : 0),
       );
@@ -58,7 +58,7 @@ export function Story() {
               <Strip />
               <div className="beam" />
               <div className="tag t1 glass">
-                <b>Paracetamol 650 mg</b>Is this the name on your strip?
+                <b>Paracetamol 650 mg</b>Is this the name on yours?
               </div>
               <div className="tag t2 glass">
                 <b>For fever and pain</b>Usually taken before or after food

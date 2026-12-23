@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: BRAND,
     short_name: BRAND,
-    description: "Photograph a medicine strip and read what it is for in plain words.",
+    description: "Photograph a medicine and read what it is for in plain words.",
     start_url: "/",
     display: "standalone",
     background_color: "#f9a9ba",

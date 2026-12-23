@@ -53,7 +53,7 @@ function noisePng(width: number, height: number): Buffer {
 }
 
 const small = { name: "strip.png", mimeType: "image/png", buffer: noisePng(40, 30) };
-const photo = (page: Page) => page.getByLabel("Photograph the strip");
+const photo = (page: Page) => page.getByLabel("Photograph your medicine");
 const result = (page: Page) => page.getByRole("region", { name: "Result" });
 const nameBox = (page: Page) => page.getByLabel("Medicine name");
 
@@ -94,7 +94,7 @@ test("says where the photo goes before the first scan", async ({ page }) => {
   const notice = page.getByTestId("photo-notice");
   await expect(notice).toBeVisible();
   await expect(notice).toContainText("Google");
-  await expect(notice).toContainText("only the strip");
+  await expect(notice).toContainText("only the medicine");
   await expect(notice).toContainText("prescription");
   await expect(notice).toContainText("name on it");
 });
@@ -122,7 +122,7 @@ test("explains nothing until a match is chosen, then shows the full result", asy
     "Too much can harm the liver.",
     "Ask your pharmacist whether to take it before or after food",
     "Your doctor's advice comes first.",
-    "This medicine may contain more ingredients than shown. Check the strip.",
+    "This medicine may contain more ingredients than shown. Check the pack.",
     "Do not reuse leftovers without asking a doctor.",
     "Ask your pharmacist about this ingredient.",
     "Expires 08/2099",
@@ -130,6 +130,56 @@ test("explains nothing until a match is chosen, then shows the full result", asy
     await expect(result(page).getByText(text)).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "aceclofenac" })).toBeVisible();
+});
+
+test("shows one step at a time, with a way back that keeps the typed name", async ({ page }) => {
+  await page.route("**/api/search**", (route) => route.fulfill({ json: { matches: [dolo] } }));
+  await mockMedicine(page, { medicine: dolo, facts: [facts()], unknown: [], foodTiming: "either" });
+  await openScan(page);
+  await expect(page.getByRole("button", { name: "Back" })).toHaveCount(0);
+  await nameBox(page).fill("dolo");
+  await nameBox(page).press("Enter");
+  await expect(page.getByText("type more of the name")).toBeVisible();
+  await expect(nameBox(page)).toBeHidden();
+  await page.getByRole("button", { name: /Dolo 650/ }).click();
+  await expect(result(page).getByText("Fever and pain")).toBeInViewport();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(nameBox(page)).toHaveValue("dolo");
+});
+
+test("answers what it is for before anything else, except that it has expired", async ({ page }) => {
+  await page.route("**/api/scan", (route) => route.fulfill({ json: { name: "X", matches: [zerodol], expiry: "2020-01" } }));
+  await mockMedicine(page, { medicine: zerodol, facts: [facts({ reviewed: false })], unknown: ["aceclofenac"], foodTiming: "ask" });
+  await openScan(page);
+  await photo(page).setInputFiles(small);
+  await page.getByRole("button", { name: /Zerodol-SP/ }).click();
+  await expect(result(page).getByText("Fever and pain")).toBeVisible();
+  const words = await result(page).innerText();
+  const order = ["Expired 01/2020", "What it is for", "Fever and pain", "Ask your pharmacist about this ingredient", "No pharmacist has checked", "Common side effects"];
+  const places = order.map((text) => words.indexOf(text));
+  expect(places).not.toContain(-1);
+  expect(places).toEqual([...places].sort((a, b) => a - b));
+});
+
+test("shows an example without a scan, then offers a real one", async ({ page }) => {
+  const calls: string[] = [];
+  page.on("request", (request) => /api\/(scan|search|medicine)/.test(request.url()) && calls.push(request.url()));
+  await page.goto("/");
+  const example = page.getByRole("dialog", { name: "Paracetamol 650 mg Tablet" });
+  await expect(async () => {
+    if (!(await example.isVisible())) await page.getByRole("button", { name: "See an example" }).click({ timeout: 2000 });
+    await expect(example).toBeVisible({ timeout: 2000 });
+  }).toPass();
+  await expect(example.getByText("An example of what you see after a scan.")).toBeVisible();
+  await expect(example.getByText("Fever", { exact: true })).toBeVisible();
+  await expect(example.getByText("No pharmacist has checked these details")).toBeVisible();
+  await expect(example.getByRole("button", { name: "Save to my box" })).toHaveCount(0);
+  expect(calls).toEqual([]);
+  await example.getByRole("button", { name: "Try it with your medicine" }).click();
+  await expect(page.getByRole("dialog", { name: "Scan your medicine" })).toBeVisible();
+  await expect(example).toHaveCount(0);
 });
 
 test("shows no needless warnings for a simple, checked medicine", async ({ page }) => {
@@ -201,13 +251,14 @@ test("shows the name read from the strip, so a lookalike stands out", async ({ p
   await page.route("**/api/search?q=dolo", (route) => route.fulfill({ json: { matches: [dolo] } }));
   await openScan(page);
   await photo(page).setInputFiles(small);
-  await expect(result(page).getByText("Your strip says: ZERODOL-SP")).toBeVisible();
+  await expect(result(page).getByText("Your medicine says: ZERODOL-SP")).toBeVisible();
 
   // A typed name was not read from a strip.
+  await page.getByRole("button", { name: "Back" }).click();
   await nameBox(page).fill("dolo");
   await nameBox(page).press("Enter");
   await expect(page.getByRole("button", { name: /Dolo 650/ })).toBeVisible();
-  await expect(page.getByText("Your strip says")).toHaveCount(0);
+  await expect(page.getByText("Your medicine says")).toHaveCount(0);
 });
 
 test("stops at None of these, with a way back", async ({ page }) => {
@@ -216,8 +267,11 @@ test("stops at None of these, with a way back", async ({ page }) => {
   await photo(page).setInputFiles(small);
   await page.getByRole("button", { name: "None of these" }).click();
   await expect(result(page).getByText("Not sure. Please ask a pharmacist.")).toBeVisible();
-  await page.getByRole("button", { name: "Go back to the matches" }).click();
+  await page.getByRole("button", { name: "Back" }).click();
   await expect(page.getByRole("button", { name: /Zerodol-SP/ })).toBeVisible();
+  await page.getByRole("button", { name: "None of these" }).click();
+  await page.getByRole("button", { name: "Try another name or photo" }).click();
+  await expect(nameBox(page)).toBeVisible();
 });
 
 test("offers typing when photo reading is full", async ({ page }) => {
@@ -301,7 +355,7 @@ test("plays the three steps as the page scrolls", async ({ page }) => {
   await page.goto("/");
   const story = page.locator("#how");
   const camera = story.locator(".cam");
-  for (const [step, title] of ["Photograph the strip", "Confirm the name", "Read what it is for"].entries()) {
+  for (const [step, title] of ["Photograph the medicine", "Confirm the name", "Read what it is for"].entries()) {
     await story.getByRole("heading", { name: title }).evaluate((el) => {
       scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * 0.45, behavior: "instant" });
     });
@@ -371,4 +425,6 @@ test("can be installed on a phone, and says which cookies it uses", async ({ pag
   for (const { src } of manifest.icons) expect((await request.get(src)).headers()["content-type"]).toBe("image/png");
   await page.goto("/privacy");
   await expect(page.getByRole("heading", { name: "Cookies" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "MedDrawer" })).toBeVisible();
+  await expect(page.getByRole("main")).toHaveCount(1);
 });
