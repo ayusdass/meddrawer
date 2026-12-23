@@ -194,7 +194,7 @@
     "prescriptionOnly": true,
     "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
     "reviewed": false,
-    "injection": true
+    "form": "injection"
   },
   {
     "name": "cefpodoxime proxetil",
@@ -2183,6 +2183,746 @@
     "foodTiming": "either",
     "prescriptionOnly": true,
     "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0391f182-1958-9fef-a944-53b229ce99e7",
+    "reviewed": false
+  },
+  {
+    "name": "clobetasol",
+    "form": "skin",
+    "uses": [
+      "Itchy, red, swollen skin, such as eczema. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Skin irritation",
+      "Thin skin"
+    ],
+    "warnings": [
+      "It is a very strong steroid. The label says not to use it for more than 2 weeks in a row.",
+      "Long use can thin the skin and leave stretch marks.",
+      "Do not use it on the face, groin or armpits unless a doctor says so.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Children take in more of it through the skin. Ask a doctor before using it on a child.",
+      "Tell a doctor if the skin looks infected. It then needs a different medicine too."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=98b23b99-fab4-49fb-b070-758fb030e9bb",
+    "reviewed": false
+  },
+  {
+    "name": "halobetasol",
+    "form": "skin",
+    "uses": [
+      "Psoriasis, a disease with thick, scaly skin. It is a strong steroid"
+    ],
+    "sideEffects": [
+      "Skin rash"
+    ],
+    "warnings": [
+      "It is a strong steroid. Use it for a short time, only as your doctor says.",
+      "Long use can thin the skin and leave stretch marks.",
+      "Do not use it on the face, groin or armpits unless a doctor says so.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Children take in more of it through the skin. Ask a doctor before using it on a child."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4bbb66a-3f9d-4091-b1b0-1cbc908432d3",
+    "reviewed": false
+  },
+  {
+    "name": "betamethasone",
+    "form": "skin",
+    "uses": [
+      "Itchy, red, swollen skin, such as eczema. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Dry or peeling skin",
+      "Acne-like spots"
+    ],
+    "warnings": [
+      "Long use can thin the skin and leave stretch marks.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Children take in more of it through the skin. Ask a doctor before using it on a child.",
+      "Tell a doctor if the skin looks infected. It then needs a different medicine too."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62badac0-440b-3781-e063-6394a90a0d75",
+    "reviewed": false
+  },
+  {
+    "name": "mometasone",
+    "form": "skin",
+    "uses": [
+      "Itchy, red, swollen skin, such as eczema. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Thin skin",
+      "Tingling"
+    ],
+    "warnings": [
+      "Long use can thin the skin and leave stretch marks.",
+      "Do not use it on the face, groin or armpits unless a doctor says so.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Children take in more of it through the skin. Ask a doctor before using it on a child.",
+      "Tell a doctor if the skin looks infected. It then needs a different medicine too."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dae3eaea-fc17-48a2-ae30-2a68f7811bce",
+    "reviewed": false
+  },
+  {
+    "name": "fluticasone propionate",
+    "form": "skin",
+    "uses": [
+      "Itchy, red, swollen skin, such as eczema. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Itching",
+      "Dry or peeling skin",
+      "Burning or stinging"
+    ],
+    "warnings": [
+      "Long use can thin the skin and leave stretch marks.",
+      "Do not use it on the face, groin or armpits unless a doctor says so.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Children take in more of it through the skin. Ask a doctor before using it on a child."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cd0b88c-1ab3-4699-8eda-554054b8d33c",
+    "reviewed": false
+  },
+  {
+    "name": "fluocinolone acetonide",
+    "form": "skin",
+    "uses": [
+      "Itchy, red, swollen skin, such as eczema. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Skin irritation",
+      "Acne-like spots"
+    ],
+    "warnings": [
+      "Long use can thin the skin and leave stretch marks.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Children take in more of it through the skin. Ask a doctor before using it on a child.",
+      "Tell a doctor if the skin looks infected. It then needs a different medicine too."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=622c9804-0be0-4dec-a6ba-5cf4b5578a84",
+    "reviewed": false
+  },
+  {
+    "name": "hydrocortisone",
+    "form": "skin",
+    "uses": [
+      "Itchy, red, swollen skin, such as eczema. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Skin irritation",
+      "Dry or peeling skin"
+    ],
+    "warnings": [
+      "Long use can thin the skin and leave stretch marks.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Children take in more of it through the skin. Ask a doctor before using it on a child.",
+      "Tell a doctor if the skin looks infected. It then needs a different medicine too."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20508a94-01bc-4f1d-a42b-122a31402aaf",
+    "reviewed": false
+  },
+  {
+    "name": "desonide",
+    "form": "skin",
+    "uses": [
+      "Itchy, red, swollen skin, such as eczema. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Skin irritation",
+      "Dry or peeling skin"
+    ],
+    "warnings": [
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Children take in more of it through the skin. Ask a doctor before using it on a child.",
+      "Tell a doctor if the skin looks infected. It then needs a different medicine too."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af607c32-3da9-4fbe-99e7-4934a5c8d8f0",
+    "reviewed": false
+  },
+  {
+    "name": "gentamicin",
+    "form": "skin",
+    "uses": [
+      "Bacterial skin infections, such as impetigo and infected eczema"
+    ],
+    "sideEffects": [
+      "Redness",
+      "Itching"
+    ],
+    "warnings": [
+      "It is an antibiotic. It does not work on fungal infections such as ringworm.",
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=478c9433-c54c-483a-b3be-dff27e3b33d0",
+    "reviewed": false
+  },
+  {
+    "name": "mupirocin",
+    "form": "skin",
+    "uses": [
+      "Impetigo, a bacterial skin infection with crusty sores"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Pain where it is applied"
+    ],
+    "warnings": [
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered.",
+      "Ask a doctor first if you have kidney disease and need it on a large area.",
+      "See a doctor if it is not better in 3 to 5 days."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bca2f7-a1d1-da22-e063-6394a90a6af9",
+    "reviewed": false
+  },
+  {
+    "name": "neomycin",
+    "form": "skin",
+    "uses": [
+      "Preventing infection in small cuts, scrapes and burns"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not use it over large areas of the body, or for longer than a week, unless a doctor says so.",
+      "See a doctor for deep wounds, animal bites or serious burns.",
+      "Stop and ask a doctor if you get a rash."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1903b9f-390a-4756-800c-fd93be4182e3",
+    "reviewed": false
+  },
+  {
+    "name": "clindamycin",
+    "form": "skin",
+    "uses": [
+      "Acne"
+    ],
+    "sideEffects": [
+      "Itching",
+      "Dry or peeling skin"
+    ],
+    "warnings": [
+      "Stop and get medical help for bad or bloody diarrhoea.",
+      "Do not use it if you are allergic to clindamycin or lincomycin."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fde07866-b012-47ad-932e-b76f141f86ee",
+    "reviewed": false
+  },
+  {
+    "name": "silver sulfadiazine",
+    "form": "skin",
+    "uses": [
+      "Preventing and treating infection in serious burns"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Do not use it late in pregnancy, on a premature baby or on a baby under 2 months.",
+      "Tell your doctor if you are allergic to sulfa medicines.",
+      "A serious burn needs a doctor. Do not treat it at home with this alone.",
+      "Tell your doctor if you have kidney or liver disease."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bbf8d9-bcdc-3e73-e063-6394a90aa0ae",
+    "reviewed": false
+  },
+  {
+    "name": "chlorhexidine gluconate",
+    "form": "skin",
+    "uses": [
+      "Cleaning the skin and wounds to lower germs"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Get medical help at once for trouble breathing, swelling of the face or hives. It can cause a serious allergy.",
+      "Keep it out of eyes and ears. It can cause lasting harm there.",
+      "Do not use it on the genitals or on deep wounds."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d53a01eb-7213-4f19-b74f-acbf0fd54418",
+    "reviewed": false
+  },
+  {
+    "name": "povidone iodine",
+    "form": "skin",
+    "uses": [
+      "Preventing infection in small cuts, scrapes and burns"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not use it over large areas of the body, or for longer than a week, unless a doctor says so.",
+      "See a doctor for deep wounds, animal bites or serious burns."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2f07152-d7fb-4b1f-be77-c94618d5abd6",
+    "reviewed": false
+  },
+  {
+    "name": "clotrimazole",
+    "form": "skin",
+    "uses": [
+      "Fungal infections such as ringworm, jock itch and athlete's foot",
+      "Yeast infections of the skin"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Redness",
+      "Itching",
+      "Dry or peeling skin"
+    ],
+    "warnings": [
+      "Use it for as long as you were told, even if the skin looks better sooner.",
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered.",
+      "Do not cover it with a tight bandage unless a doctor says so."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53cafc9f-7761-83a9-e063-6294a90a3437",
+    "reviewed": false
+  },
+  {
+    "name": "miconazole",
+    "form": "skin",
+    "uses": [
+      "Fungal infections such as ringworm, jock itch and athlete's foot"
+    ],
+    "sideEffects": [
+      "Skin irritation"
+    ],
+    "warnings": [
+      "Ask a doctor before using it on a child under 2.",
+      "See a doctor if it is not better in 4 weeks, or in 2 weeks for jock itch."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62b6cbb9-ffc4-632f-e063-6294a90a8e23",
+    "reviewed": false
+  },
+  {
+    "name": "ketoconazole",
+    "form": "skin",
+    "uses": [
+      "Fungal infections such as ringworm, jock itch and athlete's foot",
+      "Yeast infections of the skin, and dandruff-like scaly skin"
+    ],
+    "sideEffects": [
+      "Skin irritation",
+      "Itching",
+      "Burning or stinging"
+    ],
+    "warnings": [
+      "Use it for as long as you were told, even if the skin looks better sooner.",
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered.",
+      "Tell your doctor if you have asthma or a sulfite allergy."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ea56cddf-94c9-46b6-8791-995b741cfbd7",
+    "reviewed": false
+  },
+  {
+    "name": "luliconazole",
+    "form": "skin",
+    "uses": [
+      "Fungal infections such as ringworm, jock itch and athlete's foot"
+    ],
+    "sideEffects": [
+      "Skin irritation"
+    ],
+    "warnings": [
+      "Use it for as long as you were told, even if the skin looks better sooner.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ccda3ba-9c98-468d-83c6-7f0cc7c88c33",
+    "reviewed": false
+  },
+  {
+    "name": "terbinafine",
+    "form": "skin",
+    "uses": [
+      "Fungal infections such as ringworm, jock itch and athlete's foot"
+    ],
+    "sideEffects": [
+      "Skin irritation"
+    ],
+    "warnings": [
+      "Do not use it on nails, on the scalp or for vaginal infections.",
+      "Use it for as long as you were told, even if the skin looks better sooner.",
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2665bd2-358d-41a0-81b9-18f40a9fe198",
+    "reviewed": false
+  },
+  {
+    "name": "sertaconazole",
+    "form": "skin",
+    "uses": [
+      "Athlete's foot, a fungal infection between the toes"
+    ],
+    "sideEffects": [
+      "Skin rash",
+      "Dry or peeling skin",
+      "Burning or stinging"
+    ],
+    "warnings": [
+      "Use it for as long as you were told, even if the skin looks better sooner.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6fa8dc4-2620-474e-a9b4-6657d9cbfa96",
+    "reviewed": false
+  },
+  {
+    "name": "ciclopirox",
+    "form": "skin",
+    "uses": [
+      "Fungal infections. The US label checked covers the nails"
+    ],
+    "sideEffects": [
+      "Redness",
+      "Skin rash"
+    ],
+    "warnings": [
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered.",
+      "Keep it away from flames. Some kinds can catch fire."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aaa27021-68a6-486c-9095-56de1140ca2d",
+    "reviewed": false
+  },
+  {
+    "name": "permethrin",
+    "form": "skin",
+    "uses": [
+      "Scabies, tiny mites that cause bad itching"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Redness",
+      "Tingling"
+    ],
+    "warnings": [
+      "Itching can last for weeks after the mites are gone. Do not keep using more without asking a doctor.",
+      "Ask a doctor before using it on a baby under 2 months.",
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0d6b1ac-2f3a-433b-ba2b-832be3e0f93f",
+    "reviewed": false
+  },
+  {
+    "name": "acyclovir",
+    "form": "skin",
+    "uses": [
+      "Herpes sores, mainly the first attack of genital herpes"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Pain where it is applied"
+    ],
+    "warnings": [
+      "It does not stop you passing herpes to others.",
+      "Use a glove or finger cover so it does not spread."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a76b92b-f93f-4965-b2b2-4db8f9183306",
+    "reviewed": false
+  },
+  {
+    "name": "adapalene",
+    "form": "skin",
+    "uses": [
+      "Acne"
+    ],
+    "sideEffects": [
+      "Redness",
+      "Dry or peeling skin",
+      "Burning or stinging"
+    ],
+    "warnings": [
+      "It can make your skin burn easily. Stay out of strong sun and use sunscreen.",
+      "Do not use it on cuts, sunburn or broken skin.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ca37576a-09aa-4ee8-9dc4-8ad76b999fcf",
+    "reviewed": false
+  },
+  {
+    "name": "tretinoin",
+    "form": "skin",
+    "uses": [
+      "Acne"
+    ],
+    "sideEffects": [
+      "Redness",
+      "Dry or peeling skin",
+      "Skin irritation"
+    ],
+    "warnings": [
+      "It can make your skin burn easily. Stay out of strong sun and use sunscreen.",
+      "Skin may look worse in the first weeks. Tell your doctor if it gets very red or blistered.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06ebaf8e-3648-493e-9b6a-9adef67bc65f",
+    "reviewed": false
+  },
+  {
+    "name": "benzoyl peroxide",
+    "form": "skin",
+    "uses": [
+      "Acne"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not use it on cuts, sunburn or broken skin.",
+      "It is not for children under 12.",
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6294e816-311c-8eee-e063-6294a90ae286",
+    "reviewed": false
+  },
+  {
+    "name": "azelaic acid",
+    "form": "skin",
+    "uses": [
+      "Rosacea, red skin with bumps on the face"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching",
+      "Dry or peeling skin",
+      "Redness"
+    ],
+    "warnings": [
+      "Tell your doctor if your skin gets lighter where you use it.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Tell your doctor if you have asthma and it gets worse."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b5ab22e-c78a-4429-9a76-a4ba2d11fcde",
+    "reviewed": false
+  },
+  {
+    "name": "metronidazole",
+    "form": "skin",
+    "uses": [
+      "Rosacea, red skin with bumps on the face"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Redness",
+      "Skin irritation",
+      "Itching"
+    ],
+    "warnings": [
+      "Stop and ask a doctor if the skin gets very red, swollen or blistered.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b6f6fbd-0292-4c48-a4ae-c24b5f0c8f74",
+    "reviewed": false
+  },
+  {
+    "name": "hydroquinone",
+    "form": "skin",
+    "uses": [
+      "Dark patches on the skin, such as melasma"
+    ],
+    "sideEffects": [
+      "Dry or peeling skin",
+      "Redness",
+      "Burning or stinging"
+    ],
+    "warnings": [
+      "Stop and see a doctor if the skin turns blue-black.",
+      "Use sunscreen. Even a little sun brings the dark patches back.",
+      "Tell your doctor if you have asthma or a sulfite allergy.",
+      "Tell your doctor if you are or may be pregnant."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be22c3e0-8760-1568-e053-2995a90a112a",
+    "reviewed": false
+  },
+  {
+    "name": "salicylic acid",
+    "form": "skin",
+    "uses": [
+      "Scaly, flaky skin, such as psoriasis. It softens the scales"
+    ],
+    "sideEffects": [
+      "Skin irritation"
+    ],
+    "warnings": [
+      "Ask a doctor before using it on a large part of the body.",
+      "Stop and ask a doctor if it gets worse."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3f8bc77e-a5cf-469c-9733-22d3de33ef5a",
+    "reviewed": false
+  },
+  {
+    "name": "calcipotriol",
+    "form": "skin",
+    "uses": [
+      "Psoriasis, a disease with thick, scaly skin"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Skin rash",
+      "Skin irritation"
+    ],
+    "warnings": [
+      "Do not put it on the face.",
+      "Too much of it can raise calcium in the blood. Use only what your doctor told you.",
+      "It can make your skin burn easily. Stay out of strong sun and use sunscreen."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f8a3f8c-6646-4ffe-af10-d7c253087c59",
+    "reviewed": false
+  },
+  {
+    "name": "tacrolimus",
+    "form": "skin",
+    "uses": [
+      "Eczema, when other creams have not worked"
+    ],
+    "sideEffects": [
+      "Burning or stinging",
+      "Itching"
+    ],
+    "warnings": [
+      "Rarely, skin cancer or lymphoma was reported in people who used it. Do not use it without breaks for a long time.",
+      "Do not use it on a child under 2.",
+      "It can make your skin burn easily. Stay out of strong sun and use sunscreen.",
+      "Do not cover it with a tight bandage unless a doctor says so.",
+      "Tell your doctor if your body's defences are weak."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2d2e3a1-f346-4245-b445-6dd44e371180",
+    "reviewed": false
+  },
+  {
+    "name": "diclofenac",
+    "form": "skin",
+    "uses": [
+      "Joint pain from arthritis in the hands, elbows, knees and feet"
+    ],
+    "sideEffects": [
+      "Skin irritation"
+    ],
+    "warnings": [
+      "It can take up to 7 days to work.",
+      "Do not take painkillers such as ibuprofen or aspirin with it unless a doctor says so. It can cause stomach bleeding.",
+      "Ask a doctor first if you have heart or kidney disease, stomach ulcers or asthma, or are pregnant.",
+      "Do not use it if a painkiller has ever given you an allergy.",
+      "Do not use it on cuts or damaged skin."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bcef94-5be1-bad0-e063-6294a90a1192",
+    "reviewed": false
+  },
+  {
+    "name": "lidocaine",
+    "form": "skin",
+    "uses": [
+      "Numbing the skin to ease pain for a short time"
+    ],
+    "sideEffects": [
+      "Redness",
+      "Skin irritation"
+    ],
+    "warnings": [
+      "Use only a little. Children, and older or ill people, can be more sensitive to it.",
+      "Stop and ask a doctor if the skin gets irritated or infected."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f00582fb-03ba-44a9-a8ff-ed1c831d4f70",
+    "reviewed": false
+  },
+  {
+    "name": "minoxidil",
+    "form": "skin",
+    "uses": [
+      "Hair loss on the top of the scalp in men"
+    ],
+    "sideEffects": [
+      "Skin irritation"
+    ],
+    "warnings": [
+      "Stop and get medical help for chest pain, a fast heartbeat, faintness, sudden weight gain, or swollen hands or feet.",
+      "Ask a doctor first if you have heart disease.",
+      "The label checked is for men only. It is not for anyone under 18.",
+      "Hair takes months to grow back, and it does not work for everyone.",
+      "Keep it away from flames. Some kinds can catch fire."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3260777-d56a-4a35-ac82-b0e8e8021517",
     "reviewed": false
   }
 ]
