@@ -25,6 +25,8 @@ jobs:
       - run: npm run test:e2e # also builds the site and checks types
 
   codeql:
+    # GitHub offers code scanning on a private repository only as a paid feature.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
