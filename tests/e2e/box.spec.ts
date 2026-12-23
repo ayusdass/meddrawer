@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openScan } from "./open";
 
 const month = (offset: number) => {
   const day = new Date(new Date().getFullYear(), new Date().getMonth() + offset, 1);
@@ -11,7 +12,7 @@ const medicine = (id: number, brand: string, salts: string[]) => ({
 const dolo = medicine(2, "Dolo 650 Tablet", ["paracetamol"]);
 const entry = (id: string, item: object, expiry: string | null, uses: string[], hasPhoto = false) =>
   ({ id, expiry, hasPhoto, uses, medicine: item });
-const user = { name: "Asha", email: "asha@example.test" };
+const user = { name: "Asha", email: "asha@example.test", avatar: 3 };
 
 /** A tiny stand-in server that remembers what was saved. */
 async function server(page: Page, start: { user?: typeof user | null; signIn?: boolean; box?: object[]; scans?: object[] } = {}) {
@@ -67,6 +68,7 @@ async function server(page: Page, start: { user?: typeof user | null; signIn?: b
 const box = (page: Page) => page.locator("#box");
 const result = (page: Page) => page.getByRole("region", { name: "Result" });
 const scanDolo = async (page: Page, buffer: Buffer) => {
+  await openScan(page);
   await page.getByLabel("Photograph the strip").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
   await page.getByRole("button", { name: /Dolo 650/ }).click();
 };
@@ -74,21 +76,26 @@ const scanDolo = async (page: Page, buffer: Buffer) => {
 test("hides sign-in and the box when sign-in is not set up", async ({ page }) => {
   await server(page, { signIn: false, user: null });
   await page.goto("/");
-  await expect(page.getByTestId("photo-notice")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Try a scan" }).first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign in" })).toHaveCount(0);
-  await expect(box(page)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /my box/i })).toHaveCount(0);
+  await page.goto("/box");
+  await expect(page.getByText("The medicine box is not open yet.")).toBeVisible();
 });
 
 test("scans, saves to the box with the photo, and keeps the past scan", async ({ page }) => {
   const { calls, jpeg } = await server(page);
-  await page.goto("/");
   await scanDolo(page, jpeg);
   await result(page).getByRole("button", { name: "Save to my box" }).click();
   await expect(result(page).getByRole("button", { name: "Saved in your box" })).toBeDisabled();
+  await result(page).getByRole("link", { name: "Open my box" }).click();
+  await expect(page).toHaveURL(/\/box$/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(box(page).getByRole("heading", { name: "Dolo 650 Tablet" })).toBeVisible();
   await expect(box(page).getByRole("img", { name: "Your photo of Dolo 650 Tablet" })).toBeVisible();
   expect(calls).toEqual(["scan with photo", `save ${month(9)} with photo`]);
 
+  await expect(page.getByRole("button", { name: "Your account" }).locator("svg")).toBeVisible();
   await page.getByRole("button", { name: "Your account" }).click();
   const panel = page.getByRole("dialog");
   await expect(panel.getByText("Dolo 650 Tablet")).toBeVisible();
@@ -97,7 +104,7 @@ test("scans, saves to the box with the photo, and keeps the past scan", async ({
 
 test("asks for the expiry month when the strip did not show it", async ({ page }) => {
   const { calls } = await server(page);
-  await page.goto("/");
+  await openScan(page);
   await page.getByLabel("Medicine name").fill("dolo");
   await page.keyboard.press("Enter");
   await page.getByRole("button", { name: /Dolo 650/ }).click();
@@ -112,9 +119,8 @@ test("saves what a visitor chose before signing in, once they come back", async 
   const { state, calls, jpeg } = await server(page, { user: null });
   await page.route("**/auth/sign-in", (route) => {
     state.user = user;
-    return route.fulfill({ status: 303, headers: { location: "/#box" } });
+    return route.fulfill({ status: 303, headers: { location: "/box" } });
   });
-  await page.goto("/");
   await scanDolo(page, jpeg);
   await result(page).getByRole("button", { name: "Save to my box" }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Sign in to keep your box" })).toBeVisible();
@@ -127,6 +133,19 @@ test("saves what a visitor chose before signing in, once they come back", async 
   expect(calls).toHaveLength(1); // not saved again
 });
 
+test("keeps the box on its own page, one press from the home page", async ({ page }) => {
+  await server(page, { box: [entry("a", dolo, month(9), ["Fever"])] });
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Open my box" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Dolo 650 Tablet" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Open my box" }).click();
+  await expect(page).toHaveURL(/\/box$/);
+  await expect(page.getByRole("heading", { name: "My medicine box", level: 1 })).toBeVisible();
+  await expect(box(page).getByRole("heading", { name: "Dolo 650 Tablet" })).toBeVisible();
+  await page.getByRole("link", { name: "MedDrawer" }).click();
+  await expect(page.getByRole("heading", { name: "What is this medicine for?" })).toBeVisible();
+});
+
 const full = [
   entry("a", dolo, month(1), ["Fever"], true),
   entry("b", medicine(3, "Pan 40 Tablet", ["pantoprazole"]), month(20), ["Acid reflux"]),
@@ -136,7 +155,7 @@ const full = [
 
 test("keeps expired medicine apart, warns, and searches without advising", async ({ page }) => {
   await server(page, { box: full });
-  await page.goto("/");
+  await page.goto("/box");
   const expired = box(page).getByRole("region", { name: "Expired. Do not use" });
   await expect(expired.getByRole("heading", { name: "Calpol 500 Tablet" })).toBeVisible();
   await expect(box(page).getByText("Expires soon")).toHaveCount(1);
@@ -156,7 +175,7 @@ test("keeps expired medicine apart, warns, and searches without advising", async
 
 test("enlarges a photo, adds one, and removes an item only after a second press", async ({ page }) => {
   const { calls, jpeg } = await server(page, { box: full });
-  await page.goto("/");
+  await page.goto("/box");
   await box(page).getByRole("button", { name: "Enlarge your photo of Dolo 650 Tablet" }).click();
   await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
   await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
@@ -175,7 +194,7 @@ test("enlarges a photo, adds one, and removes an item only after a second press"
 
 test("deletes everything only after a second press", async ({ page }) => {
   const { calls } = await server(page, { box: full });
-  await page.goto("/");
+  await page.goto("/box");
   await page.getByRole("button", { name: "Your account" }).click();
   await page.getByRole("button", { name: "Delete all my data" }).click();
   expect(calls).toEqual([]);
@@ -195,7 +214,7 @@ test("says so when Google sign-in failed", async ({ page }) => {
 test("is accessible and fits the phone", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await server(page, { box: full, scans: [{ id: "s", brand: "Dolo 650 Tablet", expiry: null, hasPhoto: true, at: new Date().toISOString() }] });
-  await page.goto("/");
+  await page.goto("/box");
   await expect(box(page).getByRole("heading", { name: "Dolo 650 Tablet" })).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "Your account" }).click();

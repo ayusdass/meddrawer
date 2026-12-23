@@ -85,7 +85,16 @@ export function Box() {
   const [text, setText] = useState("");
   const [version, setVersion] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  if (!signIn) return null;
+  if (!signIn) {
+    return (
+      <section className="box" id="box">
+        <div className="wrap">
+          <h1>My medicine box</h1>
+          <p role="status">{ready ? "The medicine box is not open yet." : "Opening your box"}</p>
+        </div>
+      </section>
+    );
+  }
 
   const wanted = text.trim();
   const found = box.filter((item) => listedFor(item, text));
@@ -128,7 +137,7 @@ export function Box() {
   return (
     <section className="box" id="box">
       <div className="wrap">
-        <h2>What do I already have for a fever?</h2>
+        <h1>My medicine box</h1>
         {!user ? (
           <div className="find">
             <p>Sign in to keep a list of the medicines at home, with a photo to help you find each strip.</p>
@@ -170,10 +179,15 @@ export function Box() {
                 pharmacist first.
               </p>
             ))}
-            {usable.length > 0 && <ul className="shelf">{usable.map(row)}</ul>}
+            {usable.length > 0 && (
+              <>
+                <h2 className="sr">Medicines</h2>
+                <ul className="shelf">{usable.map(row)}</ul>
+              </>
+            )}
             {expired.length > 0 && (
               <section className="dead" aria-label="Expired. Do not use">
-                <h3>Expired. Do not use</h3>
+                <h2>Expired. Do not use</h2>
                 <ul className="shelf">{expired.map(row)}</ul>
               </section>
             )}

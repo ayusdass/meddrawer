@@ -1,68 +1,55 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { onScrollFrame, prefersStill } from "@/lib/motion";
+import { useState, type CSSProperties } from "react";
 import { Strip } from "./Strip";
 
-export function HowItWorks() {
-  const stepsRef = useRef<HTMLOListElement>(null);
-  const cameraRef = useRef<HTMLDivElement>(null);
+const STEPS = [
+  {
+    title: "Photograph the strip",
+    text: "Shiny, bent or half used is fine. The full photo is read once and not kept.",
+  },
+  {
+    title: "Confirm the name",
+    text: "Many medicine names differ by a letter. You see the closest matches to the name we read, and nothing is explained until you choose.",
+  },
+  {
+    title: "Read what it is for",
+    text: "Uses, side effects, warnings, and whether it is usually taken before or after food. If we are not sure, we say so.",
+  },
+];
 
-  useEffect(() => {
-    const steps = [...stepsRef.current!.children];
-    const camera = cameraRef.current!;
-    const still = prefersStill();
-    return onScrollFrame(() => {
-      const line = innerHeight * (innerWidth < 761 ? 0.78 : 0.55);
-      const current = steps.findLastIndex(
-        (step, i) => step.getBoundingClientRect().top < line - (i ? 40 : 0),
-      );
-      camera.dataset.s = String(Math.max(0, current));
-      const first = steps[0].getBoundingClientRect();
-      const progress = (innerHeight * 0.75 - first.top) / first.height;
-      camera.style.setProperty("--p", String(still ? 0.6 : Math.min(1, Math.max(0, progress))));
-    });
-  }, []);
-
+export function HowItWorks({ onScan }: { onScan: () => void }) {
+  const [step, setStep] = useState(0);
+  const last = step === STEPS.length - 1;
   return (
-    <section className="how" id="how">
-      <div className="wrap">
-        <h2>Three steps, and you check the middle one</h2>
-        <div className="story">
-          <ol className="steps" ref={stepsRef}>
-            <li>
-              <h3>Photograph the strip</h3>
-              <p>Shiny, bent or half used is fine. The full photo is read once and not kept.</p>
-            </li>
-            <li>
-              <h3>Confirm the name</h3>
-              <p>
-                Many medicine names differ by a letter. You see the closest matches to the name we
-                read, and nothing is explained until you choose.
-              </p>
-            </li>
-            <li>
-              <h3>Read what it is for</h3>
-              <p>
-                Uses, side effects, warnings, and whether it is usually taken before or after food.
-                If we are not sure, we say so.
-              </p>
-            </li>
-          </ol>
-          <div className="view" aria-hidden="true">
-            <div className="cam" ref={cameraRef} data-s="0">
-              <Strip />
-              <div className="beam" />
-              <div className="tag t1 glass">
-                <b>Paracetamol 650 mg</b>Is this the name on your strip?
-              </div>
-              <div className="tag t2 glass">
-                <b>For fever and pain</b>Usually taken before or after food
-              </div>
-            </div>
-          </div>
+    <>
+      <div className="cam" data-s={step} style={{ "--p": 0.6 } as CSSProperties} aria-hidden="true">
+        <Strip />
+        <div className="beam" />
+        <div className="tag t1 glass">
+          <b>Paracetamol 650 mg</b>Is this the name on your strip?
+        </div>
+        <div className="tag t2 glass">
+          <b>For fever and pain</b>Usually taken before or after food
         </div>
       </div>
-    </section>
+      <div className="step" aria-live="polite">
+        <p>
+          Step {step + 1} of {STEPS.length}
+        </p>
+        <h3>{STEPS[step].title}</h3>
+        <p>{STEPS[step].text}</p>
+      </div>
+      <div className="acts">
+        {step > 0 && (
+          <button className="btn line" type="button" onClick={() => setStep(step - 1)}>
+            Back
+          </button>
+        )}
+        <button className="btn sun" type="button" onClick={last ? onScan : () => setStep(step + 1)}>
+          {last ? "Try a scan" : "Next"}
+        </button>
+      </div>
+    </>
   );
 }

@@ -58,7 +58,7 @@ const mine = async () => (await account(ask("GET"))).json();
 
 describe("GET /api/account", () => {
   it("says who is signed in, and hides the button when sign-in is not set up", async () => {
-    expect(await mine()).toEqual({ signIn: true, user: { name: "Asha", email: asha.email }, box: [], scans: [] });
+    expect(await mine()).toEqual({ signIn: true, user: { name: "Asha", email: asha.email, avatar: 10 }, box: [], scans: [] });
     vi.mocked(currentUser).mockResolvedValue(null);
     expect(await mine()).toEqual({ signIn: true, user: null, box: [], scans: [] });
     vi.mocked(signInReady).mockReturnValue(false);

@@ -5,8 +5,9 @@ import type { Scan } from "@/lib/account";
 import type { BoxEntry } from "@/lib/box";
 import { messageOf, request } from "@/lib/request";
 import { AccountPanel } from "./AccountPanel";
+import { Avatar } from "./Avatar";
 
-type Person = { name: string | null; email: string | null };
+type Person = { name: string | null; email: string | null; avatar: number };
 type State = { signIn: boolean; user: Person | null; box: BoxEntry[]; scans: Scan[] };
 export type NewItem = { medicineId: number; expiry: string | null; photo: Blob | null };
 
@@ -91,7 +92,6 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         if (waiting) {
           const error = await change(() => saveItem(waiting));
           if (error) setProblem(error);
-          else document.getElementById("box")?.scrollIntoView();
         } else if (failed) {
           setProblem("Sign-in did not work. Try again.");
           setPanel(true);
@@ -130,7 +130,7 @@ export function AccountButton() {
   if (!signIn) return null;
   return user ? (
     <button className="acc on" type="button" aria-label="Your account" onClick={openPanel}>
-      {(user.name ?? user.email ?? "?")[0].toUpperCase()}
+      <Avatar n={user.avatar} />
     </button>
   ) : (
     <button className="acc" type="button" onClick={openPanel}>

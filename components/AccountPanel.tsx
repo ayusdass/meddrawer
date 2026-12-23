@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { request } from "@/lib/request";
 import { useAccount } from "./Account";
+import { Avatar } from "./Avatar";
 import { ConfirmButton } from "./ConfirmButton";
 import { Dialog } from "./Dialog";
 import { StripPhoto } from "./StripPhoto";
@@ -49,7 +51,10 @@ export function AccountPanel({ problem, onClose }: { problem: string | null; onC
           {error}
         </p>
       )}
-      <p>Signed in as {user.email ?? user.name}</p>
+      <p className="who">
+        <Avatar n={user.avatar} />
+        <span>Signed in as {user.email ?? user.name}</span>
+      </p>
       <h3>Past scans</h3>
       <ul className="hist">
         {scans.map((scan) => (
@@ -69,9 +74,9 @@ export function AccountPanel({ problem, onClose }: { problem: string | null; onC
         ))}
         {!scans.length && <li className="none">No scans yet. Your next scan will show here.</li>}
       </ul>
-      <a className="btn" href="#box" onClick={onClose}>
+      <Link className="btn" href="/box" onClick={onClose}>
         Open my box
-      </a>
+      </Link>
       <button className="btn line" type="button" onClick={() => run("/api/account/sign-out", "POST", true)}>
         Sign out
       </button>

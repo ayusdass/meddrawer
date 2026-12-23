@@ -1,25 +1,36 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 
-type Props = { title: string; onClose: () => void; children: ReactNode };
+type Props = {
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+  className?: string;
+  /** Stay open when the visitor taps beside it. */
+  keep?: boolean;
+};
 
-export function Dialog({ title, onClose, children }: Props) {
+export function Dialog({ title, onClose, children, className = "", keep = false }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!;
-    if (!dialog.open) dialog.showModal();
+    dialog.showModal();
+    return () => dialog.close(); // puts focus back on the button that opened it
   }, []);
   return (
     <dialog
-      className="panel"
+      className={`panel ${className}`}
       ref={ref}
       aria-labelledby={titleId}
-      onClose={onClose}
+      onClose={() => {
+        // Closing it ourselves, above, also ends up here.
+        if (ref.current && !ref.current.open) onClose();
+      }}
       onClick={(event) => {
         // The dialog itself is only hit outside its content.
-        if (event.target === event.currentTarget) onClose();
+        if (!keep && event.target === event.currentTarget) onClose();
       }}
     >
       <div className="inner">

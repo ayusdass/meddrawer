@@ -7,5 +7,5 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const ok =
     signInReady() && code && !(await (await auth()).exchangeCodeForSession(code)).error;
-  return Response.redirect(ok ? `${origin}/#box` : `${origin}/?sign-in=failed`, 303);
+  return Response.redirect(ok ? `${origin}/box` : `${origin}/?sign-in=failed`, 303);
 }

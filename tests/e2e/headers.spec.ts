@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openScan } from "./open";
 
 const nonceOf = (csp: string) => csp.match(/'nonce-([^']+)'/)?.[1];
 
@@ -42,11 +43,12 @@ test("works under its own rules, and shows a hostile brand as text", async ({ pa
     route.fulfill({ json: { medicine, facts: [], unknown: [brand], foodTiming: "ask" } }),
   );
   await page.goto("/");
+  const buffer = await page.locator(".stage").screenshot();
+  await openScan(page);
 
   // The camera is turned off for scripts. Choosing a photo must still work.
   const chooser = page.waitForEvent("filechooser");
   await page.getByText("Photograph the strip", { exact: true }).last().click();
-  const buffer = await page.locator(".stage").screenshot();
   await (await chooser).setFiles({ name: "strip.png", mimeType: "image/png", buffer });
 
   await page.getByRole("button", { name: brand }).click();

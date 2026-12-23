@@ -1,5 +1,6 @@
 import { asUser, deleteAccount, listBox, listScans } from "@/lib/account";
 import { route } from "@/lib/api";
+import { avatarFor } from "@/lib/avatar";
 import { getDb } from "@/lib/db";
 import { explain } from "@/lib/facts";
 import { currentUser, signInReady, signOut } from "@/lib/session";
@@ -14,7 +15,7 @@ export const GET = route("/api/account", async () => {
     ...item,
     uses: explain(item.medicine).facts.flatMap((f) => f.uses),
   }));
-  const who = user && { name: user.name, email: user.email };
+  const who = user && { name: user.name, email: user.email, avatar: avatarFor(user.id) };
   return Response.json({ signIn: signInReady(), user: who, box, scans }, { headers: PRIVATE });
 });
 
