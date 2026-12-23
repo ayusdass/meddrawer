@@ -12,7 +12,7 @@ export const SaltFacts = z.object({
   foodTiming: z.enum(["before", "after", "either", "ask"]),
   prescriptionOnly: z.boolean(),
   /** What the row is about. The same salt can need different facts as a tablet and as a cream. */
-  form: z.enum(["mouth", "injection", "skin"]).default("mouth"),
+  form: z.enum(["mouth", "injection", "skin", "eye", "nose", "inhaler"]).default("mouth"),
   sourceUrl: z.url(),
   /** True only after a pharmacist has checked the row. */
   reviewed: z.boolean(),
@@ -45,6 +45,8 @@ export function explain(
   const form = formOf(medicine);
   const rows = SALTS.filter((row) => row.form === form);
   const details = factsFor([...medicine.salts, ...extra], rows);
-  // Some gels are swallowed. Without one known skin ingredient, do not call it a skin medicine.
-  return { form: form === "skin" && !details.facts.length ? "other" : form, ...details };
+  // Some gels are swallowed, and some sprays act on the whole body. Without one known
+  // ingredient for that place, do not say where it goes.
+  const known = details.facts.length > 0 || form === "mouth" || form === "injection";
+  return { form: known ? form : "other", ...details };
 }

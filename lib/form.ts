@@ -1,12 +1,20 @@
 import type { Match } from "./match";
 
-export type Form = "mouth" | "injection" | "skin" | "other";
+export type Form = "mouth" | "injection" | "skin" | "eye" | "nose" | "inhaler" | "other";
 
 const INJECTION = /\b(?:injection|infusion|vaccine)\b/;
 const NOT_SWALLOWED =
   /\b(?:eye|ear|nasal|vaginal|rectal|topical|oph?thalmic|inhaler|nebuli[sz]er|respules?|paste|gargle|mouth ?wash)\b/;
 const SWALLOWED =
   /\b(?:tablets?|capsules?|syrup|suspension|oral|sachets?|granules|lozenges?|expectorant|linctus|elixir|softgels?)\b/;
+
+// Eye/ear drops count as eye drops. Drops only for the ear stay "other".
+const PLACES: [Form, RegExp][] = [
+  ["eye", /\b(?:eye|oph?thalmic|tears?)\b/],
+  ["nose", /\b(?:nasal|nose)\b/],
+  ["inhaler", /\b(?:inhaler|respules?|rotacaps?|transcaps?|respicaps?|nebuli[sz]er|respirator|inhalation)\b/],
+];
+const PILL = /\b(?:tablets?|capsules?|syrup|softgels?)\b/;
 
 const SKIN =
   /\b(?:cream|ointment|gel|lotion|emulgel|soap|shampoo|dusting powder|face wash|body wash|scalp|topical)\b/;
@@ -30,6 +38,9 @@ export function formOf({ brand, salts }: Pick<Match, "brand" | "salts">): Form {
   const name = brand.toLowerCase();
   const names = salts.map((salt) => salt.name).join("\n");
   if (INJECTION.test(name)) return "injection";
+  const place = PLACES.find(([, pattern]) => pattern.test(name))?.[0];
+  // "Eye Care Tablet" is swallowed, but it is safer to ask.
+  if (place) return PILL.test(name) ? "other" : place;
   if (SWALLOWED.test(name) && !NOT_SWALLOWED.test(name)) return "mouth";
   const forSkin =
     (SKIN.test(name) || SKIN_SALT.test(names)) &&

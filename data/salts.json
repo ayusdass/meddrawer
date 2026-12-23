@@ -2924,5 +2924,947 @@
     "prescriptionOnly": false,
     "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3260777-d56a-4a35-ac82-b0e8e8021517",
     "reviewed": false
+  },
+  {
+    "name": "moxifloxacin",
+    "form": "eye",
+    "uses": [
+      "Bacterial eye infections, such as conjunctivitis"
+    ],
+    "sideEffects": [
+      "Dry eyes",
+      "Eye pain",
+      "Itchy eyes",
+      "Watery eyes"
+    ],
+    "warnings": [
+      "Stop and get medical help for a rash, swelling of the face or trouble breathing.",
+      "Do not let the tip touch your eye or anything else. Germs can get in.",
+      "Do not wear contact lenses while your eye is infected."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f9dff08a-edb2-86de-e053-6394a90a1043",
+    "reviewed": false
+  },
+  {
+    "name": "gatifloxacin",
+    "form": "eye",
+    "uses": [
+      "Bacterial eye infections, such as conjunctivitis"
+    ],
+    "sideEffects": [
+      "Eye pain",
+      "Bad taste in the mouth"
+    ],
+    "warnings": [
+      "Stop and get medical help for a rash, swelling of the face or trouble breathing.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=826cf8c4-4be5-4614-bd42-47c1d0c9df58",
+    "reviewed": false
+  },
+  {
+    "name": "ofloxacin",
+    "form": "eye",
+    "uses": [
+      "Bacterial eye infections, such as conjunctivitis"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye",
+      "Red eyes",
+      "Itchy eyes",
+      "Blurred sight"
+    ],
+    "warnings": [
+      "Stop and get medical help for a rash, swelling of the face or trouble breathing.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7552729e-a41e-4eb1-8b37-b48a86112790",
+    "reviewed": false
+  },
+  {
+    "name": "ciprofloxacin",
+    "form": "eye",
+    "uses": [
+      "Bacterial eye infections, such as conjunctivitis"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye",
+      "Itchy eyes",
+      "Bad taste in the mouth"
+    ],
+    "warnings": [
+      "Stop and get medical help for a rash, swelling of the face or trouble breathing.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4caf49d9-b06f-4d57-aac3-cc64ae12cc95",
+    "reviewed": false
+  },
+  {
+    "name": "levofloxacin",
+    "form": "eye",
+    "uses": [
+      "Bacterial infection of the clear front of the eye (corneal ulcer)"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Bad taste in the mouth",
+      "Blurred sight"
+    ],
+    "warnings": [
+      "Stop and get medical help for a rash, swelling of the face or trouble breathing.",
+      "Do not let the tip touch your eye or anything else. Germs can get in.",
+      "Do not wear contact lenses while your eye is infected."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b6d9740b-2f9d-4f1c-bc9b-4c2150b22f10",
+    "reviewed": false
+  },
+  {
+    "name": "tobramycin",
+    "form": "eye",
+    "uses": [
+      "Bacterial infections of the eye and eyelids"
+    ],
+    "sideEffects": [
+      "Itchy eyes",
+      "Red eyes"
+    ],
+    "warnings": [
+      "Stop and get medical help for a rash, swelling of the face or trouble breathing.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b66bba3-cf97-4a9c-b618-ba5f277f20f6",
+    "reviewed": false
+  },
+  {
+    "name": "natamycin",
+    "form": "eye",
+    "uses": [
+      "Fungal infections of the eye"
+    ],
+    "sideEffects": [
+      "Eye pain"
+    ],
+    "warnings": [
+      "Do not let the tip touch your eye or anything else. Germs can get in.",
+      "Do not wear contact lenses while your eye is infected."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2818fcb8-5bac-41fb-864e-3b598308a428",
+    "reviewed": false
+  },
+  {
+    "name": "dexamethasone",
+    "form": "eye",
+    "uses": [
+      "Red, swollen eyes. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "It is a steroid. Long use can raise the pressure in the eye and cause glaucoma or cataracts.",
+      "Do not use it for a viral or fungal eye infection unless an eye doctor says so.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33de419e-a89b-47e5-952b-87e837f5d531",
+    "reviewed": false
+  },
+  {
+    "name": "prednisolone",
+    "form": "eye",
+    "uses": [
+      "Red, swollen eyes. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye"
+    ],
+    "warnings": [
+      "It is a steroid. Long use can raise the pressure in the eye and cause glaucoma or cataracts.",
+      "Do not use it for a viral or fungal eye infection unless an eye doctor says so.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dd32d625-fb2f-4c51-89fe-cdccdf0201b9",
+    "reviewed": false
+  },
+  {
+    "name": "fluorometholone",
+    "form": "eye",
+    "uses": [
+      "Red, swollen eyes. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye"
+    ],
+    "warnings": [
+      "It is a steroid. Long use can raise the pressure in the eye and cause glaucoma or cataracts.",
+      "Do not use it for a viral or fungal eye infection unless an eye doctor says so.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e7988a3b-e432-4d42-a8d2-63ca017e6a01",
+    "reviewed": false
+  },
+  {
+    "name": "loteprednol etabonate",
+    "form": "eye",
+    "uses": [
+      "Red, swollen eyes. It is a steroid, which calms the swelling"
+    ],
+    "sideEffects": [
+      "Blurred sight",
+      "Burning or stinging in the eye",
+      "Itchy eyes",
+      "Dry eyes"
+    ],
+    "warnings": [
+      "It is a steroid. Long use can raise the pressure in the eye and cause glaucoma or cataracts.",
+      "Do not use it for a viral or fungal eye infection unless an eye doctor says so.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36cfd5b8-c892-44e1-aaed-fb32d7aeca7c",
+    "reviewed": false
+  },
+  {
+    "name": "difluprednate",
+    "form": "eye",
+    "uses": [
+      "Swelling and pain after eye surgery",
+      "Swelling inside the eye (uveitis). It is a steroid"
+    ],
+    "sideEffects": [
+      "Eye pain",
+      "Red eyes",
+      "Eyes sensitive to light"
+    ],
+    "warnings": [
+      "It is a steroid. Long use can raise the pressure in the eye and cause glaucoma or cataracts.",
+      "Do not use it for a viral or fungal eye infection unless an eye doctor says so.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce8c1d56-771e-45da-8a19-5f881f993738",
+    "reviewed": false
+  },
+  {
+    "name": "ketorolac",
+    "form": "eye",
+    "uses": [
+      "Itchy eyes from allergy",
+      "Swelling and pain after eye surgery"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye"
+    ],
+    "warnings": [
+      "It can slow healing and cause bleeding in the eye after surgery.",
+      "Tell your doctor if aspirin or a painkiller has ever given you an allergy.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6905c57a-5c9a-414d-8034-c3598726a044",
+    "reviewed": false
+  },
+  {
+    "name": "nepafenac",
+    "form": "eye",
+    "uses": [
+      "Swelling and pain after eye surgery"
+    ],
+    "sideEffects": [
+      "Feeling of something in the eye"
+    ],
+    "warnings": [
+      "It can slow healing and cause bleeding in the eye after surgery.",
+      "Tell your doctor if aspirin or a painkiller has ever given you an allergy.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10f411d3-a81e-074a-e063-6294a90ab547",
+    "reviewed": false
+  },
+  {
+    "name": "bromfenac",
+    "form": "eye",
+    "uses": [
+      "Swelling and pain after eye surgery"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Eye pain"
+    ],
+    "warnings": [
+      "It can slow healing and cause bleeding in the eye after surgery.",
+      "Tell your doctor if aspirin or a painkiller has ever given you an allergy."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=144a5072-341b-4591-8705-773b63044bcc",
+    "reviewed": false
+  },
+  {
+    "name": "flurbiprofen",
+    "form": "eye",
+    "uses": [
+      "Keeping the pupil open during eye surgery"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye"
+    ],
+    "warnings": [
+      "It can slow healing and cause bleeding in the eye after surgery.",
+      "Tell your doctor if aspirin or a painkiller has ever given you an allergy."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c27f2d57-4b9d-4b78-8d85-3bac84f733b1",
+    "reviewed": false
+  },
+  {
+    "name": "carboxymethylcellulose",
+    "form": "eye",
+    "uses": [
+      "Dry, burning eyes"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "See a doctor if your eye hurts, your sight changes, or it is not better in 3 days.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=046f4ebc-d8f9-4755-b6ba-790fe86f3128",
+    "reviewed": false
+  },
+  {
+    "name": "hydroxypropylmethylcellulose",
+    "form": "eye",
+    "uses": [
+      "Dry, burning eyes"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "See a doctor if your eye hurts, your sight changes, or it is not better in 3 days.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a58a8478-9cc5-aa39-e053-2995a90a347d",
+    "reviewed": false
+  },
+  {
+    "name": "ciclosporin",
+    "form": "eye",
+    "uses": [
+      "Dry eyes caused by swelling. It helps the eye make more tears"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye"
+    ],
+    "warnings": [
+      "Do not let the tip touch your eye or anything else. Germs can get in.",
+      "Take contact lenses out before using it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7bb2078d-17c2-4e6a-9f61-26c7ecbce945",
+    "reviewed": false
+  },
+  {
+    "name": "olopatadine",
+    "form": "eye",
+    "uses": [
+      "Itchy eyes from allergy"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "See a doctor if your eye hurts, your sight changes, or it is not better in 3 days.",
+      "Do not use it for eyes made sore by contact lenses."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=598156e4-f183-86f5-e063-6294a90a64df",
+    "reviewed": false
+  },
+  {
+    "name": "timolol",
+    "form": "eye",
+    "uses": [
+      "High pressure in the eye, which can lead to glaucoma"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye"
+    ],
+    "warnings": [
+      "Do not use it if you have or had asthma, or have serious lung disease.",
+      "Do not use it if you have a very slow heartbeat, heart block or heart failure, unless your doctor says so.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6fa2971-dacf-42ab-99bc-c7ce6013221e",
+    "reviewed": false
+  },
+  {
+    "name": "brimonidine",
+    "form": "eye",
+    "uses": [
+      "High pressure in the eye, which can lead to glaucoma"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye",
+      "Red eyes",
+      "Itchy eyes"
+    ],
+    "warnings": [
+      "Never use it on a child under 2.",
+      "It can make you sleepy. Do not drive if it does."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a634ed6-f00a-472e-93c9-8dcd496997a2",
+    "reviewed": false
+  },
+  {
+    "name": "dorzolamide",
+    "form": "eye",
+    "uses": [
+      "High pressure in the eye, which can lead to glaucoma"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye",
+      "Bad taste in the mouth"
+    ],
+    "warnings": [
+      "Tell your doctor if you are allergic to sulfa medicines.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8417d162-65a1-4266-bca7-707af1193bf3",
+    "reviewed": false
+  },
+  {
+    "name": "brinzolamide",
+    "form": "eye",
+    "uses": [
+      "High pressure in the eye, which can lead to glaucoma"
+    ],
+    "sideEffects": [
+      "Blurred sight",
+      "Bad taste in the mouth"
+    ],
+    "warnings": [
+      "Tell your doctor if you are allergic to sulfa medicines.",
+      "Your sight may be blurry for a while. Do not drive until it clears."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=37b19837-fcab-4536-abad-6f4f92dfe794",
+    "reviewed": false
+  },
+  {
+    "name": "latanoprost",
+    "form": "eye",
+    "uses": [
+      "High pressure in the eye, which can lead to glaucoma"
+    ],
+    "sideEffects": [
+      "Blurred sight",
+      "Burning or stinging in the eye",
+      "Red eyes",
+      "Itchy eyes"
+    ],
+    "warnings": [
+      "It can slowly turn the coloured part of the eye darker, and this may not go away.",
+      "Eyelashes can grow longer and thicker.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=298fc762-f4d4-47cb-a7a2-b5dc7f965c7f",
+    "reviewed": false
+  },
+  {
+    "name": "travoprost",
+    "form": "eye",
+    "uses": [
+      "High pressure in the eye, which can lead to glaucoma"
+    ],
+    "sideEffects": [
+      "Red eyes"
+    ],
+    "warnings": [
+      "It can slowly turn the coloured part of the eye darker, and this may not go away.",
+      "Eyelashes can grow longer and thicker.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efe2861a-f7ca-ae06-e053-2995a90a50e9",
+    "reviewed": false
+  },
+  {
+    "name": "bimatoprost",
+    "form": "eye",
+    "uses": [
+      "High pressure in the eye, which can lead to glaucoma"
+    ],
+    "sideEffects": [
+      "Red eyes"
+    ],
+    "warnings": [
+      "It can slowly turn the coloured part of the eye darker, and this may not go away.",
+      "Eyelashes can grow longer and thicker.",
+      "Do not let the tip touch your eye or anything else. Germs can get in."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f5c1c8c6-2a7f-482b-6ecf-9cabd3a6a5c1",
+    "reviewed": false
+  },
+  {
+    "name": "tropicamide",
+    "form": "eye",
+    "uses": [
+      "Making the pupil wide, usually for an eye check"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye",
+      "Blurred sight",
+      "Eyes sensitive to light"
+    ],
+    "warnings": [
+      "Your sight may be blurry for a while. Do not drive until it clears.",
+      "It can affect the brain, mostly in children. Get help for confusion or strange behaviour."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d3a2f19-25f6-4903-8b2b-3823591f74a7",
+    "reviewed": false
+  },
+  {
+    "name": "cyclopentolate",
+    "form": "eye",
+    "uses": [
+      "Making the pupil wide, usually for an eye check"
+    ],
+    "sideEffects": [
+      "Burning or stinging in the eye",
+      "Blurred sight",
+      "Eyes sensitive to light"
+    ],
+    "warnings": [
+      "It can affect the brain, mostly in children. Get help for confusion or strange behaviour.",
+      "Your sight may be blurry for a while. Do not drive until it clears."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d008c76-7210-4ace-90fa-7cd22762e12e",
+    "reviewed": false
+  },
+  {
+    "name": "atropine",
+    "form": "eye",
+    "uses": [
+      "Making the pupil wide, usually for an eye check",
+      "Lazy eye, by blurring the stronger eye"
+    ],
+    "sideEffects": [
+      "Eye pain",
+      "Burning or stinging in the eye",
+      "Blurred sight",
+      "Eyes sensitive to light"
+    ],
+    "warnings": [
+      "Blurred sight and trouble with bright light can last up to 2 weeks.",
+      "It can raise your heart rate and blood pressure."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8093125-ed1a-4eb6-9c81-52c5c7376481",
+    "reviewed": false
+  },
+  {
+    "name": "xylometazoline",
+    "form": "nose",
+    "uses": [
+      "A blocked nose"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Stop and ask a doctor if you feel nervous, dizzy or very sleepy.",
+      "See a doctor if it is not better in 7 days."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9da6f39-8620-faca-e053-2995a90a8a57",
+    "reviewed": false
+  },
+  {
+    "name": "oxymetazoline",
+    "form": "nose",
+    "uses": [
+      "A blocked nose"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not use it for more than 3 days. Longer use can make the nose more blocked.",
+      "Ask a doctor first if you have heart disease, high blood pressure, thyroid disease, diabetes or trouble passing urine."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f5ec576-f788-40aa-9088-0dd672e3cc7c",
+    "reviewed": false
+  },
+  {
+    "name": "sodium chloride",
+    "form": "nose",
+    "uses": [
+      "A blocked or dry nose. It is salt water"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not share it. Sharing can spread infection."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14931004-1efb-e331-e063-6294a90ad66e",
+    "reviewed": false
+  },
+  {
+    "name": "fluticasone propionate",
+    "form": "nose",
+    "uses": [
+      "Hay fever and allergy: a blocked, runny or itchy nose and sneezing"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not use it if your nose is hurt or was operated on and has not healed.",
+      "Do not use it to treat asthma.",
+      "Ask a doctor before using it on a child under 4."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5333562e-9d8e-2618-e063-6394a90a8673",
+    "reviewed": false
+  },
+  {
+    "name": "fluticasone furoate",
+    "form": "nose",
+    "uses": [
+      "Hay fever and allergy: a blocked, runny or itchy nose and sneezing"
+    ],
+    "sideEffects": [],
+    "warnings": [
+      "Do not use it if your nose is hurt or was operated on and has not healed.",
+      "Do not use it to treat asthma.",
+      "Do not use it on a child under 2."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=107100af-7ca2-44e8-b067-c0ab0a19a6dc",
+    "reviewed": false
+  },
+  {
+    "name": "azelastine",
+    "form": "nose",
+    "uses": [
+      "Hay fever and allergy: a blocked, runny or itchy nose and sneezing"
+    ],
+    "sideEffects": [
+      "Sleepiness"
+    ],
+    "warnings": [
+      "Do not use it if your nose is hurt or was operated on and has not healed.",
+      "It can make you sleepy. Be careful when driving, and avoid alcohol."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e26f9f67-4098-6d2e-e053-2995a90a8598",
+    "reviewed": false
+  },
+  {
+    "name": "mometasone",
+    "form": "nose",
+    "uses": [
+      "Hay fever, and swellings in the nose called polyps"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Nose bleeds",
+      "Sore throat",
+      "Cough"
+    ],
+    "warnings": [
+      "Do not use it if your nose is hurt or was operated on and has not healed.",
+      "Long use can raise the pressure in the eye. Tell your doctor if your sight changes."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e30ca373-d9c0-4cad-b5c3-3be9c299dddc",
+    "reviewed": false
+  },
+  {
+    "name": "budesonide",
+    "form": "inhaler",
+    "uses": [
+      "Preventing asthma attacks. It is a steroid that is used every day"
+    ],
+    "sideEffects": [
+      "Sore throat",
+      "White patches in the mouth (thrush)",
+      "Nausea"
+    ],
+    "warnings": [
+      "It does not stop a sudden attack. Keep your fast-acting inhaler with you.",
+      "Rinse your mouth with water after each use and spit it out. This helps prevent thrush.",
+      "Do not stop it suddenly without asking your doctor.",
+      "Tell your doctor if you have had tuberculosis or have an infection.",
+      "Get medical help at once if your breathing gets worse right after using it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10f2ae5b-a6fb-4804-9111-0cd067c2b1b2",
+    "reviewed": false
+  },
+  {
+    "name": "fluticasone propionate",
+    "form": "inhaler",
+    "uses": [
+      "Preventing asthma attacks. It is a steroid that is used every day"
+    ],
+    "sideEffects": [
+      "Sore throat",
+      "White patches in the mouth (thrush)",
+      "Cough",
+      "Headache"
+    ],
+    "warnings": [
+      "It does not stop a sudden attack. Keep your fast-acting inhaler with you.",
+      "Rinse your mouth with water after each use and spit it out. This helps prevent thrush.",
+      "Do not stop it suddenly without asking your doctor.",
+      "Tell your doctor if you have had tuberculosis or have an infection.",
+      "Get medical help at once if your breathing gets worse right after using it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=348cbd8c-edeb-499c-961d-3aeb5cc2cef1",
+    "reviewed": false
+  },
+  {
+    "name": "beclometasone",
+    "form": "inhaler",
+    "uses": [
+      "Preventing asthma attacks. It is a steroid that is used every day"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Sore throat",
+      "White patches in the mouth (thrush)"
+    ],
+    "warnings": [
+      "It does not stop a sudden attack. Keep your fast-acting inhaler with you.",
+      "Rinse your mouth with water after each use and spit it out. This helps prevent thrush.",
+      "Tell your doctor if you have had tuberculosis or have an infection.",
+      "Get medical help at once if your breathing gets worse right after using it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a27795ec-4309-4a40-8dc2-12d0ec5bf12b",
+    "reviewed": false
+  },
+  {
+    "name": "ciclesonide",
+    "form": "inhaler",
+    "uses": [
+      "Preventing asthma attacks. It is a steroid that is used every day"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Sore throat",
+      "White patches in the mouth (thrush)"
+    ],
+    "warnings": [
+      "It does not stop a sudden attack. Keep your fast-acting inhaler with you.",
+      "Rinse your mouth with water after each use and spit it out. This helps prevent thrush.",
+      "Do not stop it suddenly without asking your doctor.",
+      "Tell your doctor if you have had tuberculosis or have an infection.",
+      "Get medical help at once if your breathing gets worse right after using it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9f6112fb-78ef-43cf-8ae3-36370eb45468",
+    "reviewed": false
+  },
+  {
+    "name": "salbutamol",
+    "form": "inhaler",
+    "uses": [
+      "Wheezing and tight breathing from asthma or lung disease. It opens the airways fast"
+    ],
+    "sideEffects": [
+      "Fast heartbeat",
+      "Headache",
+      "Dizziness",
+      "Shaking hands"
+    ],
+    "warnings": [
+      "If you need it more often than usual, your asthma may be getting worse. See a doctor soon.",
+      "Get medical help at once if your breathing gets worse right after using it.",
+      "Tell your doctor if you have heart disease, high blood pressure, thyroid disease, fits or diabetes."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=081b7bbb-6692-4512-b135-863b73bf30a5",
+    "reviewed": false
+  },
+  {
+    "name": "levosalbutamol",
+    "form": "inhaler",
+    "uses": [
+      "Wheezing and tight breathing from asthma or lung disease. It opens the airways fast"
+    ],
+    "sideEffects": [
+      "Fast heartbeat",
+      "Headache",
+      "Dizziness",
+      "Shaking hands"
+    ],
+    "warnings": [
+      "If you need it more often than usual, your asthma may be getting worse. See a doctor soon.",
+      "Get medical help at once if your breathing gets worse right after using it.",
+      "Tell your doctor if you have heart disease, high blood pressure, thyroid disease, fits or diabetes."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29eae75d-93da-7a5a-e063-6394a90ac0c0",
+    "reviewed": false
+  },
+  {
+    "name": "formoterol",
+    "form": "inhaler",
+    "uses": [
+      "Keeping the airways open in long-term lung disease (COPD)"
+    ],
+    "sideEffects": [
+      "Dry mouth",
+      "Nausea",
+      "Dizziness",
+      "Trouble sleeping"
+    ],
+    "warnings": [
+      "The US label covers only the uses above. In India doctors may also give it for other problems, so ask what it is for in your case.",
+      "It does not stop a sudden attack. Keep your fast-acting inhaler with you.",
+      "For asthma, it must be used together with a steroid inhaler.",
+      "Get medical help at once if your breathing gets worse right after using it.",
+      "Tell your doctor if you have heart disease, high blood pressure, thyroid disease, fits or diabetes."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=303479a7-80fb-1f6d-e063-6394a90abbda",
+    "reviewed": false
+  },
+  {
+    "name": "salmeterol",
+    "form": "inhaler",
+    "uses": [
+      "Preventing asthma attacks, together with a steroid",
+      "Keeping the airways open in long-term lung disease (COPD)"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Sore throat",
+      "Cough"
+    ],
+    "warnings": [
+      "It does not stop a sudden attack. Keep your fast-acting inhaler with you.",
+      "For asthma, it must be used together with a steroid inhaler.",
+      "Get medical help at once if your breathing gets worse right after using it.",
+      "Tell your doctor if you have heart disease, high blood pressure, thyroid disease, fits or diabetes."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccf98c0a-fc40-4e08-bdf2-145fe4537db5",
+    "reviewed": false
+  },
+  {
+    "name": "ipratropium",
+    "form": "inhaler",
+    "uses": [
+      "Keeping the airways open in long-term lung disease (COPD)"
+    ],
+    "sideEffects": [
+      "Dry mouth",
+      "Headache",
+      "Cough"
+    ],
+    "warnings": [
+      "Tell your doctor if you have glaucoma or trouble passing urine.",
+      "Keep it out of your eyes. It can blur your sight or cause eye pain."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b730dd7-4d93-403a-bfd2-fa0efa298b75",
+    "reviewed": false
+  },
+  {
+    "name": "tiotropium",
+    "form": "inhaler",
+    "uses": [
+      "Keeping the airways open in long-term lung disease (COPD)"
+    ],
+    "sideEffects": [
+      "Dry mouth",
+      "Sore throat"
+    ],
+    "warnings": [
+      "It does not stop a sudden attack. Keep your fast-acting inhaler with you.",
+      "Tell your doctor if you have glaucoma or trouble passing urine.",
+      "Get medical help at once if your breathing gets worse right after using it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=496b38ee-45b6-4bb2-a35e-9023c3b73719",
+    "reviewed": false
+  },
+  {
+    "name": "glycopyrrolate",
+    "form": "inhaler",
+    "uses": [
+      "Keeping the airways open in long-term lung disease (COPD)"
+    ],
+    "sideEffects": [
+      "Cough"
+    ],
+    "warnings": [
+      "It does not stop a sudden attack. Keep your fast-acting inhaler with you.",
+      "Tell your doctor if you have glaucoma or trouble passing urine.",
+      "Get medical help at once if your breathing gets worse right after using it."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ae02436e-9528-490e-a844-0c0f6f2843f9",
+    "reviewed": false
   }
 ]
