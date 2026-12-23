@@ -29,9 +29,11 @@ const MAX_CANDIDATES = 5000;
 const WHOLE_NAME = `(lower(brand) % lower($1) and similarity(lower(brand), lower($1)) >= ${MIN_SIMILARITY}::real)`;
 const NAME_INSIDE = `lower($1) <% lower(brand)`;
 
+const COLUMNS = `id, brand, manufacturer, salts, maybe_incomplete as "maybeIncomplete"`;
+
 async function rankBrands(db: Db, text: string, where: string, limit: number): Promise<Match[]> {
   const { rows } = await db.query<Match>(
-    `select id, brand, manufacturer, salts, maybe_incomplete as "maybeIncomplete"
+    `select ${COLUMNS}
      from (select * from medicines where ${where} limit ${MAX_CANDIDATES}) candidates
      order by word_similarity(lower($1), lower(brand)) desc, similarity(lower(brand), lower($1)) desc, id
      limit $2`,
@@ -71,4 +73,9 @@ export async function findMatches(db: Db, read: StripRead): Promise<Match[]> {
 /** For a typed name, which is often only the start of the brand ("dolo"). */
 export function searchByName(db: Db, text: string): Promise<Match[]> {
   return rankBrands(db, text, NAME_INSIDE, MAX_MATCHES);
+}
+
+export async function medicineById(db: Db, id: number): Promise<Match | null> {
+  const { rows } = await db.query<Match>(`select ${COLUMNS} from medicines where id = $1`, [id]);
+  return rows[0] ?? null;
 }

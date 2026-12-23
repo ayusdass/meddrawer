@@ -1,0 +1,439 @@
+[
+  {
+    "name": "paracetamol",
+    "uses": [
+      "Fever",
+      "Headache, body ache, toothache and other mild pain"
+    ],
+    "sideEffects": [
+      "Side effects are uncommon",
+      "Rarely, a serious skin rash"
+    ],
+    "warnings": [
+      "Many cold and flu medicines also contain paracetamol. Taking both can harm the liver.",
+      "Ask a doctor first if you have liver disease, drink alcohol every day or take warfarin.",
+      "Stop and get medical help for a rash, blisters or red skin."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62d34a0a-7a4b-8572-e063-6294a90a3432",
+    "reviewed": false
+  },
+  {
+    "name": "cefixime",
+    "uses": [
+      "Bacterial infections of the urine, throat, tonsils and chest",
+      "Gonorrhoea"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea",
+      "Stomach pain",
+      "Indigestion"
+    ],
+    "warnings": [
+      "This is an antibiotic. It does not work on colds or flu.",
+      "Tell your doctor if you are allergic to penicillin or any cephalosporin antibiotic.",
+      "Get medical help for watery or bloody diarrhoea, even weeks after the medicine ends."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5128554-118a-4d8e-8425-c0000037c59d",
+    "reviewed": false
+  },
+  {
+    "name": "ofloxacin",
+    "uses": [
+      "Bacterial infections of the chest, skin and urine",
+      "Some sexually transmitted infections"
+    ],
+    "sideEffects": [
+      "Nausea",
+      "Trouble sleeping",
+      "Headache",
+      "Dizziness",
+      "Diarrhoea"
+    ],
+    "warnings": [
+      "This is an antibiotic. It does not work on colds or flu.",
+      "Stop and get medical help for pain or swelling in a tendon, numbness or tingling, or confusion.",
+      "Do not take it if you have myasthenia gravis, a muscle weakness disease.",
+      "Ask a doctor before giving it to anyone under 18."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b",
+    "reviewed": false
+  },
+  {
+    "name": "clavulanic acid",
+    "uses": [
+      "Given with an antibiotic such as amoxicillin, so it works on more bacteria"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea",
+      "Skin rash",
+      "Vomiting"
+    ],
+    "warnings": [
+      "Do not take it if you are allergic to penicillin or similar antibiotics.",
+      "Do not take it if this combination has caused jaundice or liver trouble before.",
+      "Get medical help for watery or bloody diarrhoea, even weeks after the medicine ends."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36efc48d-f5cf-fdb4-e063-6294a90a720b",
+    "reviewed": false
+  },
+  {
+    "name": "amoxicillin",
+    "uses": [
+      "Bacterial infections of the ear, nose, throat, chest, skin and urine"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Rash",
+      "Vomiting",
+      "Nausea"
+    ],
+    "warnings": [
+      "This is an antibiotic. It does not work on colds or flu.",
+      "Do not take it if you are allergic to penicillin or similar antibiotics.",
+      "Get medical help for watery or bloody diarrhoea, even weeks after the medicine ends."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bb4ef1-bda3-597b-e063-6294a90a4425",
+    "reviewed": false
+  },
+  {
+    "name": "metformin",
+    "uses": [
+      "Type 2 diabetes, along with diet and exercise"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea and vomiting",
+      "Gas",
+      "Indigestion",
+      "Weakness",
+      "Headache"
+    ],
+    "warnings": [
+      "Not for people with severe kidney disease.",
+      "Avoid heavy drinking. With alcohol it can cause a rare but dangerous acid build-up in the blood.",
+      "Tell the doctor you take it before any surgery or scan that uses contrast dye.",
+      "Get medical help for unusual tiredness, trouble breathing or bad stomach pain."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48846f1d-54df-479f-9f24-4c9adb1f8829",
+    "reviewed": false
+  },
+  {
+    "name": "rabeprazole",
+    "uses": [
+      "Acid reflux and heartburn",
+      "Ulcers in the upper gut",
+      "With antibiotics, to clear H. pylori, a stomach infection"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Diarrhoea or constipation",
+      "Gas",
+      "Sore throat",
+      "Stomach pain"
+    ],
+    "warnings": [
+      "Long use can lower magnesium and vitamin B12 and weaken bones. See a doctor if acidity keeps coming back.",
+      "Feeling better does not rule out a serious stomach problem."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d8c1a72-b4c4-4699-b9c3-3a39a9df44f2",
+    "reviewed": false
+  },
+  {
+    "name": "levocetirizine",
+    "uses": [
+      "Hives and itching that keep coming back"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Tiredness",
+      "Dry mouth",
+      "Sore throat"
+    ],
+    "warnings": [
+      "It can make you sleepy. Do not drive until you know how it affects you.",
+      "Avoid alcohol.",
+      "Ask a doctor first if you have kidney disease."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50ccc700-72cf-4d1e-92f6-6dc98c20928a",
+    "reviewed": false
+  },
+  {
+    "name": "ceftriaxone",
+    "uses": [
+      "Serious bacterial infections. It is given as an injection by a health worker"
+    ],
+    "sideEffects": [
+      "Pain, warmth or swelling where it is injected",
+      "Rash",
+      "Diarrhoea"
+    ],
+    "warnings": [
+      "Tell your doctor if you are allergic to penicillin or any cephalosporin antibiotic.",
+      "In newborns it must not be given with calcium drips.",
+      "Get medical help for watery or bloody diarrhoea, even weeks after the medicine ends."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "reviewed": false
+  },
+  {
+    "name": "cefpodoxime proxetil",
+    "uses": [
+      "Bacterial infections of the ear, throat, chest, skin and urine"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea",
+      "Stomach pain",
+      "Headache",
+      "Vaginal thrush"
+    ],
+    "warnings": [
+      "This is an antibiotic. It does not work on colds or flu.",
+      "Tell your doctor if you are allergic to penicillin or any cephalosporin antibiotic.",
+      "Antacids can stop it from working well.",
+      "Get medical help for watery or bloody diarrhoea, even weeks after the medicine ends."
+    ],
+    "foodTiming": "after",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dae9cbf2-65b5-49fa-898b-924c39b86c57",
+    "reviewed": false
+  },
+  {
+    "name": "diclofenac",
+    "uses": [
+      "Pain, swelling and stiffness from arthritis"
+    ],
+    "sideEffects": [
+      "Stomach pain",
+      "Heartburn",
+      "Nausea",
+      "Diarrhoea or constipation",
+      "Headache",
+      "Dizziness"
+    ],
+    "warnings": [
+      "It can raise the risk of a heart attack or stroke, and cause stomach bleeding.",
+      "Ask a doctor first if you are pregnant, or have asthma, stomach ulcers, or heart or kidney disease.",
+      "Do not take it with other painkillers of the same kind, such as ibuprofen, unless a doctor says so."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70156824-e5dd-42b1-9b4f-a49acb28d316",
+    "reviewed": false
+  },
+  {
+    "name": "pantoprazole",
+    "uses": [
+      "Acid reflux that has damaged the food pipe",
+      "Conditions where the stomach makes too much acid"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Diarrhoea",
+      "Nausea",
+      "Stomach pain",
+      "Gas",
+      "Dizziness"
+    ],
+    "warnings": [
+      "Long use can lower magnesium and vitamin B12 and weaken bones. See a doctor if acidity keeps coming back.",
+      "Feeling better does not rule out a serious stomach problem."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03dea010-4bae-43ab-893e-9bbddb58062d",
+    "reviewed": false
+  },
+  {
+    "name": "azithromycin",
+    "uses": [
+      "Bacterial infections of the chest, sinuses, ear, throat and skin",
+      "Some sexually transmitted infections"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea",
+      "Stomach pain",
+      "Vomiting"
+    ],
+    "warnings": [
+      "This is an antibiotic. It does not work on colds or flu.",
+      "Ask a doctor first if you have a heart rhythm problem or have had liver trouble with this medicine.",
+      "Get medical help for watery or bloody diarrhoea, even weeks after the medicine ends."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bd7714-6c7a-76b9-e063-6294a90a9cf5",
+    "reviewed": false
+  },
+  {
+    "name": "glimepiride",
+    "uses": [
+      "Type 2 diabetes, along with diet and exercise"
+    ],
+    "sideEffects": [
+      "Low blood sugar",
+      "Dizziness",
+      "Weakness",
+      "Headache",
+      "Nausea"
+    ],
+    "warnings": [
+      "It can make blood sugar drop too low, more so if you skip a meal. Signs are shaking, sweating, hunger and confusion.",
+      "Take care when driving until you know how it affects you.",
+      "Tell your doctor if you are allergic to sulfa medicines."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b74fbac-9e04-4927-9981-1e3dace89c6d",
+    "reviewed": false
+  },
+  {
+    "name": "montelukast",
+    "uses": [
+      "Preventing asthma symptoms",
+      "Hay fever, when other medicines have not helped"
+    ],
+    "sideEffects": [
+      "Headache",
+      "Fever",
+      "Cough",
+      "Sore throat",
+      "Stomach pain",
+      "Diarrhoea"
+    ],
+    "warnings": [
+      "It can cause serious mood changes, bad dreams or thoughts of suicide. Stop and get medical help at once if this happens.",
+      "It does not stop an asthma attack. Keep your rescue inhaler with you."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ee9f233-1406-4c70-a9b0-e7432bff165e",
+    "reviewed": false
+  },
+  {
+    "name": "telmisartan",
+    "uses": [
+      "High blood pressure",
+      "Lowering the risk of heart attack and stroke in some people"
+    ],
+    "sideEffects": [
+      "Back pain",
+      "Sinus infection",
+      "Diarrhoea"
+    ],
+    "warnings": [
+      "Do not take it in pregnancy. It can seriously harm the baby.",
+      "It can raise potassium. Ask a doctor before using potassium supplements or salt substitutes.",
+      "You may feel dizzy when you start it."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=623837fa-c63b-a492-e063-6394a90a0723",
+    "reviewed": false
+  },
+  {
+    "name": "chlorpheniramine maleate",
+    "uses": [
+      "Sneezing, runny nose, and itchy or watery eyes from allergies"
+    ],
+    "sideEffects": [
+      "Sleepiness",
+      "Excitement or restlessness, mostly in children"
+    ],
+    "warnings": [
+      "It can make you sleepy. Be careful when driving, and avoid alcohol.",
+      "Ask a doctor first if you have glaucoma, a breathing problem or trouble passing urine.",
+      "Do not use it to make a child sleep."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c948e612-a491-4ad0-adb9-cf31ef76e4d8",
+    "reviewed": false
+  },
+  {
+    "name": "cefuroxime",
+    "uses": [
+      "Bacterial infections of the throat, ear, sinuses, chest, skin and urine"
+    ],
+    "sideEffects": [
+      "Diarrhoea",
+      "Nausea and vomiting",
+      "Vaginal irritation"
+    ],
+    "warnings": [
+      "This is an antibiotic. It does not work on colds or flu.",
+      "Tell your doctor if you are allergic to penicillin or any cephalosporin antibiotic.",
+      "Get medical help for watery or bloody diarrhoea, even weeks after the medicine ends."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d06a816-4e82-4327-950d-82ba83015227",
+    "reviewed": false
+  },
+  {
+    "name": "amlodipine",
+    "uses": [
+      "High blood pressure",
+      "Chest pain from heart disease (angina)"
+    ],
+    "sideEffects": [
+      "Swollen ankles or feet",
+      "Tiredness",
+      "Nausea",
+      "Stomach pain",
+      "Sleepiness"
+    ],
+    "warnings": [
+      "Get medical help if chest pain gets worse, mainly when starting it.",
+      "Ask a doctor first if you have severe liver disease."
+    ],
+    "foodTiming": "either",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=781031ca-abfd-40ad-b3e3-6a61c199719d",
+    "reviewed": false
+  },
+  {
+    "name": "mefenamic acid",
+    "uses": [
+      "Mild to moderate pain, for a short time",
+      "Period pain"
+    ],
+    "sideEffects": [
+      "Stomach pain",
+      "Heartburn",
+      "Nausea",
+      "Diarrhoea or constipation",
+      "Dizziness"
+    ],
+    "warnings": [
+      "It can raise the risk of a heart attack or stroke, and cause stomach bleeding.",
+      "Ask a doctor first if you are pregnant, or have asthma, stomach ulcers, or heart or kidney disease.",
+      "It is meant for short use. See a doctor if pain lasts more than a week."
+    ],
+    "foodTiming": "ask",
+    "prescriptionOnly": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+    "reviewed": false
+  }
+]
