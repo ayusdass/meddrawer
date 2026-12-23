@@ -4,6 +4,7 @@ import { Lens } from "@/components/Lens";
 import { Pill } from "@/components/Pill";
 import { PopupButton } from "@/components/Popups";
 import { Shell } from "@/components/Shell";
+import { Story } from "@/components/Story";
 import { DOCTOR_FIRST, NOT_SURE } from "@/lib/messages";
 
 const halves = (left: string, right: string) =>
@@ -29,6 +30,8 @@ export default function Home() {
           <Lens />
         </div>
       </header>
+
+      <Story />
 
       <section className="safe" id="safe">
         <div className="wrap">

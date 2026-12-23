@@ -297,6 +297,19 @@ test("scans in a pop-up, and gives the page back when it closes", async ({ page 
   await expect(page.getByRole("navigation").getByRole("button", { name: "Try a scan" })).toBeFocused();
 });
 
+test("plays the three steps as the page scrolls", async ({ page }) => {
+  await page.goto("/");
+  const story = page.locator("#how");
+  const camera = story.locator(".cam");
+  for (const [step, title] of ["Photograph the strip", "Confirm the name", "Read what it is for"].entries()) {
+    await story.getByRole("heading", { name: title }).evaluate((el) => {
+      scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * 0.45, behavior: "instant" });
+    });
+    await expect(camera).toHaveAttribute("data-s", String(step));
+    await expect(camera).toBeInViewport({ ratio: 0.9 }); // it stays in view while the words move
+  }
+});
+
 test("shows how it works in a pop-up, one step at a time", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openScan(page); // the page is ready
@@ -331,11 +344,10 @@ test("stops all motion when the visitor asks for less", async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
-test("keeps the top bar readable and the page short", async ({ page }) => {
+test("keeps the top bar readable", async ({ page }) => {
   await page.goto("/");
   const bar = page.getByRole("navigation", { name: "Main" });
   // The build once dropped this rule, and page text showed through the bar.
   expect.soft(await bar.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur");
   await expect(page.getByText("No pharmacist has checked it")).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(2.6);
 });
