@@ -47,3 +47,7 @@ next-env.d.ts
 # Playwright
 /test-results/
 /playwright-report/
+
+# Real strip photos for the accuracy test. Only the answer sheet is kept.
+/strips/*
+!/strips/expected.csv
