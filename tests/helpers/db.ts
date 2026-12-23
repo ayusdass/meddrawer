@@ -7,5 +7,6 @@ import type { Db } from "../../lib/db";
 export async function testDb(): Promise<Db> {
   const db = await PGlite.create({ extensions: { pg_trgm } });
   await db.exec(readFileSync("db/schema.sql", "utf8"));
+  await db.exec(readFileSync("db/roles.sql", "utf8"));
   return db;
 }

@@ -1,13 +1,16 @@
 import type { NextRequest } from "next/server";
+import { route } from "@/lib/api";
 import { getDb } from "@/lib/db";
 import { factsFor } from "@/lib/facts";
 import { medicineById } from "@/lib/match";
 import { NOT_FOUND } from "@/lib/messages";
 import { sameSalt } from "@/lib/salt";
 
-/** `?salt=` names what was printed on the strip, which can be more than our database knows. */
-export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+type Context = { params: Promise<{ id: string }> };
+
+export const GET = route("/api/medicine/[id]", async (request: NextRequest, { params }: Context) => {
   const { id } = await params;
+  // `?salt=` names what was printed on the strip, which can be more than our database knows.
   const printed = request.nextUrl.searchParams.getAll("salt");
   if (printed.length > 50 || printed.some((name) => name.length > 80)) {
     return Response.json({ error: NOT_FOUND }, { status: 400 });
@@ -20,4 +23,4 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     .filter((name) => !medicine.salts.some((salt) => sameSalt(salt.name, name)))
     .map((name) => ({ name, strength: null }));
   return Response.json({ medicine, ...factsFor([...medicine.salts, ...extra]) });
-}
+});

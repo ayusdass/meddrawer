@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anek_Latin } from "next/font/google";
+import { connection } from "next/server";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
   description: "Photograph a medicine strip and read what it is for in plain words.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Every page needs a fresh nonce from proxy.ts, so none can be built ahead of time.
+  await connection();
   return (
     <html lang="en" className={anek.variable}>
       <body>{children}</body>

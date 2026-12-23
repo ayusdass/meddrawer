@@ -19,6 +19,6 @@ create table if not exists scan_quota (
   primary key (key, day)
 );
 
--- No policies on purpose: Supabase's public API roles must see nothing.
+-- Supabase's public API roles must see nothing. Only roles.sql adds a policy, for the app's login.
 alter table medicines enable row level security;
 alter table scan_quota enable row level security;

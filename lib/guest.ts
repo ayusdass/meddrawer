@@ -1,9 +1,9 @@
+import "server-only";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { env } from "./env";
 
 function sign(id: string): string {
-  const secret = process.env.COOKIE_SECRET;
-  if (!secret) throw new Error("COOKIE_SECRET is not set");
-  return createHmac("sha256", secret).update(id).digest("base64url");
+  return createHmac("sha256", env("COOKIE_SECRET")).update(id).digest("base64url");
 }
 
 /** Cookie value for a new guest: a random id and its signature. */

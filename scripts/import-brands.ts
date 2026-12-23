@@ -1,4 +1,5 @@
-// Usage: npx tsx --env-file=.env.local scripts/import-brands.ts path/to/indian_medicine_data.csv
+// The app's own login cannot write medicines, so this needs the owner's. Keep it out of .env.local.
+// Usage: npx tsx --env-file=.env.owner scripts/import-brands.ts path/to/indian_medicine_data.csv
 import { createReadStream } from "node:fs";
 import { parse } from "csv-parse";
 import { Pool } from "pg";
@@ -71,10 +72,10 @@ export async function importBrands(db: Db, csvPath: string): Promise<number> {
 }
 
 async function main(csvPath: string | undefined) {
-  if (!csvPath || !process.env.DATABASE_URL) {
-    throw new Error("Pass the CSV path, and set DATABASE_URL");
+  if (!csvPath || !process.env.OWNER_DATABASE_URL) {
+    throw new Error("Pass the CSV path, and set OWNER_DATABASE_URL");
   }
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const pool = new Pool({ connectionString: process.env.OWNER_DATABASE_URL });
   try {
     console.log(await importBrands(pool as Db, csvPath));
   } finally {

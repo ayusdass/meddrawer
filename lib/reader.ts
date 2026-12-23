@@ -1,5 +1,7 @@
+import "server-only";
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
+import { env } from "./env";
 import type { StripRead } from "./match";
 import { parseSalt, type Salt } from "./salt";
 
@@ -24,7 +26,7 @@ const Reply = z.object({
 });
 
 const callGemini: GeminiCall = async (image, mime) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const ai = new GoogleGenAI({ apiKey: env("GEMINI_API_KEY") });
   const interaction = await ai.interactions.create(
     {
       model: process.env.GEMINI_MODEL || "gemini-3.8-flash",

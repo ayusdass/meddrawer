@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import sharp from "sharp";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as getMedicine } from "../app/api/medicine/[id]/route";
 import { POST as scan } from "../app/api/scan/route";
@@ -24,7 +25,9 @@ const dolo = {
 };
 
 let db: Db;
+let jpeg: Buffer;
 beforeAll(async () => {
+  jpeg = await sharp({ create: { width: 8, height: 8, channels: 3, background: "white" } }).jpeg().toBuffer();
   db = await testDb();
   await importBrands(db, "tests/fixtures/brands.csv");
 });
@@ -32,17 +35,19 @@ beforeEach(async () => {
   await db.query("delete from scan_quota");
   vi.mocked(getDb).mockReturnValue(db);
   vi.mocked(readStrip).mockReset().mockResolvedValue(dolo);
+  vi.spyOn(console, "log").mockImplementation(() => {});
   vi.stubEnv("COOKIE_SECRET", "test-secret");
   vi.stubEnv("DAILY_SCAN_CAP", "100");
 });
 
-const photo = (size = 100, type = "image/jpeg") =>
-  new File([new Uint8Array(size)], "strip", { type });
+const SITE = { origin: "https://meddrawer.test", host: "meddrawer.test" };
+const photo = () => new File([new Uint8Array(jpeg)], "strip", { type: "image/jpeg" });
+const notPhoto = (size: number) => new File([new Uint8Array(size)], "strip", { type: "image/jpeg" });
 
 function post(file: File | null, cookie?: string) {
   const body = new FormData();
   if (file) body.set("photo", file);
-  const headers = cookie ? { cookie } : undefined;
+  const headers = { ...SITE, ...(cookie && { cookie }) };
   return scan(new NextRequest("https://meddrawer.test/api/scan", { method: "POST", body, headers }));
 }
 const cookieOf = (response: Response) => response.headers.get("set-cookie")!.split(";")[0];
@@ -59,12 +64,15 @@ describe("POST /api/scan", () => {
   });
 
   it("refuses a file over 2 MB, and anything that is not a photo, without using a scan", async () => {
-    expect((await post(photo(2 * 1024 * 1024 + 1))).status).toBe(413);
-    expect((await post(photo(100, "text/plain"))).status).toBe(400);
-    expect((await post(photo(100, "image/svg+xml"))).status).toBe(400);
-    expect((await post(photo(0))).status).toBe(400);
+    expect((await post(notPhoto(2 * 1024 * 1024 + 1))).status).toBe(413);
+    expect((await post(notPhoto(100))).status).toBe(400);
+    expect((await post(notPhoto(0))).status).toBe(400);
     expect((await post(null)).status).toBe(400);
-    const notAForm = new NextRequest("https://meddrawer.test/api/scan", { method: "POST", body: "hi" });
+    const notAForm = new NextRequest("https://meddrawer.test/api/scan", {
+      method: "POST",
+      body: "hi",
+      headers: SITE,
+    });
     expect((await scan(notAForm)).status).toBe(400);
     expect(readStrip).not.toHaveBeenCalled();
     expect(await usedScans()).toBe(0);
