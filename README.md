@@ -47,13 +47,13 @@ A wrong answer about a medicine can hurt someone, so the app follows a few fixed
 ## How a scan works
 
 ```mermaid
-flowchart LR
-    P["Phone or laptop"] -->|"Photo, shrunk in the browser"| S["Next.js on Vercel"]
-    S -->|"Photo, with hidden data removed"| G["Gemini"]
-    G -->|"Printed name, ingredients and expiry"| S
-    S <-->|"Closest names, scan limits and the medicine box"| D[("PostgreSQL on Supabase")]
-    F["data/salts.json"] -->|"Facts for each ingredient"| S
-    S -->|"Matches first, then the facts for the one you choose"| P
+flowchart TD
+    A["You photograph the pack"] --> B["The server removes hidden data from the photo"]
+    B --> C["Gemini copies the printed name, ingredients and expiry"]
+    C --> D[("PostgreSQL finds the closest names")]
+    D --> E{"Is one of them yours?"}
+    E -->|"Yes"| F["Facts from data/salts.json"]
+    E -->|"No"| G["Not sure. Please ask a pharmacist."]
 ```
 
 1. The browser shrinks the photo. The server redraws it as a new image, which removes hidden data such as location.
