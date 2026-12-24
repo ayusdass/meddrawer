@@ -117,7 +117,7 @@ function Item({ item, version, onError, onPhoto, onRemove }: ItemProps) {
 
 type DrawerProps = { className?: string; opens?: boolean; children: ReactNode };
 
-/** The drawer from the logo, pulled open. Capsules peek out from behind it. */
+/** A big drawer, pulled open. Capsules peek out from behind it. */
 function Drawer({ className = "", opens = false, children }: DrawerProps) {
   // Only as it first appears. It must not open again while someone types a search.
   const [slides] = useState(opens);
