@@ -17,7 +17,7 @@ Try it at [meddrawer.vercel.app](https://meddrawer.vercel.app).
 - Guests get 5 scans a day. Signed-in visitors get 20.
 
 ### Reading about a medicine
-- The answer comes first: what it treats. Side effects, warnings and food advice follow.
+- The answer comes first: what it treats. Side effects and warnings follow.
 - 86% of the list is fully explained, including tablets, creams, eye drops, nose sprays and inhalers. For the rest, MedDrawer says to ask a pharmacist.
 - Each ingredient links to the official label or leaflet its facts came from.
 - **See an example** shows a finished result without using a scan.
