@@ -111,7 +111,7 @@ a{color:inherit}.wrap{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
 .sheet .shoot,.sheet .find .btn{margin-top:0}.sheet .find .btn{width:auto}.sheet .rig{margin-top:18px}
 @media(max-width:800px){.sheet .inner{padding:18px}.sheet .out .strip{max-width:260px}}
 
-/* The box page: the drawer from the logo, pulled open. */
+/* The box page: a big drawer, pulled open. */
 .box{background:var(--teal);color:#fff;margin-top:-76px;padding-block:clamp(124px,14vw,164px) clamp(56px,7vw,90px);min-height:100dvh}
 .box :focus-visible{outline-color:#fff}.box .drawer :focus-visible{outline-color:var(--ink)}
 .box h1{font-size:clamp(44px,7vw,72px)}.box .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
